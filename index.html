@@ -735,8 +735,10 @@
 
     .inbox-top {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
+      gap: 6px;
       margin-bottom: 8px;
       font-size: 11px;
       color: var(--muted);
@@ -1407,8 +1409,8 @@
               <div class="inbox-avatar" id="inbox-avatar">DL</div>
               <div style="min-width:0; flex:1;">
                 <div style="display:flex; justify-content:space-between; font-size:12px;">
-                  <strong id="inbox-from" style="color:var(--ink-strong);">The Daily Ledger &lt;briefing@dailyledger.news&gt;</strong>
-                  <span style="color:var(--muted); font-size:11px;">07:00 AM ET</span>
+                  <strong id="inbox-from" style="color:var(--ink-strong); min-width:0;">The Daily Ledger &lt;briefing@dailyledger.news&gt;</strong>
+                  <span style="color:var(--muted); font-size:11px; white-space:nowrap; flex-shrink:0; margin-left:8px;">07:00 AM ET</span>
                 </div>
                 <div id="inbox-subj" style="font-size:12.5px; font-weight:700; color:var(--iris-3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">3 Stories Reshaping Civic Culture Today</div>
                 <div id="inbox-pre" style="font-size:11.5px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Inside the digital newsrooms reshaping morning briefings + Podcast Dispatch.</div>
@@ -1464,43 +1466,39 @@
 
         <div style="display:grid; gap:14px;">
           <!-- DRAGGABLE VISUAL BEFORE/AFTER A/B COMPARISON SLIDER -->
-          <div class="ab-compare-box" id="ab-compare" style="--split: 46%;">
-            <div class="ab-layer ab-after">
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-                <span style="background:rgba(255,255,255,0.22); padding:4px 10px; border-radius:999px; font-size:10.5px; font-weight:700; white-space:nowrap;">AFTER &middot; VARIANT B</span>
-                <span style="font-size:11.5px; font-weight:700; color:#A7F3D0; white-space:nowrap;">28.9% Open &middot; +41% RSVP</span>
+          <div class="ab-compare-box" id="ab-compare" style="--split: 50%;">
+            <div class="ab-layer ab-after" style="align-items:flex-end; text-align:right;">
+              <div style="display:flex; flex-direction:column; align-items:flex-end; gap:4px; max-width:45%;">
+                <span style="background:rgba(255,255,255,0.22); padding:4px 8px; border-radius:999px; font-size:9.5px; font-weight:700; white-space:nowrap;">AFTER · VAR B</span>
+                <span style="font-size:10.5px; font-weight:700; color:#A7F3D0; white-space:nowrap;">28.9% Open · +41% RSVP</span>
               </div>
-              <div class="ab-mini-wire" style="background:rgba(255,255,255,0.14); border:1px solid rgba(255,255,255,0.24);">
-                <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-                  <span style="background:#FDF062; color:#1D3E3D; font-size:9.5px; font-weight:800; padding:2px 7px; border-radius:999px;">ABOVE THE FOLD</span>
-                  <span style="font-size:10px; opacity:0.9;">CTR 4.1% (+78%)</span>
+              <div class="ab-mini-wire" style="background:rgba(255,255,255,0.14); border:1px solid rgba(255,255,255,0.24); width:43%; align-self:flex-end; justify-items:end; text-align:right; padding:8px;">
+                <span style="background:#FDF062; color:#1D3E3D; font-size:8.5px; font-weight:800; padding:2px 6px; border-radius:999px; white-space:nowrap;">ABOVE FOLD</span>
+                <div style="width:100%; height:28px; border-radius:7px; background:linear-gradient(90deg, rgba(255,255,255,0.22), rgba(255,128,166,0.4)); display:flex; align-items:center; justify-content:flex-end; padding:0 7px; font-size:10px; font-weight:700;">
+                  Hero + Hook
                 </div>
-                <div style="height:36px; border-radius:8px; background:linear-gradient(90deg, rgba(255,255,255,0.22), rgba(255,128,166,0.4)); display:flex; align-items:center; padding:0 10px; font-size:11px; font-weight:700;">
-                  8-Word Headline + Hero Visual
-                </div>
-                <span style="display:inline-block; width:fit-content; background:#FFFFFF; color:var(--iris-3); font-size:11px; font-weight:800; padding:6px 13px; border-radius:999px;">Reserve Seat (48px) &rarr;</span>
+                <span style="display:inline-block; width:fit-content; background:#FFFFFF; color:var(--iris-3); font-size:10px; font-weight:800; padding:4px 10px; border-radius:999px; white-space:nowrap;">RSVP &rarr;</span>
               </div>
-              <div style="font-size:11px; opacity:0.92; text-align:right;">Hero hook + 48px CTA above fold</div>
+              <div style="font-size:10px; opacity:0.92; text-align:right; max-width:43%;">48px CTA (+78% CTR)</div>
             </div>
 
-            <div class="ab-layer ab-before">
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-                <span style="background:var(--blush-bg); color:var(--blush-ink); padding:4px 10px; border-radius:999px; font-size:10.5px; font-weight:700; white-space:nowrap;">BEFORE &middot; CONTROL A</span>
-                <span style="font-size:11.5px; font-weight:700; color:var(--blush-ink); white-space:nowrap;">21.4% Open &middot; 2.3% CTR</span>
+            <div class="ab-layer ab-before" style="align-items:flex-start; text-align:left;">
+              <div style="display:flex; flex-direction:column; align-items:flex-start; gap:4px; max-width:45%;">
+                <span style="background:var(--blush-bg); color:var(--blush-ink); padding:4px 8px; border-radius:999px; font-size:9.5px; font-weight:700; white-space:nowrap;">BEFORE · CTRL A</span>
+                <span style="font-size:10.5px; font-weight:700; color:var(--blush-ink); white-space:nowrap;">21.4% Open · 2.3% CTR</span>
               </div>
-              <div class="ab-mini-wire" style="background:#F3F4F8; border:1px solid #E2E8F0;">
-                <div style="height:8px; width:75%; background:#CBD5E1; border-radius:4px;"></div>
-                <div style="height:8px; width:92%; background:#CBD5E1; border-radius:4px;"></div>
-                <div style="height:8px; width:88%; background:#CBD5E1; border-radius:4px;"></div>
-                <div style="height:8px; width:64%; background:#CBD5E1; border-radius:4px;"></div>
-                <span style="display:inline-block; width:fit-content; border:1px solid #CBD5E1; color:var(--muted); font-size:10.5px; padding:4px 9px; border-radius:6px; margin-top:4px;">View details (below fold)</span>
+              <div class="ab-mini-wire" style="background:#F3F4F8; border:1px solid #E2E8F0; width:43%; align-self:flex-start; padding:8px;">
+                <div style="height:6px; width:82%; background:#CBD5E1; border-radius:4px;"></div>
+                <div style="height:6px; width:96%; background:#CBD5E1; border-radius:4px;"></div>
+                <div style="height:6px; width:74%; background:#CBD5E1; border-radius:4px;"></div>
+                <span style="display:inline-block; width:fit-content; border:1px solid #CBD5E1; color:var(--muted); font-size:9.5px; padding:3px 7px; border-radius:6px; margin-top:4px; white-space:nowrap;">Read more &darr;</span>
               </div>
-              <div style="font-size:11px; color:var(--muted);">Dense prose buried CTA link</div>
+              <div style="font-size:10px; color:var(--muted); max-width:43%;">Dense prose · low CTA</div>
             </div>
 
             <div class="ab-slider-line"></div>
             <div class="ab-knob">&harr;</div>
-            <input class="ab-range" type="range" min="10" max="90" value="46" aria-label="Drag to compare Control A and Winner B" oninput="document.getElementById('ab-compare').style.setProperty('--split', this.value + '%')">
+            <input class="ab-range" type="range" min="10" max="90" value="50" aria-label="Drag to compare Control A and Winner B" oninput="document.getElementById('ab-compare').style.setProperty('--split', this.value + '%')">
           </div>
 
           <div class="ab-rationale-bar">
@@ -1856,7 +1854,7 @@ GET https://brand.media/feed/?category=daily-digest
           </div>
           <div class="bento-card">
             <strong style="font-size:15.5px; color:var(--ink-strong);">HR Super System 7-in-1 Automatic</strong>
-            <p style="font-size:13px; color:var(--muted); margin:4px 0 0;">Executive HR workbook connecting <em>DASHBOARD</em>&nbsp;hyperlink buttons directly to <em>DATABASE</em>, <em>PAYROLL</em>, <em>SLIP</em>, <em>KPI</em>, <em>STRUKTUR GAJI</em>, and <em>KONTRAK</em>.</p>
+            <p style="font-size:13px; color:var(--muted); margin:4px 0 0;">Executive HR workbook connecting <em style="margin-right:3px;">DASHBOARD</em> hyperlink buttons directly to <em>DATABASE</em>, <em>PAYROLL</em>, <em>SLIP</em>, <em>KPI</em>, <em>STRUKTUR GAJI</em>, and <em>KONTRAK</em>.</p>
             <div class="app-links"><a class="gumroad-pill" href="https://hellomockiva.gumroad.com/" target="_blank" rel="noopener noreferrer">View on Gumroad Store &rarr;</a></div>
           </div>
           <div class="bento-card">
