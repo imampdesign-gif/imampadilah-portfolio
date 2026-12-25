@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="color-scheme" content="light dark">
+  <meta name="supported-color-schemes" content="light dark">
+  <title>JTA Daily Briefing — 70 Faces Media Concept Spec</title>
+  <!--[if mso]>
+  <noscript>
+    <xml>
+      <o:OfficeDocumentSettings>
+        <o:AllowPNG/>
+        <o:PixelsPerInch>96</o:PixelsPerInch>
+      </o:OfficeDocumentSettings>
+    </xml>
+  </noscript>
+  <![endif]-->
+  <style>
+    :root {
+      color-scheme: light dark;
+      supported-color-schemes: light dark;
+    }
+    html, body {
+      margin: 0 auto !important;
+      padding: 0 !important;
+      height: 100% !important;
+      width: 100% !important;
+      background-color: #EFECE6;
+      -webkit-text-size-adjust: 100%;
+      -ms-text-size-adjust: 100%;
+    }
+    table, td {
+      mso-table-lspace: 0pt !important;
+      mso-table-rspace: 0pt !important;
+      border-collapse: collapse !important;
+    }
+    img {
+      -ms-interpolation-mode: bicubic;
+      border: 0;
+      outline: none;
+      text-decoration: none;
+    }
+    a { text-decoration: none; }
+    .cta-btn:hover { background-color: #FCE916 !important; }
+
+    @media only screen and (max-width: 620px) {
+      .email-container { width: 100% !important; max-width: 100% !important; }
+      .mobile-pad { padding-left: 20px !important; padding-right: 20px !important; }
+      .mobile-cta { width: 100% !important; display: block !important; text-align: center !important; }
+      .hero-title { font-size: 24px !important; line-height: 30px !important; }
+    }
+
+    @media (prefers-color-scheme: dark) {
+      body, .email-bg { background-color: #0B0F19 !important; }
+      .email-card { background-color: #121212 !important; border-color: #27272A !important; }
+      .brief-card { background-color: #18181B !important; border-color: #27272A !important; }
+      .donor-card { background-color: #1E1B4B !important; border-top: 2px solid #FDF062 !important; }
+      .dark-text { color: #F8FAFC !important; }
+      .dark-muted { color: #D4D4D8 !important; }
+      .dark-accent { color: #FDF062 !important; }
+    }
+
+    [data-ogsc] .email-bg { background-color: #0B0F19 !important; }
+    [data-ogsc] .email-card { background-color: #121212 !important; }
+    [data-ogsc] .dark-text { color: #F8FAFC !important; }
+    [data-ogsc] .dark-muted { color: #D4D4D8 !important; }
+  </style>
+</head>
+<body class="email-bg" style="margin:0; padding:0; background-color:#EFECE6; font-family:'Segoe UI', Roboto, Arial, sans-serif;">
+
+  <!-- HIDDEN PREHEADER TEXT (88 CHARS) -->
+  <div style="display:none; font-size:1px; line-height:1px; max-height:0px; max-width:0px; opacity:0; overflow:hidden; mso-hide:all;">
+    Inside the digital newsrooms reshaping morning briefings + Waiting for 61 podcast.&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;
+  </div>
+
+  <!-- OUTER WRAPPER -->
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" class="email-bg" style="background-color:#EFECE6;">
+    <tr>
+      <td align="center" style="padding:24px 12px;">
+
+        <!-- 600PX BROADSHEET EMAIL CONTAINER (JTA SHARP 0PX GEOMETRY) -->
+        <table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0" class="email-container email-card" style="width:600px; max-width:600px; background-color:#FFFFFF; border:1px solid #DCDCDC;">
+
+          <!-- JTA PODCAST TOP STRIP (#020B3C NAVY + #ED4D2E CORAL PILL) -->
+          <tr>
+            <td class="mobile-pad" style="background-color:#020B3C; padding:12px 28px; font-size:11px; color:#FFFFFF;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                <tr>
+                  <td align="left" style="font-weight:600; letter-spacing:0.6px;">PODCAST &middot; WAITING FOR 61 (THE JEWISH NEWSSTAND)</td>
+                  <td align="right"><a href="#podcast" style="display:inline-block; background-color:#ED4D2E; color:#FFFFFF; font-weight:600; padding:3px 10px; border-radius:999px;">Listen &middot; 15 min</a></td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- BROADSHEET MASTHEAD (#121212 BLACK + #FDF062 ACCENT) -->
+          <tr>
+            <td class="mobile-pad" style="background-color:#121212; padding:24px 28px; border-bottom:3px solid #FDF062;">
+              <div style="font-family:Georgia, 'Times New Roman', serif; font-size:24px; font-weight:600; color:#FFFFFF; letter-spacing:1.2px;">JEWISH TELEGRAPHIC AGENCY</div>
+              <div style="margin-top:6px; font-size:11px; font-weight:600; color:#FDF062; letter-spacing:0.8px;">DAILY BRIEFING &middot; EST. 1917 &middot; 70 FACES MEDIA SPEC CONCEPT</div>
+            </td>
+          </tr>
+
+          <!-- LEAD STORY MODULE (ITERABLE HANDLEBARS + WORDPRESS RSS READY) -->
+          <!--
+            {{#each dataFeeds.jta_daily_briefing}}
+              {{#if @first}}
+                <h1>{{this.title}}</h1>
+                <img src="{{this.hero_img}}" alt="{{this.alt_text}}" />
+                <a href="{{this.url}}?utm_source=jta_daily&utm_medium=email">READ THE FULL REPORT -></a>
+              {{/if}}
+            {{/each}}
+          -->
+          <tr>
+            <td class="mobile-pad" style="padding:28px 28px 20px 28px;">
+              <div style="display:inline-block; background-color:#FDF062; color:#121212; font-size:11px; font-weight:600; padding:5px 10px; letter-spacing:0.5px; margin-bottom:14px;">
+                TOP STORY &middot; 5 MIN READ
+              </div>
+              <a href="#lead-story" style="display:block; margin-bottom:18px;">
+                <img src="assets/hero-daily-news.jpg" width="544" alt="Morning coffee beside an open editorial notebook overlooking a sunny city avenue at dawn" style="width:100%; max-width:544px; height:auto; display:block;">
+              </a>
+              <h1 class="hero-title dark-text" style="margin:0 0 12px 0; font-family:Georgia, 'Times New Roman', serif; font-size:26px; line-height:33px; font-weight:600; color:#121212;">
+                Inside the Digital Newsrooms Reshaping Local Morning Briefings
+              </h1>
+              <p class="dark-muted" style="margin:0 0 22px 0; font-size:15px; line-height:23px; color:#374151;">
+                How independent media teams pair sharp broadsheet hierarchy, WCAG-accessible contrast, and automated WordPress-to-Iterable RSS curation to lift daily subscriber engagement across desktop and mobile inboxes.
+              </p>
+
+              <!-- JTA SHARP 0PX YELLOW CTA (OUTLOOK VML BULLETPROOF) -->
+              <!--[if mso]>
+              <v:rect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="#lead-story" style="height:48px;v-text-anchor:middle;width:240px;" stroke="f" fillcolor="#FDF062">
+                <w:anchorlock/>
+                <center style="color:#121212;font-family:'Segoe UI',sans-serif;font-size:13px;font-weight:bold;">READ THE FULL REPORT -></center>
+              </v:rect>
+              <![endif]-->
+              <!--[if !mso]><!-->
+              <a href="#lead-story" class="cta-btn mobile-cta" style="display:inline-block; background-color:#FDF062; color:#121212; font-size:13px; font-weight:600; letter-spacing:0.6px; line-height:48px; padding:0 24px; text-align:center;">
+                READ THE FULL REPORT &rarr;
+              </a>
+              <!--<![endif]-->
+            </td>
+          </tr>
+
+          <!-- IN TODAY'S BRIEFING (JTA YELLOW SECTION RULE) -->
+          <tr>
+            <td class="mobile-pad" style="padding:12px 28px 24px 28px;">
+              <div class="dark-text" style="font-size:12px; font-weight:600; color:#121212; letter-spacing:0.8px; text-transform:uppercase; margin-bottom:14px; border-top:2px solid #FDF062; padding-top:18px;">
+                IN TODAY'S BRIEFING
+              </div>
+
+              <!-- BRIEF 1 -->
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" class="brief-card" style="background-color:#F7F7F7; border-left:4px solid #FDF062; margin-bottom:12px;">
+                <tr>
+                  <td style="padding:16px 18px;">
+                    <h2 class="dark-text" style="margin:0 0 6px 0; font-family:Georgia, 'Times New Roman', serif; font-size:16px; line-height:22px; font-weight:600; color:#121212;">
+                      New Nonprofit Grants Expand Community Journalism Fellowships
+                    </h2>
+                    <p class="dark-muted" style="margin:0; font-size:13px; line-height:20px; color:#4B5563;">
+                      Applications open through February for regional reporters covering education and civic policy. <a href="#brief-1" class="dark-accent" style="color:#121212; font-weight:600; text-decoration:underline;">Read more &rarr;</a>
+                    </p>
+                  </td>
+                </tr>
+              </table>
+
+              <!-- BRIEF 2 -->
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" class="brief-card" style="background-color:#F7F7F7; border-left:4px solid #020B3C;">
+                <tr>
+                  <td style="padding:16px 18px;">
+                    <h2 class="dark-text" style="margin:0 0 6px 0; font-family:Georgia, 'Times New Roman', serif; font-size:16px; line-height:22px; font-weight:600; color:#121212;">
+                      Weekend Reads from The New York Jewish Week: Neighborhood Exhibits
+                    </h2>
+                    <p class="dark-muted" style="margin:0; font-size:13px; line-height:20px; color:#4B5563;">
+                      Curated museum evenings, panel conversations, and printer-friendly Shabbat features. <a href="#brief-2" class="dark-accent" style="color:#121212; font-weight:600; text-decoration:underline;">View guide &rarr;</a>
+                    </p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- JTA PROMO / DONATE MODULE (#E8E8F9 LAVENDER + #211FAD VIOLET) -->
+          <tr>
+            <td class="mobile-pad donor-card" style="background-color:#E8E8F9; padding:20px 28px; border-top:1px solid #CDCDCD;">
+              <h3 class="dark-accent" style="margin:0 0 6px 0; font-family:Georgia, 'Times New Roman', serif; font-size:16px; font-weight:600; color:#211FAD;">
+                Support Independent Jewish Journalism
+              </h3>
+              <p class="dark-muted" style="margin:0; font-size:13px; line-height:20px; color:#121212;">
+                Reader donations keep JTA's Daily &amp; Evening Briefings free and accessible worldwide. <a href="#donate" class="dark-accent" style="color:#211FAD; font-weight:600; text-decoration:underline;">Donate to JTA &rarr;</a>
+              </p>
+            </td>
+          </tr>
+
+          <!-- FOOTER -->
+          <tr>
+            <td class="mobile-pad" style="background-color:#121212; padding:22px 28px; font-size:11px; line-height:18px; color:#D4D4D8;">
+              <div style="font-weight:600; color:#FFFFFF; margin-bottom:4px;">Jewish Telegraphic Agency &middot; 70 Faces Media Spec Concept</div>
+              <div>Concept template built for portfolio review. <a href="#preferences" style="color:#FDF062; text-decoration:underline;">Manage Preferences</a> &middot; <a href="#unsubscribe" style="color:#FDF062; text-decoration:underline;">Unsubscribe</a></div>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+
+</body>
+</html>

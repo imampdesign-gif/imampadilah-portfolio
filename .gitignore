@@ -1,0 +1,7 @@
+# Exclude temporary base64 files and private HTML/cover-letter working drafts
+assets/*.b64.txt
+cv-imam-padilah.html
+cover-letter-70faces.html
+cover-letter-70faces.pdf
+.DS_Store
+Thumbs.db
