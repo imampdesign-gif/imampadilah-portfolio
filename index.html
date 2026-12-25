@@ -973,6 +973,14 @@
     }
 
     /* 2. NOTION INTERACTIVE FORMULA + DATABASE INSPECTOR */
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 18px;
+      background: var(--surface-soft);
+    }
+
     .notion-layout {
       display: grid;
       grid-template-columns: 1.45fr 1fr;
@@ -980,8 +988,16 @@
       align-items: start;
     }
 
+    .email-lab-grid > div,
+    .campaign-lab-grid > div,
+    .notion-layout > div,
+    .excel-grid > div {
+      min-width: 0;
+    }
+
     .notion-table {
       width: 100%;
+      min-width: 480px;
       border-collapse: collapse;
       border-radius: 18px;
       overflow: hidden;
@@ -1132,6 +1148,11 @@
       gap: 18px;
     }
 
+    .apps-grid .sec-badge {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
     .gumroad-pill {
       display: inline-flex;
       align-items: center;
@@ -1209,11 +1230,43 @@
     }
 
     @media (max-width: 980px) {
+      .nav-wrap {
+        position: static;
+        margin-top: 10px;
+        padding: 0 12px;
+      }
+      .navbar {
+        padding: 10px 14px;
+        gap: 8px;
+      }
+      .nav-links {
+        gap: 4px;
+      }
+      .nav-links a {
+        font-size: 12px;
+        padding: 5px 9px;
+      }
+      .container {
+        padding: 16px 12px 60px;
+      }
       .hero-grid, .email-lab-grid, .campaign-lab-grid, .channel-mockup-grid, .case-grid, .anatomy-panel.active, .notion-layout, .excel-grid, .icons-grid, .apps-grid {
         grid-template-columns: 1fr;
       }
-      .section { padding: 24px; }
-      .hero-card { padding: 28px 24px; }
+      .preview-frame-shell, .inbox-chrome, .soft-box, .sim-box, .ab-compare-box, .ab-rationale-bar, .ab-matrix {
+        max-width: 100%;
+        min-width: 0;
+      }
+      .iframe-stage { padding: 8px; }
+      iframe#email-preview {
+        width: 100%;
+        max-width: 100%;
+        height: 460px;
+      }
+      .ab-compare-box { height: 292px; }
+      .ab-layer { padding: 14px; }
+      .apps-grid .bento-card > div:first-child { flex-wrap: wrap; }
+      .section { padding: 20px 16px; border-radius: 22px; }
+      .hero-card { padding: 26px 20px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1378,7 +1431,7 @@
               <div class="anatomy-card">
                 <span class="anatomy-num">02 &middot; MASTHEAD &amp; AUTHOR BYLINE</span>
                 <strong style="display:block; font-size:13px;">Editorial Identity + Credibility</strong>
-                <p style="font-size:11.5px; color:var(--muted); margin:4px 0 0;">Typography-driven brand header paired with circular author avatar &amp; reading-time tag (`5 MIN READ`).</p>
+                <p style="font-size:11.5px; color:var(--muted); margin:4px 0 0;">Typography-driven brand header paired with circular author avatar &amp; reading-time tag (<code>5 MIN READ</code>).</p>
               </div>
               <div class="anatomy-card">
                 <span class="anatomy-num">03 &middot; MODULAR HERO &amp; SCALE</span>
@@ -1388,11 +1441,11 @@
               <div class="anatomy-card">
                 <span class="anatomy-num">04 &middot; BULLETPROOF 48PX CTA</span>
                 <strong style="display:block; font-size:13px;">Outlook VML + WCAG AA Contrast</strong>
-                <p style="font-size:11.5px; color:var(--muted); margin:4px 0 0;">`v:rect` fallback ensures rounded/solid buttons hold exact 48px tap height across Outlook Desktop &amp; Mobile.</p>
+                <p style="font-size:11.5px; color:var(--muted); margin:4px 0 0;"><code>v:rect</code> fallback ensures rounded/solid buttons hold exact 48px tap height across Outlook Desktop &amp; Mobile.</p>
               </div>
               <div class="anatomy-card" style="grid-column: span 2;">
                 <span class="anatomy-num">05 &middot; DARK MODE &amp; DELIVERABILITY QA</span>
-                <strong style="display:block; font-size:13px;">`@media (prefers-color-scheme: dark)` + `[data-ogsc]` &middot; Under 102 KB</strong>
+                <strong style="display:block; font-size:13px;"><code>@media (prefers-color-scheme: dark)</code> + <code>[data-ogsc]</code> &middot; Under 102 KB</strong>
                 <p style="font-size:11.5px; color:var(--muted); margin:4px 0 0;">Explicit dark card inversion preserves text legibility across Apple Mail &amp; Gmail Dark Mode while clean semantic tables avoid Gmail clipping.</p>
               </div>
             </div>
@@ -1410,44 +1463,44 @@
         </div>
 
         <div style="display:grid; gap:14px;">
-          <!-- DRAGGABLE VISUAL BEFORE/AFTER A/B COMPARISON SLIDER (MUJI DRIBBBLE STYLE) -->
-          <div class="ab-compare-box" id="ab-compare" style="--split: 52%;">
+          <!-- DRAGGABLE VISUAL BEFORE/AFTER A/B COMPARISON SLIDER -->
+          <div class="ab-compare-box" id="ab-compare" style="--split: 46%;">
             <div class="ab-layer ab-after">
-              <div style="display:flex; justify-content:space-between; align-items:center;">
-                <span style="background:rgba(255,255,255,0.22); padding:4px 10px; border-radius:999px; font-size:11px; font-weight:700;">AFTER &middot; VARIANT B WINNER</span>
-                <span style="font-size:12px; font-weight:700; color:#A7F3D0;">28.9% Open &middot; +41% RSVP</span>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                <span style="background:rgba(255,255,255,0.22); padding:4px 10px; border-radius:999px; font-size:10.5px; font-weight:700; white-space:nowrap;">AFTER &middot; VARIANT B</span>
+                <span style="font-size:11.5px; font-weight:700; color:#A7F3D0; white-space:nowrap;">28.9% Open &middot; +41% RSVP</span>
               </div>
               <div class="ab-mini-wire" style="background:rgba(255,255,255,0.14); border:1px solid rgba(255,255,255,0.24);">
-                <div style="display:flex; justify-content:space-between; align-items:center;">
-                  <span style="background:#FDF062; color:#1D3E3D; font-size:9.5px; font-weight:800; padding:2px 7px; border-radius:999px;">HERO VISUAL ABOVE FOLD</span>
-                  <span style="font-size:10px; opacity:0.85;">CTR: 4.1% (+78%)</span>
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                  <span style="background:#FDF062; color:#1D3E3D; font-size:9.5px; font-weight:800; padding:2px 7px; border-radius:999px;">ABOVE THE FOLD</span>
+                  <span style="font-size:10px; opacity:0.9;">CTR 4.1% (+78%)</span>
                 </div>
                 <div style="height:36px; border-radius:8px; background:linear-gradient(90deg, rgba(255,255,255,0.22), rgba(255,128,166,0.4)); display:flex; align-items:center; padding:0 10px; font-size:11px; font-weight:700;">
-                  8-Word Headline + Visual Speaker Card
+                  8-Word Headline + Hero Visual
                 </div>
-                <span style="display:inline-block; width:fit-content; background:#FFFFFF; color:var(--iris-3); font-size:11.5px; font-weight:800; padding:7px 14px; border-radius:999px;">Reserve Early-Bird Seat (48px) &rarr;</span>
+                <span style="display:inline-block; width:fit-content; background:#FFFFFF; color:var(--iris-3); font-size:11px; font-weight:800; padding:6px 13px; border-radius:999px;">Reserve Seat (48px) &rarr;</span>
               </div>
-              <div style="font-size:11.5px; opacity:0.9;">Instant visual hook + primary CTA in the first 380px viewport.</div>
+              <div style="font-size:11px; opacity:0.92; text-align:right;">Hero hook + 48px CTA above fold</div>
             </div>
 
             <div class="ab-layer ab-before">
-              <div style="display:flex; justify-content:space-between; align-items:center;">
-                <span style="background:var(--blush-bg); color:var(--blush-ink); padding:4px 10px; border-radius:999px; font-size:11px; font-weight:700;">BEFORE &middot; VARIANT A CONTROL</span>
-                <span style="font-size:12px; font-weight:700; color:var(--blush-ink);">21.4% Open &middot; 2.3% CTR</span>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                <span style="background:var(--blush-bg); color:var(--blush-ink); padding:4px 10px; border-radius:999px; font-size:10.5px; font-weight:700; white-space:nowrap;">BEFORE &middot; CONTROL A</span>
+                <span style="font-size:11.5px; font-weight:700; color:var(--blush-ink); white-space:nowrap;">21.4% Open &middot; 2.3% CTR</span>
               </div>
               <div class="ab-mini-wire" style="background:#F3F4F8; border:1px solid #E2E8F0;">
                 <div style="height:8px; width:75%; background:#CBD5E1; border-radius:4px;"></div>
                 <div style="height:8px; width:92%; background:#CBD5E1; border-radius:4px;"></div>
                 <div style="height:8px; width:88%; background:#CBD5E1; border-radius:4px;"></div>
                 <div style="height:8px; width:64%; background:#CBD5E1; border-radius:4px;"></div>
-                <span style="display:inline-block; width:fit-content; border:1px solid #CBD5E1; color:var(--muted); font-size:11px; padding:5px 10px; border-radius:6px; margin-top:4px;">View event details &rarr; (620px below fold)</span>
+                <span style="display:inline-block; width:fit-content; border:1px solid #CBD5E1; color:var(--muted); font-size:10.5px; padding:4px 9px; border-radius:6px; margin-top:4px;">View details (below fold)</span>
               </div>
-              <div style="font-size:11.5px; color:var(--muted);">Dense 4-paragraph text wall buried primary action off-screen on mobile.</div>
+              <div style="font-size:11px; color:var(--muted);">Dense prose buried CTA link</div>
             </div>
 
             <div class="ab-slider-line"></div>
             <div class="ab-knob">&harr;</div>
-            <input class="ab-range" type="range" min="10" max="90" value="52" aria-label="Drag to compare Control A and Winner B" oninput="document.getElementById('ab-compare').style.setProperty('--split', this.value + '%')">
+            <input class="ab-range" type="range" min="10" max="90" value="46" aria-label="Drag to compare Control A and Winner B" oninput="document.getElementById('ab-compare').style.setProperty('--split', this.value + '%')">
           </div>
 
           <div class="ab-rationale-bar">
@@ -1516,32 +1569,32 @@
 
       <div class="case-grid">
         <div class="tilt-card" onmousemove="tiltCard(event, this)" onmouseleave="resetTilt(this)" onclick="openLightbox('assets/project-01-editorial.png?v=2', 'Case Study 01: Multi-Brand Editorial Newsletters & Dark Mode QA')">
-          <img src="assets/project-01-editorial.png?v=2" alt="Project 01 Editorial Newsletter & QA Spec" style="height:175px;">
+          <img src="assets/project-01-editorial.png?v=2" alt="Project 01 Editorial Newsletter & QA Spec" style="height:175px; object-position:top center;">
           <strong style="font-size:14px;">01. Editorial &amp; Dark Mode QA</strong>
           <p style="font-size:12px; color:var(--muted); margin:4px 0 0;">600px/375px Daily Ledger &amp; Culinary specs + WCAG AA audit.</p>
         </div>
         <div class="tilt-card" onmousemove="tiltCard(event, this)" onmouseleave="resetTilt(this)" onclick="openLightbox('assets/project-02-ab-testing.png?v=2', 'Case Study 02: A/B Testing & Conversion Lift (Iterable 10/10/80)')">
-          <img src="assets/project-02-ab-testing.png?v=2" alt="Project 02 A/B Testing Case Study" style="height:175px;">
+          <img src="assets/project-02-ab-testing.png?v=2" alt="Project 02 A/B Testing Case Study" style="height:175px; object-position:top center;">
           <strong style="font-size:14px;">02. A/B Testing &amp; Lift Study</strong>
           <p style="font-size:12px; color:var(--muted); margin:4px 0 0;">Control vs. Variant B hierarchy driving +41% event RSVPs.</p>
         </div>
         <div class="tilt-card" onmousemove="tiltCard(event, this)" onmouseleave="resetTilt(this)" onclick="openLightbox('assets/project-03-cross-channel.png?v=2', 'Case Study 03: Cross-Channel Campaign Kit (Email, IG 1080x1350 & Web)')">
-          <img src="assets/project-03-cross-channel.png?v=2" alt="Project 03 Cross-Channel Campaign Kit" style="height:175px;">
+          <img src="assets/project-03-cross-channel.png?v=2" alt="Project 03 Cross-Channel Campaign Kit" style="height:175px; object-position:top center;">
           <strong style="font-size:14px;">03. Cross-Channel Brand Kit</strong>
           <p style="font-size:12px; color:var(--muted); margin:4px 0 0;">Unified Email Banner, IG Carousel 1080&times;1350 &amp; Web Hero.</p>
         </div>
         <div class="tilt-card" onmousemove="tiltCard(event, this)" onmouseleave="resetTilt(this)" onclick="openLightbox('assets/project-04-workflow.png?v=2', 'Case Study 04: WordPress RSS to Zapier, Handlebars & Iterable Pipeline')">
-          <img src="assets/project-04-workflow.png?v=2" alt="Project 04 Automated Newsletter Workflow" style="height:175px;">
+          <img src="assets/project-04-workflow.png?v=2" alt="Project 04 Automated Newsletter Workflow" style="height:175px; object-position:top center;">
           <strong style="font-size:14px;">04. AI &amp; Zapier Pipeline</strong>
           <p style="font-size:12px; color:var(--muted); margin:4px 0 0;">WordPress RSS &rarr; Zapier &rarr; Handlebars &rarr; Iterable QA.</p>
         </div>
         <div class="tilt-card" onmousemove="tiltCard(event, this)" onmouseleave="resetTilt(this)" onclick="openLightbox('assets/project-05-wellness-dtc.png?v=3', 'Case Study 05: Sola Wellness 3-Column DTC Email Campaign (FigCraft)')">
-          <img src="assets/project-05-wellness-dtc.png?v=3" alt="Project 05 Sola Wellness DTC Email Board" style="height:175px;">
+          <img src="assets/project-05-wellness-dtc.png?v=3" alt="Project 05 Sola Wellness DTC Email Board" style="height:175px; object-fit:contain; background:#222530; padding:6px;">
           <strong style="font-size:14px;">05. Wellness DTC Email</strong>
           <p style="font-size:12px; color:var(--muted); margin:4px 0 0;">3-column beverage showcase, VS pillar &amp; numbered Best Sellers.</p>
         </div>
         <div class="tilt-card" onmousemove="tiltCard(event, this)" onmouseleave="resetTilt(this)" onclick="openLightbox('assets/project-06-behance-collage.png?v=4', 'Case Study 06: Behance 4-Column Multi-Brand Email Collage (1400w)')">
-          <img src="assets/project-06-behance-collage.png?v=4" alt="Project 06 Behance 4-Column Email Collage" style="height:175px;">
+          <img src="assets/project-06-behance-collage.png?v=4" alt="Project 06 Behance 4-Column Email Collage" style="height:175px; object-fit:contain; background:#262626; padding:6px;">
           <strong style="font-size:14px;">06. Behance 8-Brand Grid</strong>
           <p style="font-size:12px; color:var(--muted); margin:4px 0 0;">1400px 4-column Behance collage spanning skincare, media, wellness &amp; hardware.</p>
         </div>
@@ -1561,9 +1614,9 @@
           </div>
           <div class="channel-mockup-grid">
             <div class="channel-card">
-              <div style="display:flex; justify-content:space-between; font-size:11px; font-weight:700; color:var(--muted); margin-bottom:6px;">
+              <div style="display:flex; flex-direction:column; gap:2px; font-size:11px; font-weight:700; color:var(--muted); margin-bottom:6px;">
                 <span>WEBSITE HERO &amp; EMAIL BANNER</span>
-                <span id="ch-tag" style="color:var(--iris-2);">#020B3C &middot; Serif/Sans</span>
+                <span id="ch-tag" style="color:var(--iris-2); font-size:10.5px;">#020B3C &middot; Serif/Sans</span>
               </div>
               <img id="ch-img" src="assets/hero-daily-news.jpg" alt="Brand Website & Email Hero Visual">
               <div id="ch-headline" style="font-size:13.5px; font-weight:800; margin-top:8px; color:var(--ink-strong);">Morning Dispatch: Crisp Broadsheet Authority</div>
@@ -1641,7 +1694,7 @@
               <div><strong>T-72h &amp; T-24h &middot; 02:00 PM ET</strong><br><span style="color:var(--muted); font-size:11px;">Forum Gala &amp; Fundraising Appeal &middot; 10/10/80 Test</span></div>
               <span class="sec-badge" style="margin:0;">2h Holdout</span>
             </div>
-            <div style="font-size:11.5px; color:var(--muted); padding:6px 2px;">Managed across timezone segments (`America/New_York`), suppression lists, and Iterable 2-hour winner rollouts.</div>
+            <div style="font-size:11.5px; color:var(--muted); padding:6px 2px;">Managed across timezone segments (<code>America/New_York</code>), suppression lists, and Iterable 2-hour winner rollouts.</div>
           </div>
 
           <!-- TAB 3: PROOFREADING & FORMAT QA CHECKLIST -->
@@ -1704,6 +1757,7 @@ GET https://brand.media/feed/?category=daily-digest
       </div>
 
       <div class="notion-layout">
+        <div class="table-scroll">
         <table class="notion-table">
           <thead>
             <tr><th>Template</th><th>Systems &amp; Databases Included</th><th>ID</th><th>Gumroad</th></tr>
@@ -1747,6 +1801,7 @@ GET https://brand.media/feed/?category=daily-digest
             </tr>
           </tbody>
         </table>
+        </div>
 
         <!-- LIVE NOTION FORMULA SIMULATOR -->
         <div class="notion-calc">
@@ -1801,7 +1856,7 @@ GET https://brand.media/feed/?category=daily-digest
           </div>
           <div class="bento-card">
             <strong style="font-size:15.5px; color:var(--ink-strong);">HR Super System 7-in-1 Automatic</strong>
-            <p style="font-size:13px; color:var(--muted); margin:4px 0 0;">Executive HR workbook connecting <em>DASHBOARD</em> hyperlink buttons directly to <em>DATABASE</em>, <em>PAYROLL</em>, <em>SLIP</em>, <em>KPI</em>, <em>STRUKTUR GAJI</em>, and <em>KONTRAK</em>.</p>
+            <p style="font-size:13px; color:var(--muted); margin:4px 0 0;">Executive HR workbook connecting <em>DASHBOARD</em>&nbsp;hyperlink buttons directly to <em>DATABASE</em>, <em>PAYROLL</em>, <em>SLIP</em>, <em>KPI</em>, <em>STRUKTUR GAJI</em>, and <em>KONTRAK</em>.</p>
             <div class="app-links"><a class="gumroad-pill" href="https://hellomockiva.gumroad.com/" target="_blank" rel="noopener noreferrer">View on Gumroad Store &rarr;</a></div>
           </div>
           <div class="bento-card">
@@ -1849,23 +1904,23 @@ GET https://brand.media/feed/?category=daily-digest
       </div>
 
       <div class="icons-grid">
-        <div class="tilt-card" onmousemove="tiltCard(event, this)" onmouseleave="resetTilt(this)" onclick="openLightbox('assets/3d-icon-digital-marketing.png', 'Digital Marketing 3D Icon Collection')">
-          <img src="assets/3d-icon-digital-marketing.png" alt="Digital Marketing 3D Icons">
+        <div class="tilt-card" onmousemove="tiltCard(event, this)" onmouseleave="resetTilt(this)" onclick="openLightbox('assets/3d-icon-digital-marketing.png?v=2', 'Digital Marketing 3D Icon Collection')">
+          <img src="assets/3d-icon-digital-marketing.png?v=2" alt="Digital Marketing 3D Icons" style="object-fit:contain; background:#FFFFFF;">
           <strong style="font-size:14.5px;">Digital Marketing 3D Icons</strong>
           <p style="font-size:12px; color:var(--muted); margin:4px 0 0;">Campaign megaphones, analytics &amp; badges.</p>
         </div>
-        <div class="tilt-card" onmousemove="tiltCard(event, this)" onmouseleave="resetTilt(this)" onclick="openLightbox('assets/3d-icon-chatbot.png', '3D Chatbot Icon Collection')">
-          <img src="assets/3d-icon-chatbot.png" alt="3D Chatbot Icons">
+        <div class="tilt-card" onmousemove="tiltCard(event, this)" onmouseleave="resetTilt(this)" onclick="openLightbox('assets/3d-icon-chatbot.png?v=2', '3D Chatbot Icon Collection')">
+          <img src="assets/3d-icon-chatbot.png?v=2" alt="3D Chatbot Icons" style="object-fit:contain; background:#EEF4FF;">
           <strong style="font-size:14.5px;">3D Chatbot Icon Collection</strong>
           <p style="font-size:12px; color:var(--muted); margin:4px 0 0;">Conversational UI bots &amp; speech bubbles.</p>
         </div>
-        <div class="tilt-card" onmousemove="tiltCard(event, this)" onmouseleave="resetTilt(this)" onclick="openLightbox('assets/3d-icon-autumn.png', 'Autumn 3D Icon Collection')">
-          <img src="assets/3d-icon-autumn.png" alt="Autumn 3D Icons">
+        <div class="tilt-card" onmousemove="tiltCard(event, this)" onmouseleave="resetTilt(this)" onclick="openLightbox('assets/3d-icon-autumn.png?v=2', 'Autumn 3D Icon Collection')">
+          <img src="assets/3d-icon-autumn.png?v=2" alt="Autumn 3D Icons" style="object-fit:contain; background:#EEF4FF;">
           <strong style="font-size:14.5px;">Autumn 3D Icon Collection</strong>
           <p style="font-size:12px; color:var(--muted); margin:4px 0 0;">Warm seasonal foliage &amp; cozy editorial props.</p>
         </div>
-        <div class="tilt-card" onmousemove="tiltCard(event, this)" onmouseleave="resetTilt(this)" onclick="openLightbox('assets/3d-icon-galaxy-space.png', '3D Galaxy & Space Icon Collection')">
-          <img src="assets/3d-icon-galaxy-space.png" alt="3D Galaxy Space Icons">
+        <div class="tilt-card" onmousemove="tiltCard(event, this)" onmouseleave="resetTilt(this)" onclick="openLightbox('assets/3d-icon-galaxy-space.png?v=2', '3D Galaxy & Space Icon Collection')">
+          <img src="assets/3d-icon-galaxy-space.png?v=2" alt="3D Galaxy Space Icons" style="object-fit:contain; background:#EEF4FF;">
           <strong style="font-size:14.5px;">3D Galaxy &amp; Space Icons</strong>
           <p style="font-size:12px; color:var(--muted); margin:4px 0 0;">Planets, rockets &amp; stylized cosmic shaders.</p>
         </div>
