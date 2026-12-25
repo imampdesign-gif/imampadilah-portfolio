@@ -406,6 +406,7 @@
       padding: 34px;
       margin-bottom: 28px;
       box-shadow: var(--shadow-card);
+      scroll-margin-top: 96px;
       transition: box-shadow 260ms var(--ease-out), transform 260ms var(--ease-out);
     }
 
@@ -529,6 +530,137 @@
       padding: 14px;
       display: flex;
       justify-content: center;
+      overflow-x: auto;
+      transition: background-color 220ms var(--ease-out);
+    }
+
+    .iframe-stage.dark-sim {
+      background: #141726;
+    }
+
+    .edition-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .qa-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .qa-chip {
+      background: #FFFFFF;
+      padding: 5px 10px;
+      border-radius: 999px;
+      box-shadow: 0 2px 6px rgba(45, 53, 89, 0.06);
+    }
+
+    /* SUBJECT LINE A/B MATRIX */
+    .ab-matrix {
+      background: var(--surface-soft);
+      border-radius: 18px;
+      padding: 16px 18px;
+    }
+
+    .ab-test-row {
+      width: 100%;
+      text-align: left;
+      border: 1px solid transparent;
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 2px 8px rgba(45,53,89,0.05);
+      transition: transform 180ms var(--ease-out), border-color 180ms var(--ease-out);
+    }
+
+    .ab-test-row:hover { transform: translateY(-1px); }
+    .ab-test-row.active { border-color: var(--iris-1); background: rgba(103,89,184,0.05); }
+
+    /* CAMPAIGN BOARDS, CROSS-CHANNEL KIT & PIPELINE */
+    .case-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .campaign-lab-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .channel-mockup-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.9fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .channel-card {
+      background: #FFFFFF;
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: 0 3px 12px rgba(45,53,89,0.06);
+    }
+
+    .channel-card img {
+      width: 100%;
+      height: 128px;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .pipeline-steps {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .pipe-btn {
+      border: 1px solid var(--hairline);
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: left;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 160ms var(--ease-out), border-color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+    }
+
+    .pipe-btn:hover { transform: translateY(-1px); }
+    .pipe-btn.active {
+      background: var(--iris-grad);
+      color: #FFFFFF;
+      border-color: transparent;
+    }
+    .pipe-btn.active span { color: rgba(255,255,255,0.82) !important; }
+
+    .pipe-code {
+      margin-top: 12px;
+      background: #1B1E32;
+      color: #E2E8F0;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      line-height: 1.55;
+      white-space: pre-wrap;
       overflow-x: auto;
     }
 
@@ -677,6 +809,14 @@
     .notion-table td {
       padding: 12px 14px;
       border-top: 1px solid var(--hairline);
+    }
+
+    .notion-table code {
+      white-space: nowrap;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--iris-3);
     }
 
     .notion-calc {
@@ -877,7 +1017,7 @@
     }
 
     @media (max-width: 980px) {
-      .hero-grid, .email-lab-grid, .notion-layout, .excel-grid, .icons-grid, .apps-grid {
+      .hero-grid, .email-lab-grid, .campaign-lab-grid, .channel-mockup-grid, .case-grid, .notion-layout, .excel-grid, .icons-grid, .apps-grid {
         grid-template-columns: 1fr;
       }
       .section { padding: 24px; }
@@ -905,7 +1045,8 @@
         <span>Imam Padilah, S.Kom.</span>
       </a>
       <div class="nav-links">
-        <a href="#email-work">Email &amp; Media</a>
+        <a href="#email-work">Email Lab</a>
+        <a href="#campaign-work">Campaigns &amp; QA</a>
         <a href="#notion-work">Notion Systems</a>
         <a href="#excel-work">Excel Planners</a>
         <a href="#icon-work">3D Icons</a>
@@ -944,8 +1085,8 @@
               <span style="background:rgba(255,255,255,0.22); padding:4px 10px; border-radius:999px; font-size:11px; font-weight:700;">Live Labs Below</span>
             </div>
             <div style="margin:14px 0;">
-              <div style="font-size:28px; font-weight:800; line-height:1.15;">5 Disciplines</div>
-              <div style="font-size:13px; opacity:0.9; margin-top:4px;">Drag A/B sliders, test Notion formulas, simulate Excel budgets &amp; tilt 3D icons.</div>
+              <div style="font-size:28px; font-weight:800; line-height:1.15;">6 Disciplines</div>
+              <div style="font-size:13px; opacity:0.9; margin-top:4px;">Test 3 live HTML newsletters, inspect 70FM A/B kits, simulate Notion &amp; Excel, and tilt 3D icons.</div>
             </div>
             <a href="#email-work" style="color:#FFFFFF; font-size:13px; font-weight:700; text-decoration:none; display:inline-flex; align-items:center; gap:6px;">Explore Interactive Labs &rarr;</a>
           </div>
@@ -953,7 +1094,7 @@
 
         <div class="hero-stats-card">
           <div class="h-stat"><strong>3.91</strong><span>GPA &middot; S.Kom.</span></div>
-          <div class="h-stat"><strong>24 Tabs</strong><span>Excel Engine</span></div>
+          <div class="h-stat"><strong>3 Live</strong><span>HTML Newsletters</span></div>
           <div class="h-stat"><strong>4 Packs</strong><span>3D Blender Icons</span></div>
         </div>
       </div>
@@ -962,14 +1103,15 @@
     <!-- FILTER DOCK -->
     <div class="filter-shell">
       <div class="filter-track" role="tablist">
-        <button class="filter-pill active" onclick="filterSection('all', this)">All Work (5)</button>
-        <button class="filter-pill" onclick="filterSection('email', this)">Email &amp; Media</button>
+        <button class="filter-pill active" onclick="filterSection('all', this)">All Work (6)</button>
+        <button class="filter-pill" onclick="filterSection('email', this)">Email Lab</button>
+        <button class="filter-pill" onclick="filterSection('campaigns', this)">Campaigns &amp; QA</button>
         <button class="filter-pill" onclick="filterSection('notion', this)">Notion Templates</button>
         <button class="filter-pill" onclick="filterSection('excel', this)">Excel Planners</button>
         <button class="filter-pill" onclick="filterSection('3d', this)">3D Icons</button>
         <button class="filter-pill" onclick="filterSection('apps', this)">Desktop Apps</button>
       </div>
-      <span id="filter-status" style="font-size:12.5px; font-weight:600; color:var(--muted);">Showing all 5 interactive sections</span>
+      <span id="filter-status" style="font-size:12.5px; font-weight:600; color:var(--muted);">Showing all 6 interactive sections</span>
     </div>
 
     <!-- SECTION 1: INTERACTIVE EMAIL LAB + DRAGGABLE A/B SLIDER -->
@@ -977,24 +1119,39 @@
       <div class="sec-head">
         <div>
           <span class="sec-badge iris">Interactive Email Lab &middot; 70 Faces Media Spec</span>
-          <h2>Responsive Editorial Newsletters &amp; A/B Comparison Slider</h2>
-          <p class="sec-sub">Switch between 600px Desktop and 375px Mobile viewports in real time, and drag the interactive Before/After A/B conversion slider on the right.</p>
+          <h2>Multi-Brand Responsive Newsletters &amp; A/B Optimization</h2>
+          <p class="sec-sub">Switch across 3 responsive HTML email brands (Daily News, Weekly Culinary &amp; Event Gala), toggle 600px/375px viewports &amp; Dark Mode, and compare A/B test lifts.</p>
         </div>
         <div class="seg-pills">
           <button class="seg-btn active" onclick="setEmailWidth('desktop', this)">600px Desktop</button>
           <button class="seg-btn" onclick="setEmailWidth('mobile', this)">375px Mobile</button>
-          <a class="seg-btn" href="daily-ledger-newsletter.html" target="_blank" style="text-decoration:none; background:var(--iris-grad); color:#FFFFFF;">Open Full Email</a>
+          <button class="seg-btn" id="dark-toggle-btn" onclick="toggleEmailDark(this)">Dark Mode QA</button>
+          <a class="seg-btn" id="email-open-link" href="daily-ledger-newsletter.html" target="_blank" style="text-decoration:none; background:var(--iris-grad); color:#FFFFFF;">Open Full Email</a>
         </div>
       </div>
 
       <div class="email-lab-grid">
         <div class="preview-frame-shell">
-          <div class="iframe-stage">
+          <div class="edition-bar">
+            <div class="seg-pills">
+              <button class="seg-btn active" onclick="setEmailEdition('daily-ledger-newsletter.html', 'JTA Broadsheet Spec', this)">Daily News (JTA)</button>
+              <button class="seg-btn" onclick="setEmailEdition('culinary-weekly-newsletter.html', 'The Nosher Culinary Spec', this)">Weekly Culinary (Nosher)</button>
+              <button class="seg-btn" onclick="setEmailEdition('event-fundraising-newsletter.html', 'Kveller Event Variant B', this)">Event Gala (Kveller)</button>
+            </div>
+            <span id="edition-badge" class="sec-badge iris" style="margin:0;">JTA Broadsheet Spec</span>
+          </div>
+          <div class="iframe-stage" id="iframe-stage">
             <iframe id="email-preview" src="daily-ledger-newsletter.html" title="Responsive Email Preview"></iframe>
+          </div>
+          <div class="qa-strip">
+            <span class="qa-chip">&#10003; Outlook MSO Tables</span>
+            <span class="qa-chip">&#10003; Dark Mode CSS</span>
+            <span class="qa-chip">&#10003; 48px Accessible CTA</span>
+            <span class="qa-chip">&#10003; Handlebars + Preheader QA</span>
           </div>
         </div>
 
-        <div style="display:grid; gap:18px;">
+        <div style="display:grid; gap:16px;">
           <!-- DRAGGABLE BEFORE/AFTER A/B COMPARISON SLIDER -->
           <div class="ab-compare-box" id="ab-compare" style="--split: 55%;">
             <div class="ab-layer ab-after">
@@ -1026,18 +1183,150 @@
             <input class="ab-range" type="range" min="10" max="90" value="55" aria-label="Drag to compare Control A and Winner B" oninput="document.getElementById('ab-compare').style.setProperty('--split', this.value + '%')">
           </div>
 
+          <!-- SUBJECT LINE & PREVIEW TEXT A/B MATRIX -->
+          <div class="ab-matrix">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong style="font-size:14px;">Subject Line &amp; Preview Text A/B Matrix</strong>
+              <span class="sec-badge green" style="margin:0;">Iterable 10/10/80</span>
+            </div>
+            <button class="ab-test-row active" onclick="selectAbRow(0, this)">
+              <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:800; color:var(--iris-3);">
+                <span>Test #1 &middot; Daily News Digest</span>
+                <span style="color:#0D8C30;">+24% Open Lift</span>
+              </div>
+              <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">Control: "Tuesday Morning Update" &rarr; <strong>Winner: "3 Stories Reshaping Civic Culture Today"</strong></div>
+            </button>
+            <button class="ab-test-row" onclick="selectAbRow(1, this)">
+              <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:800; color:var(--iris-3);">
+                <span>Test #2 &middot; Culinary Weekly Feature</span>
+                <span style="color:#0D8C30;">+31% CTR Lift</span>
+              </div>
+              <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">Preview Test: Specific sensory ingredients ("Fennel &amp; Cardamom") outperformed generic intro.</div>
+            </button>
+            <button class="ab-test-row" onclick="selectAbRow(2, this)">
+              <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:800; color:var(--iris-3);">
+                <span>Test #3 &middot; Fundraising &amp; Gala RSVP</span>
+                <span style="color:#0D8C30;">+41% Conversion</span>
+              </div>
+              <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">Dynamic <code>{{firstName}}</code> personalization + 48px button above the fold.</div>
+            </button>
+            <div id="ab-detail-note" style="margin-top:8px; font-size:11.5px; color:var(--ink); background:#FFFFFF; padding:8px 10px; border-radius:10px; border:1px solid var(--hairline);">
+              <strong>Hypothesis #1:</strong> Curiosity-gap numerals + 88-char preheader complement increase mobile inbox scan speed vs. generic date labels.
+            </div>
+          </div>
+
           <div class="soft-box">
             <div style="display:flex; justify-content:space-between; align-items:center;">
-              <strong style="font-size:14px;">70FM Multi-Brand Tokens &amp; Handlebars</strong>
+              <strong style="font-size:14px;">70FM Multi-Brand Tokens</strong>
               <span style="font-size:11.5px; color:var(--muted);">Click hex to copy</span>
             </div>
             <div class="swatch-row">
-              <button class="swatch-btn" onclick="copyHex('#6759B8')"><div class="swatch-dot" style="background:#6759B8;"></div>#6759B8</button>
-              <button class="swatch-btn" onclick="copyHex('#FF80A6')"><div class="swatch-dot" style="background:#FF80A6;"></div>#FF80A6</button>
+              <button class="swatch-btn" onclick="copyHex('#020B3C')"><div class="swatch-dot" style="background:#020B3C;"></div>#020B3C</button>
               <button class="swatch-btn" onclick="copyHex('#FDF062')"><div class="swatch-dot" style="background:#FDF062;"></div>#FDF062</button>
-              <button class="swatch-btn" onclick="copyHex('#10B93E')"><div class="swatch-dot" style="background:#10B93E;"></div>#10B93E</button>
+              <button class="swatch-btn" onclick="copyHex('#8B213B')"><div class="swatch-dot" style="background:#8B213B;"></div>#8B213B</button>
+              <button class="swatch-btn" onclick="copyHex('#AD0059')"><div class="swatch-dot" style="background:#AD0059;"></div>#AD0059</button>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW SECTION: 70 FACES MEDIA CASE STUDIES, CROSS-CHANNEL KIT & AUTOMATION WORKFLOW -->
+    <section id="campaign-work" class="section reveal" data-cat="campaigns">
+      <div class="sec-head">
+        <div>
+          <span class="sec-badge">Email &amp; Design Associate Spec &middot; FigCraft Boards + Zapier ESP</span>
+          <h2>Multi-Brand Campaign Kit, Case Study Boards &amp; RSS Automation</h2>
+          <p class="sec-sub">Click any FigCraft board below to inspect full deliverables, switch brand styles across Email/Social/Web, or trace the automated WordPress &rarr; Zapier &rarr; Iterable workflow.</p>
+        </div>
+      </div>
+
+      <div class="case-grid">
+        <div class="tilt-card" onmousemove="tiltCard(event, this)" onmouseleave="resetTilt(this)" onclick="openLightbox('assets/project-01-editorial.png', 'Case Study 01: Multi-Brand Editorial Newsletters & Dark Mode QA')">
+          <img src="assets/project-01-editorial.png" alt="Project 01 Editorial Newsletter & QA Spec" style="height:175px;">
+          <strong style="font-size:14px;">01. Editorial &amp; Dark Mode QA</strong>
+          <p style="font-size:12px; color:var(--muted); margin:4px 0 0;">600px/375px JTA &amp; Nosher newsletter specs + WCAG AA audit.</p>
+        </div>
+        <div class="tilt-card" onmousemove="tiltCard(event, this)" onmouseleave="resetTilt(this)" onclick="openLightbox('assets/project-02-ab-testing.png', 'Case Study 02: A/B Testing & Conversion Lift (Iterable 10/10/80)')">
+          <img src="assets/project-02-ab-testing.png" alt="Project 02 A/B Testing Case Study" style="height:175px;">
+          <strong style="font-size:14px;">02. A/B Testing &amp; Lift Study</strong>
+          <p style="font-size:12px; color:var(--muted); margin:4px 0 0;">Control vs. Variant B hierarchy driving +41% event RSVPs.</p>
+        </div>
+        <div class="tilt-card" onmousemove="tiltCard(event, this)" onmouseleave="resetTilt(this)" onclick="openLightbox('assets/project-03-cross-channel.png', 'Case Study 03: Cross-Channel Campaign Kit (Email, IG 1080x1350 & Web)')">
+          <img src="assets/project-03-cross-channel.png" alt="Project 03 Cross-Channel Campaign Kit" style="height:175px;">
+          <strong style="font-size:14px;">03. Cross-Channel Brand Kit</strong>
+          <p style="font-size:12px; color:var(--muted); margin:4px 0 0;">Unified Email Banner, IG Carousel 1080&times;1350 &amp; Web Hero.</p>
+        </div>
+        <div class="tilt-card" onmousemove="tiltCard(event, this)" onmouseleave="resetTilt(this)" onclick="openLightbox('assets/project-04-workflow.png', 'Case Study 04: WordPress RSS to Zapier, Handlebars & Iterable Pipeline')">
+          <img src="assets/project-04-workflow.png" alt="Project 04 Automated Newsletter Workflow" style="height:175px;">
+          <strong style="font-size:14px;">04. AI &amp; Zapier Pipeline</strong>
+          <p style="font-size:12px; color:var(--muted); margin:4px 0 0;">WordPress RSS &rarr; Zapier &rarr; Handlebars &rarr; Iterable QA.</p>
+        </div>
+      </div>
+
+      <div class="campaign-lab-grid">
+        <!-- CROSS-CHANNEL BRAND SWITCHER -->
+        <div class="soft-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <strong style="font-size:14.5px;">Cross-Channel Brand Guideline Switcher</strong>
+            <div class="seg-pills">
+              <button class="seg-btn active" onclick="switchChannelBrand('jta', this)">JTA News</button>
+              <button class="seg-btn" onclick="switchChannelBrand('nosher', this)">The Nosher</button>
+              <button class="seg-btn" onclick="switchChannelBrand('kveller', this)">Kveller Gala</button>
+            </div>
+          </div>
+          <div class="channel-mockup-grid">
+            <div class="channel-card">
+              <div style="display:flex; justify-content:space-between; font-size:11px; font-weight:700; color:var(--muted); margin-bottom:6px;">
+                <span>EMAIL HERO (600&times;260) &amp; WEB</span>
+                <span id="ch-tag" style="color:var(--iris-2);">#020B3C &middot; Serif/Sans</span>
+              </div>
+              <img id="ch-img" src="assets/hero-daily-news.jpg" alt="Brand Campaign Visual">
+              <div id="ch-headline" style="font-size:14px; font-weight:800; margin-top:8px; color:var(--ink-strong);">Morning Dispatch: Crisp Broadsheet Authority</div>
+              <p id="ch-rationale" style="font-size:12px; color:var(--muted); margin:4px 0 0;">High-contrast navy + yellow CTA cuts morning scan friction on mobile and desktop.</p>
+            </div>
+            <div class="channel-card" style="display:flex; flex-direction:column; justify-content:space-between;">
+              <div>
+                <div style="font-size:11px; font-weight:700; color:var(--muted); margin-bottom:6px;">IG FEED (1080&times;1350) SYNC</div>
+                <div id="ch-ig-preview" style="border-radius:12px; padding:14px; color:#FFFFFF; background:linear-gradient(150deg, #020B3C, #211FAD);">
+                  <span id="ch-ig-pill" style="display:inline-block; background:#FDF062; color:#020B3C; font-size:10px; font-weight:800; padding:3px 8px; border-radius:999px;">DAILY BRIEFING</span>
+                  <div id="ch-ig-title" style="font-size:14px; font-weight:800; margin-top:10px; line-height:1.3;">5 Things Shaping Global Culture Today</div>
+                  <div style="font-size:11px; opacity:0.85; margin-top:8px;">Swipe Carousel &rarr;</div>
+                </div>
+              </div>
+              <div style="font-size:11.5px; color:var(--muted); margin-top:10px;">Coordinated typography &amp; alt-text maintained across Email, Social &amp; Web.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- AUTOMATION WORKFLOW: WORDPRESS RSS -> ZAPIER -> HANDLEBARS -> ITERABLE -->
+        <div class="soft-box">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="font-size:14.5px;">Editorial Automation &amp; Iterable QA Pipeline</strong>
+            <span class="sec-badge iris" style="margin:0;">~45m Saved / Issue</span>
+          </div>
+          <div class="pipeline-steps">
+            <button class="pipe-btn active" onclick="selectPipeStep('rss', this)">
+              <strong style="font-size:12.5px;">1. WordPress RSS Trigger</strong><br>
+              <span style="font-size:11px; color:var(--muted);">Auto-ingest new articles</span>
+            </button>
+            <button class="pipe-btn" onclick="selectPipeStep('zapier', this)">
+              <strong style="font-size:12.5px;">2. Zapier + AI Draft</strong><br>
+              <span style="font-size:11px; color:var(--muted);">Generate 3 subject line tests</span>
+            </button>
+            <button class="pipe-btn" onclick="selectPipeStep('handlebars', this)">
+              <strong style="font-size:12.5px;">3. Handlebars Template</strong><br>
+              <span style="font-size:11px; color:var(--muted);">Dynamic block population</span>
+            </button>
+            <button class="pipe-btn" onclick="selectPipeStep('qa', this)">
+              <strong style="font-size:12.5px;">4. Iterable &amp; Client QA</strong><br>
+              <span style="font-size:11px; color:var(--muted);">Dark mode &amp; 10/10/80 send</span>
+            </button>
+          </div>
+          <div class="pipe-code" id="pipe-code">// Step 1: WordPress RSS Feed Ingestion
+GET https://brand.media/feed/?category=daily-digest
+&rarr; Extracts: title, excerpt, hero_img_url, alt_text, utm_campaign
+&rarr; Validates image dimensions (1200px @2x retina) &amp; missing alt attributes</div>
         </div>
       </div>
     </section>
@@ -1351,14 +1640,133 @@
         if (match) sec.classList.add('is-visible');
       });
       document.getElementById('filter-status').textContent =
-        cat === 'all' ? 'Showing all 5 interactive sections' : 'Filtered: ' + btn.textContent;
+        cat === 'all' ? 'Showing all 6 interactive sections' : 'Filtered: ' + btn.textContent;
     }
 
-    // Email Preview Width
+    // Email Edition, Width & Dark Mode Simulator
+    var emailDarkActive = false;
+
     function setEmailWidth(mode, btn) {
       document.getElementById('email-preview').classList.toggle('mobile', mode === 'mobile');
+      btn.parentElement.querySelectorAll('.seg-btn[onclick*="setEmailWidth"]').forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+    }
+
+    function applyIframeDarkMode() {
+      var iframe = document.getElementById('email-preview');
+      try {
+        var doc = iframe.contentDocument || iframe.contentWindow.document;
+        if (!doc || !doc.head) return;
+        var existing = doc.getElementById('portfolio-dark-sim');
+        if (existing) existing.remove();
+        if (emailDarkActive) {
+          var st = doc.createElement('style');
+          st.id = 'portfolio-dark-sim';
+          st.textContent =
+            'body, .email-bg { background-color: #0F1221 !important; }' +
+            '.email-card { background-color: #1A1D31 !important; border-color: #2E3454 !important; }' +
+            '.brief-card, .recipe-card, .metric-box { background-color: #22263E !important; border-color: #363D61 !important; }' +
+            '.note-banner, .donor-card { background-color: #281B38 !important; }' +
+            'h1, h2, h3, strong, .dark-text { color: #F8FAFC !important; }' +
+            'p, td, span, .dark-muted { color: #CBD5E1 !important; }' +
+            '.dark-accent { color: #F9A8D4 !important; }';
+          doc.head.appendChild(st);
+        }
+      } catch (e) {}
+    }
+
+    function toggleEmailDark(btn) {
+      emailDarkActive = !emailDarkActive;
+      btn.classList.toggle('active', emailDarkActive);
+      document.getElementById('iframe-stage').classList.toggle('dark-sim', emailDarkActive);
+      applyIframeDarkMode();
+    }
+
+    function setEmailEdition(file, label, btn) {
+      var iframe = document.getElementById('email-preview');
       btn.parentElement.querySelectorAll('.seg-btn').forEach(function(b) { b.classList.remove('active'); });
       btn.classList.add('active');
+      document.getElementById('edition-badge').textContent = label;
+      document.getElementById('email-open-link').href = file;
+      iframe.onload = applyIframeDarkMode;
+      iframe.src = file;
+    }
+
+    // Subject Line A/B Matrix Details
+    var abDetails = [
+      '<strong>Hypothesis #1:</strong> Curiosity-gap numerals + 88-char preheader complement increase mobile inbox scan speed vs. generic date labels.',
+      '<strong>Hypothesis #2:</strong> Sensory ingredient cues in preview text lifted Recipe Card click-through by +31% across weekend sends.',
+      '<strong>Hypothesis #3:</strong> Iterable 10/10/80 auto-winner test confirmed dynamic <code>{{firstName}}</code> + 48px high-contrast CTA lifted donor RSVPs +41%.'
+    ];
+    function selectAbRow(idx, btn) {
+      btn.parentElement.querySelectorAll('.ab-test-row').forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      document.getElementById('ab-detail-note').innerHTML = abDetails[idx];
+    }
+
+    // Cross-Channel Brand Switcher
+    var channelData = {
+      jta: {
+        img: 'assets/hero-daily-news.jpg',
+        tag: '#020B3C &middot; Broadsheet Serif/Sans',
+        headline: 'Morning Dispatch: Crisp Broadsheet Authority',
+        rationale: 'High-contrast navy + yellow CTA cuts morning scan friction on mobile and desktop.',
+        igBg: 'linear-gradient(150deg, #020B3C, #211FAD)',
+        igPill: 'DAILY BRIEFING',
+        igPillBg: '#FDF062',
+        igPillColor: '#020B3C',
+        igTitle: '5 Things Shaping Global Culture Today'
+      },
+      nosher: {
+        img: 'assets/hero-culinary-culture.jpg',
+        tag: '#8B213B &middot; Warm Editorial Georgia',
+        headline: 'Table &amp; Culture: Warm Recipe Storytelling',
+        rationale: 'Cream canvas (#FDFAF6) and berry typography honor food photography with 7.4:1 contrast.',
+        igBg: 'linear-gradient(150deg, #8B213B, #5B1325)',
+        igPill: 'WEEKEND MENU',
+        igPillBg: '#FFE8ED',
+        igPillColor: '#8B213B',
+        igTitle: 'Warm Citrus &amp; Olive Oil Heritage Recipes'
+      },
+      kveller: {
+        img: 'assets/event-community-gala.jpg',
+        tag: '#AD0059 &middot; High-Energy Community CTA',
+        headline: 'Fall Gala &amp; Appeal: Direct Event Conversion',
+        rationale: 'Bold magenta + teal anchor draws eye tracking straight from speaker photo to RSVP button.',
+        igBg: 'linear-gradient(150deg, #1D3E3D, #AD0059)',
+        igPill: 'EARLY-BIRD RSVP',
+        igPillBg: '#E3E600',
+        igPillColor: '#1D3E3D',
+        igTitle: 'Reserve Your Gala Seat Before Thursday'
+      }
+    };
+    function switchChannelBrand(key, btn) {
+      var d = channelData[key];
+      btn.parentElement.querySelectorAll('.seg-btn').forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      document.getElementById('ch-img').src = d.img;
+      document.getElementById('ch-tag').innerHTML = d.tag;
+      document.getElementById('ch-headline').innerHTML = d.headline;
+      document.getElementById('ch-rationale').textContent = d.rationale;
+      document.getElementById('ch-ig-preview').style.background = d.igBg;
+      var pill = document.getElementById('ch-ig-pill');
+      pill.textContent = d.igPill;
+      pill.style.background = d.igPillBg;
+      pill.style.color = d.igPillColor;
+      document.getElementById('ch-ig-title').innerHTML = d.igTitle;
+    }
+
+    // WordPress -> Zapier -> Handlebars -> Iterable Pipeline
+    var pipeSnippets = {
+      rss: '// Step 1: WordPress RSS Feed Ingestion\nGET https://brand.media/feed/?category=daily-digest\n-> Extracts: title, excerpt, hero_img_url, alt_text, utm_campaign\n-> Validates image dimensions (1200px @2x retina) & missing alt attributes',
+      zapier: '// Step 2: Zapier Webhook + Human-in-the-Loop AI\nZapier Formatter -> Trims preheader to <= 88 characters\nAI Prompt -> Drafts 3 A/B subject lines aligned to brand voice\nArt Director / Associate reviews copy & approves Iterable draft',
+      handlebars: '{{#each rss.articles}}\n  <h2 style="font-size:18px; margin:0 0 6px;">{{this.title}}</h2>\n  <p style="font-size:14px; color:#4B5563;">{{truncate this.excerpt 130}}</p>\n  <a href="{{this.url}}?utm_source=iterable&utm_campaign={{../campaignId}}">Read Story -></a>\n{{/each}}',
+      qa: '// Step 4: Pre-Flight QA & Iterable 10/10/80 Send\n[PASS] 600px Desktop & 375px Mobile stacking verified\n[PASS] Gmail, Apple Mail & Outlook Dark Mode (@media + [data-ogsc])\n[PASS] 48px primary CTA button + WCAG AA color contrast (>= 4.5:1)\n[SENT] 10% A / 10% B holdout (2h) -> 80% automatic winning send'
+    };
+    function selectPipeStep(step, btn) {
+      btn.parentElement.querySelectorAll('.pipe-btn').forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      document.getElementById('pipe-code').textContent = pipeSnippets[step];
     }
 
     // Notion Filter & Live Formula 2.0 Simulator
