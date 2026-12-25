@@ -723,6 +723,139 @@
       outline: none;
     }
 
+    /* EMAIL CLIENT INBOX CHROME, IPHONE BEZEL & ANATOMY SPECS */
+    .inbox-chrome {
+      background: #FFFFFF;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      border: 1px solid var(--hairline);
+      box-shadow: 0 2px 10px rgba(45, 53, 89, 0.05);
+    }
+
+    .inbox-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .mac-dots { display: inline-flex; gap: 5px; align-items: center; }
+    .mac-dots span { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+
+    .inbox-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .inbox-avatar {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: #020B3C;
+      color: #FDF062;
+      font-size: 11.5px;
+      font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .device-bezel {
+      position: relative;
+      transition: all 240ms var(--ease-spring);
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+
+    .device-bezel.iphone-bezel {
+      width: fit-content;
+      padding: 28px 10px 14px;
+      background: #1B1D29;
+      border-radius: 36px;
+      box-shadow: 0 20px 44px rgba(15, 18, 33, 0.34), inset 0 0 0 2px #343850;
+    }
+
+    .device-bezel.iphone-bezel::before {
+      content: '';
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 82px;
+      height: 11px;
+      border-radius: 999px;
+      background: #0B0D14;
+    }
+
+    .anatomy-panel, .code-panel {
+      display: none;
+      width: 100%;
+      border-radius: 12px;
+    }
+
+    .anatomy-panel.active {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      padding: 16px;
+      background: #FFFFFF;
+      min-height: 460px;
+      align-content: start;
+    }
+
+    .anatomy-card {
+      background: var(--surface-soft);
+      border-radius: 14px;
+      padding: 14px;
+      border: 1px dashed rgba(103, 89, 184, 0.36);
+    }
+
+    .anatomy-num {
+      display: inline-block;
+      background: var(--iris-grad);
+      color: #FFFFFF;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .code-panel.active {
+      display: block;
+      background: #181A2C;
+      color: #E2E8F0;
+      padding: 18px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      max-height: 540px;
+      overflow-y: auto;
+    }
+
+    /* MINIATURE VISUAL WIREFRAMES IN A/B SLIDER */
+    .ab-mini-wire {
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin: 8px 0;
+      display: grid;
+      gap: 6px;
+    }
+
+    .ab-rationale-bar {
+      background: var(--surface-soft);
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 11.5px;
+      color: var(--ink);
+      display: grid;
+      gap: 4px;
+    }
+
     iframe#email-preview {
       width: 600px;
       height: 580px;
@@ -738,7 +871,7 @@
       position: relative;
       border-radius: 20px;
       overflow: hidden;
-      height: 290px;
+      height: 318px;
       box-shadow: var(--shadow-card);
       user-select: none;
       background: #1C1A33;
@@ -1076,7 +1209,7 @@
     }
 
     @media (max-width: 980px) {
-      .hero-grid, .email-lab-grid, .campaign-lab-grid, .channel-mockup-grid, .case-grid, .notion-layout, .excel-grid, .icons-grid, .apps-grid {
+      .hero-grid, .email-lab-grid, .campaign-lab-grid, .channel-mockup-grid, .case-grid, .anatomy-panel.active, .notion-layout, .excel-grid, .icons-grid, .apps-grid {
         grid-template-columns: 1fr;
       }
       .section { padding: 24px; }
@@ -1182,10 +1315,13 @@
           <p class="sec-sub">Switch across 3 responsive HTML email brands (Daily News, Weekly Culinary &amp; Event Gala), toggle 600px/375px viewports &amp; Dark Mode, and compare A/B test lifts.</p>
         </div>
         <div class="seg-pills">
-          <button class="seg-btn active" onclick="setEmailWidth('desktop', this)">600px Desktop</button>
-          <button class="seg-btn" onclick="setEmailWidth('mobile', this)">375px Mobile</button>
-          <button class="seg-btn" id="dark-toggle-btn" onclick="toggleEmailDark(this)">Dark Mode QA</button>
-          <a class="seg-btn" id="email-open-link" href="daily-ledger-newsletter.html" target="_blank" style="text-decoration:none; background:var(--iris-grad); color:#FFFFFF;">Open Full Email</a>
+          <button class="seg-btn active" onclick="setEmailView('visual', this)">Visual</button>
+          <button class="seg-btn" onclick="setEmailView('anatomy', this)">Anatomy Specs</button>
+          <button class="seg-btn" onclick="setEmailView('code', this)">HTML Source</button>
+          <button class="seg-btn active" onclick="setEmailWidth('desktop', this)">600px</button>
+          <button class="seg-btn" onclick="setEmailWidth('mobile', this)">iPhone 375px</button>
+          <button class="seg-btn" id="dark-toggle-btn" onclick="toggleEmailDark(this)">Dark QA</button>
+          <a class="seg-btn" id="email-open-link" href="daily-ledger-newsletter.html" target="_blank" style="text-decoration:none; background:var(--iris-grad); color:#FFFFFF;">Open Email</a>
         </div>
       </div>
 
@@ -1193,53 +1329,128 @@
         <div class="preview-frame-shell">
           <div class="edition-bar">
             <div class="seg-pills">
-              <button class="seg-btn active" onclick="setEmailEdition('daily-ledger-newsletter.html', 'JTA Broadsheet Spec', this)">Daily News (JTA)</button>
-              <button class="seg-btn" onclick="setEmailEdition('culinary-weekly-newsletter.html', 'The Nosher Culinary Spec', this)">Weekly Culinary (Nosher)</button>
-              <button class="seg-btn" onclick="setEmailEdition('event-fundraising-newsletter.html', 'Kveller Event Variant B', this)">Event Gala (Kveller)</button>
+              <button class="seg-btn active" onclick="setEmailEdition('daily-ledger-newsletter.html', 'jta', this)">Daily News (JTA)</button>
+              <button class="seg-btn" onclick="setEmailEdition('culinary-weekly-newsletter.html', 'nosher', this)">Weekly Culinary (Nosher)</button>
+              <button class="seg-btn" onclick="setEmailEdition('event-fundraising-newsletter.html', 'kveller', this)">Event Gala (Kveller)</button>
             </div>
             <span id="edition-badge" class="sec-badge iris" style="margin:0;">JTA Broadsheet Spec</span>
           </div>
-          <div class="iframe-stage" id="iframe-stage">
-            <iframe id="email-preview" src="daily-ledger-newsletter.html" title="Responsive Email Preview"></iframe>
+
+          <!-- REALISTIC EMAIL CLIENT INBOX CHROME (RGE / DRIBBBLE PATTERN) -->
+          <div class="inbox-chrome">
+            <div class="inbox-top">
+              <div class="mac-dots">
+                <span style="background:#FF5F56;"></span>
+                <span style="background:#FFBD2E;"></span>
+                <span style="background:#27C93F;"></span>
+                <span style="margin-left:6px; font-weight:700; color:var(--ink);">Inbox Preview &middot; Apple Mail / Gmail</span>
+              </div>
+              <span id="inbox-stack">Built with FigCraft &middot; HTML/VML &middot; Iterable</span>
+            </div>
+            <div class="inbox-row">
+              <div class="inbox-avatar" id="inbox-avatar">JTA</div>
+              <div style="min-width:0; flex:1;">
+                <div style="display:flex; justify-content:space-between; font-size:12px;">
+                  <strong id="inbox-from" style="color:var(--ink-strong);">JTA Daily Briefing &lt;briefing@jta.org&gt;</strong>
+                  <span style="color:var(--muted); font-size:11px;">07:00 AM ET</span>
+                </div>
+                <div id="inbox-subj" style="font-size:12.5px; font-weight:700; color:var(--iris-3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">3 Stories Reshaping Civic Culture Today</div>
+                <div id="inbox-pre" style="font-size:11.5px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Inside the digital newsrooms reshaping morning briefings + Waiting for 61 podcast.</div>
+              </div>
+            </div>
           </div>
+
+          <div class="iframe-stage" id="iframe-stage">
+            <div class="device-bezel" id="device-bezel">
+              <iframe id="email-preview" src="daily-ledger-newsletter.html" title="Responsive Email Preview"></iframe>
+            </div>
+
+            <!-- DRIBBBLE ANATOMY SPECS MODE -->
+            <div class="anatomy-panel" id="anatomy-panel">
+              <div class="anatomy-card">
+                <span class="anatomy-num">01 &middot; INBOX HOOK &amp; PREHEADER</span>
+                <strong style="display:block; font-size:13px;">Subject <= 50c &middot; Preheader <= 90c</strong>
+                <p style="font-size:11.5px; color:var(--muted); margin:4px 0 0;">Hidden zero-width spacer prevents body nav text from leaking into Gmail / iOS preview snippets.</p>
+              </div>
+              <div class="anatomy-card">
+                <span class="anatomy-num">02 &middot; MASTHEAD &amp; AUTHOR BYLINE</span>
+                <strong style="display:block; font-size:13px;">Editorial Identity + Credibility</strong>
+                <p style="font-size:11.5px; color:var(--muted); margin:4px 0 0;">Typography-driven brand header paired with circular author avatar &amp; reading-time tag (`5 MIN READ`).</p>
+              </div>
+              <div class="anatomy-card">
+                <span class="anatomy-num">03 &middot; MODULAR HERO &amp; SCALE</span>
+                <strong style="display:block; font-size:13px;">600px Grid &middot; Georgia 28px / Sans 15px</strong>
+                <p style="font-size:11.5px; color:var(--muted); margin:4px 0 0;">28px section padding preserves generous whitespace; dual-column blocks collapse cleanly to 375px single column.</p>
+              </div>
+              <div class="anatomy-card">
+                <span class="anatomy-num">04 &middot; BULLETPROOF 48PX CTA</span>
+                <strong style="display:block; font-size:13px;">Outlook VML + WCAG AA Contrast</strong>
+                <p style="font-size:11.5px; color:var(--muted); margin:4px 0 0;">`v:rect` fallback ensures rounded/solid buttons hold exact 48px tap height across Outlook Desktop &amp; Mobile.</p>
+              </div>
+              <div class="anatomy-card" style="grid-column: span 2;">
+                <span class="anatomy-num">05 &middot; DARK MODE &amp; DELIVERABILITY QA</span>
+                <strong style="display:block; font-size:13px;">`@media (prefers-color-scheme: dark)` + `[data-ogsc]` &middot; Under 102 KB</strong>
+                <p style="font-size:11.5px; color:var(--muted); margin:4px 0 0;">Explicit dark card inversion preserves text legibility across Apple Mail &amp; Gmail Dark Mode while clean semantic tables avoid Gmail clipping.</p>
+              </div>
+            </div>
+
+            <!-- LIVE HTML + HANDLEBARS SOURCE VIEW -->
+            <div class="code-panel" id="code-panel"></div>
+          </div>
+
           <div class="qa-strip">
-            <span class="qa-chip">&#10003; Outlook MSO Tables</span>
-            <span class="qa-chip">&#10003; Dark Mode CSS</span>
-            <span class="qa-chip">&#10003; 48px Accessible CTA</span>
-            <span class="qa-chip">&#10003; Handlebars + Preheader QA</span>
+            <span class="qa-chip">&#10003; Inbox Chrome Preview</span>
+            <span class="qa-chip">&#10003; Outlook VML Tables</span>
+            <span class="qa-chip">&#10003; Dark Mode [data-ogsc]</span>
+            <span class="qa-chip">&#10003; 48px CTA &middot; WCAG AA</span>
           </div>
         </div>
 
-        <div style="display:grid; gap:16px;">
-          <!-- DRAGGABLE BEFORE/AFTER A/B COMPARISON SLIDER -->
-          <div class="ab-compare-box" id="ab-compare" style="--split: 55%;">
+        <div style="display:grid; gap:14px;">
+          <!-- DRAGGABLE VISUAL BEFORE/AFTER A/B COMPARISON SLIDER (MUJI DRIBBBLE STYLE) -->
+          <div class="ab-compare-box" id="ab-compare" style="--split: 52%;">
             <div class="ab-layer ab-after">
-              <div style="display:flex; justify-content:space-between;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
                 <span style="background:rgba(255,255,255,0.22); padding:4px 10px; border-radius:999px; font-size:11px; font-weight:700;">AFTER &middot; VARIANT B WINNER</span>
-                <span style="font-size:12px; font-weight:700; color:#A7F3D0;">+41% RSVP Lift</span>
+                <span style="font-size:12px; font-weight:700; color:#A7F3D0;">28.9% Open &middot; +41% RSVP</span>
               </div>
-              <div>
-                <h3 style="margin:0 0 6px; font-size:20px;">Above-the-Fold High-Contrast CTA</h3>
-                <p style="margin:0; font-size:12.5px; opacity:0.9;">Open: 28.9% (+35%) &middot; CTR: 4.1% (+78%) &middot; 48px accessible button &amp; Iterable 10/10/80 test.</p>
+              <div class="ab-mini-wire" style="background:rgba(255,255,255,0.14); border:1px solid rgba(255,255,255,0.24);">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span style="background:#FDF062; color:#1D3E3D; font-size:9.5px; font-weight:800; padding:2px 7px; border-radius:999px;">HERO VISUAL ABOVE FOLD</span>
+                  <span style="font-size:10px; opacity:0.85;">CTR: 4.1% (+78%)</span>
+                </div>
+                <div style="height:36px; border-radius:8px; background:linear-gradient(90deg, rgba(255,255,255,0.22), rgba(255,128,166,0.4)); display:flex; align-items:center; padding:0 10px; font-size:11px; font-weight:700;">
+                  8-Word Headline + Visual Speaker Card
+                </div>
+                <span style="display:inline-block; width:fit-content; background:#FFFFFF; color:var(--iris-3); font-size:11.5px; font-weight:800; padding:7px 14px; border-radius:999px;">Reserve Early-Bird Seat (48px) &rarr;</span>
               </div>
-              <span style="display:inline-block; width:fit-content; background:#FFFFFF; color:var(--iris-3); font-size:12px; font-weight:800; padding:8px 16px; border-radius:999px;">Reserve Early-Bird Seat &rarr;</span>
+              <div style="font-size:11.5px; opacity:0.9;">Instant visual hook + primary CTA in the first 380px viewport.</div>
             </div>
 
             <div class="ab-layer ab-before">
-              <div style="display:flex; justify-content:space-between;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
                 <span style="background:var(--blush-bg); color:var(--blush-ink); padding:4px 10px; border-radius:999px; font-size:11px; font-weight:700;">BEFORE &middot; VARIANT A CONTROL</span>
-                <span style="font-size:12px; font-weight:700; color:var(--blush-ink);">Baseline 4.1% RSVP</span>
+                <span style="font-size:12px; font-weight:700; color:var(--blush-ink);">21.4% Open &middot; 2.3% CTR</span>
               </div>
-              <div>
-                <h3 style="margin:0 0 6px; font-size:20px; color:var(--ink-strong);">Buried CTA &amp; Long Intro Friction</h3>
-                <p style="margin:0; font-size:12.5px; color:var(--muted);">Open: 21.4% &middot; CTR: 2.3% &middot; 4-line text block pushed primary link 620px below fold.</p>
+              <div class="ab-mini-wire" style="background:#F3F4F8; border:1px solid #E2E8F0;">
+                <div style="height:8px; width:75%; background:#CBD5E1; border-radius:4px;"></div>
+                <div style="height:8px; width:92%; background:#CBD5E1; border-radius:4px;"></div>
+                <div style="height:8px; width:88%; background:#CBD5E1; border-radius:4px;"></div>
+                <div style="height:8px; width:64%; background:#CBD5E1; border-radius:4px;"></div>
+                <span style="display:inline-block; width:fit-content; border:1px solid #CBD5E1; color:var(--muted); font-size:11px; padding:5px 10px; border-radius:6px; margin-top:4px;">View event details &rarr; (620px below fold)</span>
               </div>
-              <span style="display:inline-block; width:fit-content; border:1px solid #D1D5DB; color:var(--muted); font-size:12px; padding:7px 14px; border-radius:8px;">View event details &rarr;</span>
+              <div style="font-size:11.5px; color:var(--muted);">Dense 4-paragraph text wall buried primary action off-screen on mobile.</div>
             </div>
 
             <div class="ab-slider-line"></div>
             <div class="ab-knob">&harr;</div>
-            <input class="ab-range" type="range" min="10" max="90" value="55" aria-label="Drag to compare Control A and Winner B" oninput="document.getElementById('ab-compare').style.setProperty('--split', this.value + '%')">
+            <input class="ab-range" type="range" min="10" max="90" value="52" aria-label="Drag to compare Control A and Winner B" oninput="document.getElementById('ab-compare').style.setProperty('--split', this.value + '%')">
+          </div>
+
+          <div class="ab-rationale-bar">
+            <div><strong>Design Rationale (Before &rarr; After):</strong></div>
+            <div>&bull; <strong>Hierarchy:</strong> Lead with visual hero card instead of dense prose.</div>
+            <div>&bull; <strong>Conversion:</strong> 48px high-contrast pill CTA above fold (+78% CTR).</div>
           </div>
 
           <!-- SUBJECT LINE & PREVIEW TEXT A/B MATRIX -->
@@ -1774,13 +1985,61 @@ GET https://brand.media/feed/?category=daily-digest
         cat === 'all' ? 'Showing all 6 interactive sections' : 'Filtered: ' + btn.textContent;
     }
 
-    // Email Edition, Width & Dark Mode Simulator
+    // Email Edition, View Mode (Visual / Anatomy / Code), Device Bezel & Dark Mode
     var emailDarkActive = false;
+    var activeEmailKey = 'jta';
+    var emailEditions = {
+      jta: {
+        badge: 'JTA Broadsheet Spec',
+        avatar: 'JTA',
+        avatarBg: '#020B3C',
+        avatarColor: '#FDF062',
+        from: 'JTA Daily Briefing <briefing@jta.org>',
+        subj: '3 Stories Reshaping Civic Culture Today',
+        pre: 'Inside the digital newsrooms reshaping morning briefings + Waiting for 61 podcast.',
+        stack: 'Built with FigCraft \u00b7 HTML/VML \u00b7 Iterable',
+        code: '<!-- JTA Broadsheet · 600px Outlook VML + Handlebars RSS -->\n<table role="presentation" width="600" style="max-width:600px;">\n  {{#each dataFeeds.jta_daily_briefing}}\n    <h1>{{this.title}}</h1>\n    <img src="{{this.hero_img}}" alt="{{this.alt_text}}" width="544" />\n  {{/each}}\n  <!--[if mso]><v:rect fillcolor="#FDF062" style="height:48px;">...</v:rect><![endif]-->\n  <a class="cta-btn" style="background:#FDF062; line-height:48px;">READ THE FULL REPORT -></a>\n</table>'
+      },
+      nosher: {
+        badge: 'The Nosher Culinary Spec',
+        avatar: 'TC',
+        avatarBg: '#8B213B',
+        avatarColor: '#FFE8ED',
+        from: 'Table & Culture Weekly <recipes@nosher.spec>',
+        subj: 'Warm Citrus, Olive Oil & Friday Menu Picks',
+        pre: 'Three slow-braised Shabbat centerpieces, crisp olive-oil pastries & editor picks.',
+        stack: 'Built with FigCraft \u00b7 Georgia/Sans \u00b7 Dark CSS',
+        code: '<!-- The Nosher Culinary · 2-Column Mobile Stack + Preheader -->\n<style>@media (max-width:620px){ .stack-col{ display:block!important; width:100%!important; } }</style>\n<td class="stack-col" width="50%">Charred Fennel & Preserved Lemon Salmon</td>\n<td class="stack-col" width="50%">Honeyed Sesame Challah Knot</td>\n<a class="mobile-cta" style="background:#8B213B; height:48px; border-radius:999px;">Explore Menu -></a>'
+      },
+      kveller: {
+        badge: 'Kveller Event Variant B',
+        avatar: 'KV',
+        avatarBg: '#AD0059',
+        avatarColor: '#E3E600',
+        from: 'Kveller Community Gala <events@kveller.spec>',
+        subj: '{{firstName}}, Reserve Your Fall Gala Seat (Early Bird)',
+        pre: 'Early-bird community gala seats close Thursday + every ticket supports local reporting.',
+        stack: 'Iterable 10/10/80 Winner \u00b7 +41% RSVP Lift',
+        code: '<!-- Kveller Variant B · 48px Above-the-Fold CTA + 3-Col Stat Strip -->\n<meta name="color-scheme" content="light dark">\n<a style="background:#AD0059; color:#FFFFFF; line-height:48px; border-radius:999px;">\n  Reserve Early-Bird Seat ->\n</a>\n<table width="100%"><tr><td>+35% Open</td><td>+78% CTR</td><td>+41% RSVP</td></tr></table>'
+      }
+    };
 
     function setEmailWidth(mode, btn) {
-      document.getElementById('email-preview').classList.toggle('mobile', mode === 'mobile');
+      var isMobile = mode === 'mobile';
+      document.getElementById('email-preview').classList.toggle('mobile', isMobile);
+      document.getElementById('device-bezel').classList.toggle('iphone-bezel', isMobile);
       btn.parentElement.querySelectorAll('.seg-btn[onclick*="setEmailWidth"]').forEach(function(b) { b.classList.remove('active'); });
       btn.classList.add('active');
+    }
+
+    function setEmailView(view, btn) {
+      btn.parentElement.querySelectorAll('.seg-btn[onclick*="setEmailView"]').forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      document.getElementById('device-bezel').style.display = (view === 'visual') ? 'flex' : 'none';
+      document.getElementById('anatomy-panel').classList.toggle('active', view === 'anatomy');
+      var codeEl = document.getElementById('code-panel');
+      codeEl.classList.toggle('active', view === 'code');
+      if (view === 'code') codeEl.textContent = emailEditions[activeEmailKey].code;
     }
 
     function applyIframeDarkMode() {
@@ -1813,12 +2072,25 @@ GET https://brand.media/feed/?category=daily-digest
       applyIframeDarkMode();
     }
 
-    function setEmailEdition(file, label, btn) {
+    function setEmailEdition(file, key, btn) {
+      activeEmailKey = key;
+      var meta = emailEditions[key];
       var iframe = document.getElementById('email-preview');
       btn.parentElement.querySelectorAll('.seg-btn').forEach(function(b) { b.classList.remove('active'); });
       btn.classList.add('active');
-      document.getElementById('edition-badge').textContent = label;
+      document.getElementById('edition-badge').textContent = meta.badge;
       document.getElementById('email-open-link').href = file;
+      var av = document.getElementById('inbox-avatar');
+      av.textContent = meta.avatar;
+      av.style.backgroundColor = meta.avatarBg;
+      av.style.color = meta.avatarColor;
+      document.getElementById('inbox-from').textContent = meta.from;
+      document.getElementById('inbox-subj').textContent = meta.subj;
+      document.getElementById('inbox-pre').textContent = meta.pre;
+      document.getElementById('inbox-stack').textContent = meta.stack;
+      if (document.getElementById('code-panel').classList.contains('active')) {
+        document.getElementById('code-panel').textContent = meta.code;
+      }
       iframe.onload = applyIframeDarkMode;
       iframe.src = file;
     }
