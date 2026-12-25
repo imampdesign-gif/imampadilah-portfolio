@@ -664,6 +664,65 @@
       overflow-x: auto;
     }
 
+    /* SOCIAL POSTER GRAPHIC + PRODUCTION OPS CONSOLE */
+    .social-poster {
+      position: relative;
+      height: 178px;
+      border-radius: 12px;
+      overflow: hidden;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #FFFFFF;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .ops-panel { display: none; margin-top: 12px; }
+    .ops-panel.active { display: block; }
+
+    .ops-row {
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      box-shadow: 0 2px 8px rgba(45, 53, 89, 0.05);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .qa-check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #FFFFFF;
+      padding: 9px 12px;
+      border-radius: 11px;
+      margin-bottom: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(45,53,89,0.05);
+    }
+
+    .qa-check-item input { accent-color: var(--emerald); width: 15px; height: 15px; cursor: pointer; }
+
+    .subject-tester input {
+      width: 100%;
+      border: 1px solid var(--hairline);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-family: inherit;
+      font-size: 12px;
+      margin-top: 4px;
+      outline: none;
+    }
+
     iframe#email-preview {
       width: 600px;
       height: 580px;
@@ -1265,10 +1324,10 @@
       </div>
 
       <div class="campaign-lab-grid">
-        <!-- CROSS-CHANNEL BRAND SWITCHER -->
+        <!-- CROSS-CHANNEL GRAPHIC DESIGN & VISUAL ASSETS KIT -->
         <div class="soft-box">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <strong style="font-size:14.5px;">Cross-Channel Brand Guideline Switcher</strong>
+            <strong style="font-size:14.5px;">Cross-Channel Kit: Web, Social &amp; Event Assets</strong>
             <div class="seg-pills">
               <button class="seg-btn active" onclick="switchChannelBrand('jta', this)">JTA News</button>
               <button class="seg-btn" onclick="switchChannelBrand('nosher', this)">The Nosher</button>
@@ -1278,55 +1337,127 @@
           <div class="channel-mockup-grid">
             <div class="channel-card">
               <div style="display:flex; justify-content:space-between; font-size:11px; font-weight:700; color:var(--muted); margin-bottom:6px;">
-                <span>EMAIL HERO (600&times;260) &amp; WEB</span>
+                <span>WEBSITE HERO &amp; EMAIL BANNER</span>
                 <span id="ch-tag" style="color:var(--iris-2);">#020B3C &middot; Serif/Sans</span>
               </div>
-              <img id="ch-img" src="assets/hero-daily-news.jpg" alt="Brand Campaign Visual">
-              <div id="ch-headline" style="font-size:14px; font-weight:800; margin-top:8px; color:var(--ink-strong);">Morning Dispatch: Crisp Broadsheet Authority</div>
-              <p id="ch-rationale" style="font-size:12px; color:var(--muted); margin:4px 0 0;">High-contrast navy + yellow CTA cuts morning scan friction on mobile and desktop.</p>
+              <img id="ch-img" src="assets/hero-daily-news.jpg" alt="Brand Website & Email Hero Visual">
+              <div id="ch-headline" style="font-size:13.5px; font-weight:800; margin-top:8px; color:var(--ink-strong);">Morning Dispatch: Crisp Broadsheet Authority</div>
+              <p id="ch-rationale" style="font-size:11.5px; color:var(--muted); margin:4px 0 0;">High-contrast navy + yellow CTA cuts morning scan friction across Web &amp; Email.</p>
             </div>
             <div class="channel-card" style="display:flex; flex-direction:column; justify-content:space-between;">
               <div>
-                <div style="font-size:11px; font-weight:700; color:var(--muted); margin-bottom:6px;">IG FEED (1080&times;1350) SYNC</div>
-                <div id="ch-ig-preview" style="border-radius:12px; padding:14px; color:#FFFFFF; background:linear-gradient(150deg, #020B3C, #211FAD);">
-                  <span id="ch-ig-pill" style="display:inline-block; background:#FDF062; color:#020B3C; font-size:10px; font-weight:800; padding:3px 8px; border-radius:999px;">DAILY BRIEFING</span>
-                  <div id="ch-ig-title" style="font-size:14px; font-weight:800; margin-top:10px; line-height:1.3;">5 Things Shaping Global Culture Today</div>
-                  <div style="font-size:11px; opacity:0.85; margin-top:8px;">Swipe Carousel &rarr;</div>
+                <div style="font-size:11px; font-weight:700; color:var(--muted); margin-bottom:6px;">SOCIAL &amp; EVENT POSTER (1080&times;1350)</div>
+                <div class="social-poster" id="ch-ig-preview" style="background-image:linear-gradient(180deg, rgba(2,11,60,0.52), rgba(2,11,60,0.92)), url('assets/hero-daily-news.jpg');">
+                  <span id="ch-ig-pill" style="display:inline-block; width:fit-content; background:#FDF062; color:#020B3C; font-size:10px; font-weight:800; padding:3px 9px; border-radius:999px;">DAILY BRIEFING</span>
+                  <div>
+                    <div id="ch-ig-title" style="font-size:13.5px; font-weight:800; line-height:1.3;">5 Things Shaping Global Culture Today</div>
+                    <div style="font-size:11px; opacity:0.9; margin-top:6px;">IG Carousel &middot; Swipe Graphic &rarr;</div>
+                  </div>
                 </div>
               </div>
-              <div style="font-size:11.5px; color:var(--muted); margin-top:10px;">Coordinated typography &amp; alt-text maintained across Email, Social &amp; Web.</div>
             </div>
+          </div>
+          <div id="ch-iteration" style="margin-top:12px; background:#FFFFFF; border-radius:12px; padding:10px 12px; font-size:11.5px; color:var(--ink); border-left:3px solid var(--iris-1);">
+            <strong>Feedback &amp; Data Iteration:</strong> Enlarged headline weight (+4px) and added solid yellow pill badge after Art Director critique to boost mobile scannability.
           </div>
         </div>
 
-        <!-- AUTOMATION WORKFLOW: WORDPRESS RSS -> ZAPIER -> HANDLEBARS -> ITERABLE -->
+        <!-- NEWSLETTER PRODUCTION OPS CONSOLE (ANALYTICS, SCHEDULE, QA, PIPELINE) -->
         <div class="soft-box">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <strong style="font-size:14.5px;">Editorial Automation &amp; Iterable QA Pipeline</strong>
-            <span class="sec-badge iris" style="margin:0;">~45m Saved / Issue</span>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <strong style="font-size:14.5px;">Newsletter Production Ops &amp; QA Console</strong>
+            <div class="seg-pills">
+              <button class="seg-btn active" onclick="switchOpsTab('metrics', this)">Open &amp; CTR</button>
+              <button class="seg-btn" onclick="switchOpsTab('schedule', this)">Schedule</button>
+              <button class="seg-btn" onclick="switchOpsTab('qa', this)">Copy QA</button>
+              <button class="seg-btn" onclick="switchOpsTab('pipe', this)">Automation</button>
+            </div>
           </div>
-          <div class="pipeline-steps">
-            <button class="pipe-btn active" onclick="selectPipeStep('rss', this)">
-              <strong style="font-size:12.5px;">1. WordPress RSS Trigger</strong><br>
-              <span style="font-size:11px; color:var(--muted);">Auto-ingest new articles</span>
-            </button>
-            <button class="pipe-btn" onclick="selectPipeStep('zapier', this)">
-              <strong style="font-size:12.5px;">2. Zapier + AI Draft</strong><br>
-              <span style="font-size:11px; color:var(--muted);">Generate 3 subject line tests</span>
-            </button>
-            <button class="pipe-btn" onclick="selectPipeStep('handlebars', this)">
-              <strong style="font-size:12.5px;">3. Handlebars Template</strong><br>
-              <span style="font-size:11px; color:var(--muted);">Dynamic block population</span>
-            </button>
-            <button class="pipe-btn" onclick="selectPipeStep('qa', this)">
-              <strong style="font-size:12.5px;">4. Iterable &amp; Client QA</strong><br>
-              <span style="font-size:11px; color:var(--muted);">Dark mode &amp; 10/10/80 send</span>
-            </button>
+
+          <!-- TAB 1: OPEN RATE, CTR & LIVE SUBJECT/PREVIEW LENGTH TESTER -->
+          <div id="ops-metrics" class="ops-panel active">
+            <div class="ops-row">
+              <div><strong>JTA Daily Digest</strong><br><span style="color:var(--muted); font-size:11px;">Morning Broadsheet &middot; Mon–Fri Send</span></div>
+              <div style="text-align:right;"><strong style="color:#0D8C30;">34.2% Open &middot; 4.8% CTR</strong><br><span style="font-size:11px; color:var(--muted);">+24% vs generic subject line</span></div>
+            </div>
+            <div class="ops-row">
+              <div><strong>The Nosher Weekly</strong><br><span style="color:var(--muted); font-size:11px;">Culinary &amp; Heritage &middot; Thu Send</span></div>
+              <div style="text-align:right;"><strong style="color:#0D8C30;">31.6% Open &middot; 5.4% CTR</strong><br><span style="font-size:11px; color:var(--muted);">+31% via sensory preview text</span></div>
+            </div>
+            <div class="ops-row">
+              <div><strong>Kveller Event Gala (Var. B)</strong><br><span style="color:var(--muted); font-size:11px;">Iterable 10/10/80 Winner</span></div>
+              <div style="text-align:right;"><strong style="color:#0D8C30;">28.9% Open &middot; 4.1% CTR</strong><br><span style="font-size:11px; color:var(--muted);">+41% RSVP above-the-fold CTA</span></div>
+            </div>
+            <div class="channel-card subject-tester" style="margin-top:8px;">
+              <div style="display:flex; justify-content:space-between; font-size:11px; font-weight:700;">
+                <span>Live Subject Line QA Counter</span>
+                <span id="subj-count" style="color:#0D8C30;">40 / 50 chars (Ideal)</span>
+              </div>
+              <input type="text" value="3 Stories Reshaping Civic Culture Today" oninput="updateCopyCounter(this.value, 'preheader-input')" placeholder="Test email subject line...">
+              <div style="display:flex; justify-content:space-between; font-size:11px; font-weight:700; margin-top:8px;">
+                <span>Live Preview Text QA Counter</span>
+                <span id="pre-count" style="color:#0D8C30;">74 / 90 chars (Ideal)</span>
+              </div>
+              <input id="preheader-input" type="text" value="Inside the digital newsrooms reshaping briefings + Waiting for 61 podcast." oninput="updateCopyCounter(document.querySelector('.subject-tester input').value, 'preheader-input')" placeholder="Test preview text...">
+            </div>
           </div>
-          <div class="pipe-code" id="pipe-code">// Step 1: WordPress RSS Feed Ingestion
+
+          <!-- TAB 2: MULTI-BRAND SCHEDULING CADENCE -->
+          <div id="ops-schedule" class="ops-panel">
+            <div class="ops-row">
+              <div><strong>Mon–Fri &middot; 07:00 AM ET</strong><br><span style="color:var(--muted); font-size:11px;">JTA Daily Briefing &middot; Automated WordPress RSS</span></div>
+              <span class="sec-badge iris" style="margin:0;">Scheduled</span>
+            </div>
+            <div class="ops-row">
+              <div><strong>Thursday &middot; 11:00 AM ET</strong><br><span style="color:var(--muted); font-size:11px;">The Nosher Culinary Feature &middot; Weekend Menu</span></div>
+              <span class="sec-badge green" style="margin:0;">QA Approved</span>
+            </div>
+            <div class="ops-row">
+              <div><strong>T-72h &amp; T-24h &middot; 02:00 PM ET</strong><br><span style="color:var(--muted); font-size:11px;">Kveller Gala &amp; Fundraising Appeal &middot; 10/10/80 Test</span></div>
+              <span class="sec-badge" style="margin:0;">2h Holdout</span>
+            </div>
+            <div style="font-size:11.5px; color:var(--muted); padding:6px 2px;">Managed across timezone segments (`America/New_York`), suppression lists, and Iterable 2-hour winner rollouts.</div>
+          </div>
+
+          <!-- TAB 3: PROOFREADING & FORMAT QA CHECKLIST -->
+          <div id="ops-qa" class="ops-panel">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; font-size:12px;">
+              <strong>Pre-Send Proofreading &amp; Format Audit</strong>
+              <span id="qa-score-pill" class="sec-badge green" style="margin:0;">6 / 6 Verified</span>
+            </div>
+            <label class="qa-check-item"><input type="checkbox" checked onchange="updateQaScore()"> Copywriting &amp; AP style spelling proofed (0 typos)</label>
+            <label class="qa-check-item"><input type="checkbox" checked onchange="updateQaScore()"> Event dates, ET timezone &amp; speaker titles verified</label>
+            <label class="qa-check-item"><input type="checkbox" checked onchange="updateQaScore()"> Dynamic fallback tested: <code>{{firstName | default: "Reader"}}</code></label>
+            <label class="qa-check-item"><input type="checkbox" checked onchange="updateQaScore()"> All CTAs, image <code>alt</code>-text &amp; <code>utm_campaign</code> links valid</label>
+            <label class="qa-check-item"><input type="checkbox" checked onchange="updateQaScore()"> Responsive 600px Desktop / 375px Mobile stacking verified</label>
+            <label class="qa-check-item"><input type="checkbox" checked onchange="updateQaScore()"> Gmail, Apple Mail &amp; Outlook Dark Mode CSS checked</label>
+          </div>
+
+          <!-- TAB 4: WORDPRESS -> ZAPIER -> HANDLEBARS -> ITERABLE -->
+          <div id="ops-pipe" class="ops-panel">
+            <div class="pipeline-steps">
+              <button class="pipe-btn active" onclick="selectPipeStep('rss', this)">
+                <strong style="font-size:12.5px;">1. WordPress RSS</strong><br>
+                <span style="font-size:11px; color:var(--muted);">Auto-ingest articles</span>
+              </button>
+              <button class="pipe-btn" onclick="selectPipeStep('zapier', this)">
+                <strong style="font-size:12.5px;">2. Zapier + AI Draft</strong><br>
+                <span style="font-size:11px; color:var(--muted);">Subject line drafts</span>
+              </button>
+              <button class="pipe-btn" onclick="selectPipeStep('handlebars', this)">
+                <strong style="font-size:12.5px;">3. Handlebars</strong><br>
+                <span style="font-size:11px; color:var(--muted);">Dynamic block loop</span>
+              </button>
+              <button class="pipe-btn" onclick="selectPipeStep('qa', this)">
+                <strong style="font-size:12.5px;">4. Iterable 10/10/80</strong><br>
+                <span style="font-size:11px; color:var(--muted);">Final QA &amp; send</span>
+              </button>
+            </div>
+            <div class="pipe-code" id="pipe-code">// Step 1: WordPress RSS Feed Ingestion
 GET https://brand.media/feed/?category=daily-digest
 &rarr; Extracts: title, excerpt, hero_img_url, alt_text, utm_campaign
 &rarr; Validates image dimensions (1200px @2x retina) &amp; missing alt attributes</div>
+          </div>
         </div>
       </div>
     </section>
@@ -1710,34 +1841,37 @@ GET https://brand.media/feed/?category=daily-digest
         img: 'assets/hero-daily-news.jpg',
         tag: '#020B3C &middot; Broadsheet Serif/Sans',
         headline: 'Morning Dispatch: Crisp Broadsheet Authority',
-        rationale: 'High-contrast navy + yellow CTA cuts morning scan friction on mobile and desktop.',
-        igBg: 'linear-gradient(150deg, #020B3C, #211FAD)',
+        rationale: 'High-contrast navy + yellow CTA cuts morning scan friction across Web & Email.',
+        igBg: 'linear-gradient(180deg, rgba(2,11,60,0.52), rgba(2,11,60,0.92)), url("assets/hero-daily-news.jpg")',
         igPill: 'DAILY BRIEFING',
         igPillBg: '#FDF062',
         igPillColor: '#020B3C',
-        igTitle: '5 Things Shaping Global Culture Today'
+        igTitle: '5 Things Shaping Global Culture Today',
+        iteration: '<strong>Feedback &amp; Data Iteration:</strong> Enlarged headline weight (+4px) and added solid yellow pill badge after Art Director critique to boost mobile scannability.'
       },
       nosher: {
         img: 'assets/hero-culinary-culture.jpg',
         tag: '#8B213B &middot; Warm Editorial Georgia',
         headline: 'Table &amp; Culture: Warm Recipe Storytelling',
         rationale: 'Cream canvas (#FDFAF6) and berry typography honor food photography with 7.4:1 contrast.',
-        igBg: 'linear-gradient(150deg, #8B213B, #5B1325)',
+        igBg: 'linear-gradient(180deg, rgba(139,33,59,0.42), rgba(75,14,30,0.92)), url("assets/hero-culinary-culture.jpg")',
         igPill: 'WEEKEND MENU',
         igPillBg: '#FFE8ED',
         igPillColor: '#8B213B',
-        igTitle: 'Warm Citrus &amp; Olive Oil Heritage Recipes'
+        igTitle: 'Warm Citrus &amp; Olive Oil Heritage Recipes',
+        iteration: '<strong>Feedback &amp; Data Iteration:</strong> Replaced flat background banner with close-up plating photography + sensory preheader, lifting CTR by +31%.'
       },
       kveller: {
         img: 'assets/event-community-gala.jpg',
-        tag: '#AD0059 &middot; High-Energy Community CTA',
+        tag: '#AD0059 &middot; High-Energy Event CTA',
         headline: 'Fall Gala &amp; Appeal: Direct Event Conversion',
         rationale: 'Bold magenta + teal anchor draws eye tracking straight from speaker photo to RSVP button.',
-        igBg: 'linear-gradient(150deg, #1D3E3D, #AD0059)',
+        igBg: 'linear-gradient(180deg, rgba(29,62,61,0.45), rgba(173,0,89,0.90)), url("assets/event-community-gala.jpg")',
         igPill: 'EARLY-BIRD RSVP',
         igPillBg: '#E3E600',
         igPillColor: '#1D3E3D',
-        igTitle: 'Reserve Your Gala Seat Before Thursday'
+        igTitle: 'Reserve Your Gala Seat Before Thursday',
+        iteration: '<strong>Feedback &amp; Data Iteration:</strong> Moved 48px RSVP CTA 620px higher above the fold per Variant B test metrics, lifting event registrations +41%.'
       }
     };
     function switchChannelBrand(key, btn) {
@@ -1748,12 +1882,41 @@ GET https://brand.media/feed/?category=daily-digest
       document.getElementById('ch-tag').innerHTML = d.tag;
       document.getElementById('ch-headline').innerHTML = d.headline;
       document.getElementById('ch-rationale').textContent = d.rationale;
-      document.getElementById('ch-ig-preview').style.background = d.igBg;
+      document.getElementById('ch-ig-preview').style.backgroundImage = d.igBg;
       var pill = document.getElementById('ch-ig-pill');
       pill.textContent = d.igPill;
       pill.style.background = d.igPillBg;
       pill.style.color = d.igPillColor;
       document.getElementById('ch-ig-title').innerHTML = d.igTitle;
+      document.getElementById('ch-iteration').innerHTML = d.iteration;
+    }
+
+    // Production Ops Console Tabs, Copy Counter & QA Score
+    function switchOpsTab(tab, btn) {
+      btn.parentElement.querySelectorAll('.seg-btn').forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      document.querySelectorAll('.ops-panel').forEach(function(p) { p.classList.remove('active'); });
+      document.getElementById('ops-' + tab).classList.add('active');
+    }
+
+    function updateCopyCounter(subjVal, preId) {
+      var sLen = (subjVal || '').length;
+      var pLen = (document.getElementById(preId).value || '').length;
+      var sEl = document.getElementById('subj-count');
+      var pEl = document.getElementById('pre-count');
+      sEl.textContent = sLen + ' / 50 chars (' + (sLen <= 50 ? 'Ideal' : 'Trim ' + (sLen - 50)) + ')';
+      sEl.style.color = sLen <= 50 ? '#0D8C30' : '#D94B6E';
+      pEl.textContent = pLen + ' / 90 chars (' + (pLen <= 90 ? 'Ideal' : 'Trim ' + (pLen - 90)) + ')';
+      pEl.style.color = pLen <= 90 ? '#0D8C30' : '#D94B6E';
+    }
+
+    function updateQaScore() {
+      var boxes = document.querySelectorAll('#ops-qa input[type="checkbox"]');
+      var checked = 0;
+      boxes.forEach(function(b) { if (b.checked) checked++; });
+      var pill = document.getElementById('qa-score-pill');
+      pill.textContent = checked + ' / ' + boxes.length + (checked === boxes.length ? ' Verified' : ' Pending');
+      pill.className = 'sec-badge ' + (checked === boxes.length ? 'green' : '');
     }
 
     // WordPress -> Zapier -> Handlebars -> Iterable Pipeline
