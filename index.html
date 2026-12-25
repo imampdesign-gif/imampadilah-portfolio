@@ -591,7 +591,7 @@
     /* CAMPAIGN BOARDS, CROSS-CHANNEL KIT & PIPELINE */
     .case-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(206px, 1fr));
       gap: 16px;
       margin-bottom: 22px;
     }
@@ -1286,7 +1286,7 @@
 
         <div class="hero-stats-card">
           <div class="h-stat"><strong>3.91</strong><span>GPA &middot; S.Kom.</span></div>
-          <div class="h-stat"><strong>3 Live</strong><span>HTML Newsletters</span></div>
+          <div class="h-stat"><strong>4 Live</strong><span>HTML Newsletters</span></div>
           <div class="h-stat"><strong>4 Packs</strong><span>3D Blender Icons</span></div>
         </div>
       </div>
@@ -1332,6 +1332,7 @@
               <button class="seg-btn active" onclick="setEmailEdition('daily-ledger-newsletter.html', 'jta', this)">Daily News (JTA)</button>
               <button class="seg-btn" onclick="setEmailEdition('culinary-weekly-newsletter.html', 'nosher', this)">Weekly Culinary (Nosher)</button>
               <button class="seg-btn" onclick="setEmailEdition('event-fundraising-newsletter.html', 'kveller', this)">Event Gala (Kveller)</button>
+              <button class="seg-btn" onclick="setEmailEdition('sola-wellness-newsletter.html', 'sola', this)">DTC Wellness (Sola)</button>
             </div>
             <span id="edition-badge" class="sec-badge iris" style="margin:0;">JTA Broadsheet Spec</span>
           </div>
@@ -1534,6 +1535,11 @@
           <strong style="font-size:14px;">04. AI &amp; Zapier Pipeline</strong>
           <p style="font-size:12px; color:var(--muted); margin:4px 0 0;">WordPress RSS &rarr; Zapier &rarr; Handlebars &rarr; Iterable QA.</p>
         </div>
+        <div class="tilt-card" onmousemove="tiltCard(event, this)" onmouseleave="resetTilt(this)" onclick="openLightbox('assets/project-05-wellness-dtc.png', 'Case Study 05: Sola Wellness 3-Column DTC Email Campaign (FigCraft)')">
+          <img src="assets/project-05-wellness-dtc.png" alt="Project 05 Sola Wellness DTC Email Board" style="height:175px;">
+          <strong style="font-size:14px;">05. Wellness DTC Email</strong>
+          <p style="font-size:12px; color:var(--muted); margin:4px 0 0;">3-column beverage showcase, VS pillar &amp; numbered Best Sellers.</p>
+        </div>
       </div>
 
       <div class="campaign-lab-grid">
@@ -1545,6 +1551,7 @@
               <button class="seg-btn active" onclick="switchChannelBrand('jta', this)">JTA News</button>
               <button class="seg-btn" onclick="switchChannelBrand('nosher', this)">The Nosher</button>
               <button class="seg-btn" onclick="switchChannelBrand('kveller', this)">Kveller Gala</button>
+              <button class="seg-btn" onclick="switchChannelBrand('sola', this)">Sola DTC</button>
             </div>
           </div>
           <div class="channel-mockup-grid">
@@ -2023,6 +2030,17 @@ GET https://brand.media/feed/?category=daily-digest
         pre: 'Early-bird community gala seats close Thursday + every ticket supports local reporting.',
         stack: 'Iterable 10/10/80 Winner \u00b7 +41% RSVP Lift',
         code: '<!-- Kveller Variant B · 48px Above-the-Fold CTA + 3-Col Stat Strip -->\n<meta name="color-scheme" content="light dark">\n<a style="background:#AD0059; color:#FFFFFF; line-height:48px; border-radius:999px;">\n  Reserve Early-Bird Seat ->\n</a>\n<table width="100%"><tr><td>+35% Open</td><td>+78% CTR</td><td>+41% RSVP</td></tr></table>'
+      },
+      sola: {
+        badge: 'Sola Wellness DTC Spec',
+        avatar: 'SL',
+        avatarBg: '#124822',
+        avatarColor: '#E3C161',
+        from: 'Sola Botanicals <hello@solawellness.spec>',
+        subj: 'Sip Your Way to Wellness — Zero Sugar, Save 15%',
+        pre: 'Cold-pressed botanicals & zero-sugar sparkling tonics — save 15% on best sellers today.',
+        stack: 'Built with FigCraft \u00b7 DTC Promo \u00b7 VS Module',
+        code: '<!-- Sola Botanicals DTC · Ochre Hero + Chartreuse VS Pillar + 2x2 Cards -->\n<td style="background:#E3C161;">\n  <a style="background:#124822; color:#FFFFFF; line-height:48px; border-radius:999px;">Shop Best Sellers -></a>\n</td>\n<table style="background:#C2DF23; border-radius:20px;">...OUR\'S VS THEIR\'S...</table>'
       }
     };
 
@@ -2146,6 +2164,18 @@ GET https://brand.media/feed/?category=daily-digest
         igPillColor: '#1D3E3D',
         igTitle: 'Reserve Your Gala Seat Before Thursday',
         iteration: '<strong>Feedback &amp; Data Iteration:</strong> Moved 48px RSVP CTA 620px higher above the fold per Variant B test metrics, lifting event registrations +41%.'
+      },
+      sola: {
+        img: 'assets/sola-sparkling-cans.jpg',
+        tag: '#124822 &middot; Warm Oat + Chartreuse DTC',
+        headline: 'Sola Wellness: Cold-Pressed &amp; Zero-Sugar Tonics',
+        rationale: 'Pairs sunny ochre (#E3C161) and forest green full-pill CTAs with high-contrast VS comparison rows.',
+        igBg: 'linear-gradient(180deg, rgba(18,72,34,0.42), rgba(18,72,34,0.92)), url("assets/sola-hero-juices.jpg")',
+        igPill: 'SAVE 15% TODAY',
+        igPillBg: '#C2DF23',
+        igPillColor: '#124822',
+        igTitle: 'Sip Your Way to Wellness — Zero Added Sugar',
+        iteration: '<strong>Feedback &amp; Data Iteration:</strong> Added numbered Best Sellers badges (1–4) and Ours vs Theirs checkmark pillar to lift e-commerce click depth.'
       }
     };
     function switchChannelBrand(key, btn) {
