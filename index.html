@@ -793,11 +793,40 @@
       margin-bottom: 10px;
     }
 
-    /* 5. DESKTOP SOFTWARE */
+    /* 5. DESKTOP SOFTWARE & GUMROAD PILLS */
     .apps-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 18px;
+    }
+
+    .gumroad-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      background: rgba(103, 89, 184, 0.11);
+      color: var(--iris-2);
+      white-space: nowrap;
+      transition: transform 180ms var(--ease-out), background 180ms var(--ease-out), color 180ms var(--ease-out);
+    }
+
+    .gumroad-pill:hover {
+      background: var(--iris-grad);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    .app-links {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 12px;
     }
 
     /* LIGHTBOX & TOAST */
@@ -899,8 +928,9 @@
           </p>
           <div class="hero-btns">
             <a class="btn-white" href="cv-imam-padilah.pdf" target="_blank">Download Resume (PDF)</a>
-            <a class="btn-glass" href="https://www.behance.net/imampadilah" target="_blank">Behance 3D Work</a>
-            <a class="btn-glass" href="https://github.com/imampdesign-gif" target="_blank">GitHub</a>
+            <a class="btn-glass" href="https://hellomockiva.gumroad.com/" target="_blank" rel="noopener noreferrer">Gumroad Store</a>
+            <a class="btn-glass" href="https://www.behance.net/imampadilah" target="_blank" rel="noopener noreferrer">Behance 3D Work</a>
+            <a class="btn-glass" href="https://github.com/imampdesign-gif" target="_blank" rel="noopener noreferrer">GitHub</a>
           </div>
         </div>
       </div>
@@ -1018,51 +1048,58 @@
       <div class="sec-head">
         <div>
           <span class="sec-badge">Notion Architecture &middot; Formula 2.0</span>
-          <h2>Notion Templates: DevDesk Bundle &amp; Second Brain OS Pro</h2>
-          <p class="sec-sub">Filter the relational database modules on the left, or test the live Notion Formula 2.0 billing &amp; scope alert estimator on the right.</p>
+          <h2>Notion Templates: Freelance OS, Solo Builder &amp; Second Brain</h2>
+          <p class="sec-sub">Filter the relational database systems below, test the live Formula 2.0 billing estimator, or get each template directly on my Gumroad store.</p>
         </div>
         <div class="seg-pills">
           <button class="seg-btn active" onclick="filterNotionRows('all', this)">All Modules</button>
-          <button class="seg-btn" onclick="filterNotionRows('core', this)">Dev Client Hub</button>
-          <button class="seg-btn" onclick="filterNotionRows('sb', this)">Second Brain (9 DBs)</button>
+          <button class="seg-btn" onclick="filterNotionRows('core', this)">Dev &amp; Freelance OS</button>
+          <button class="seg-btn" onclick="filterNotionRows('sb', this)">Second Brain &amp; VA</button>
+          <a class="seg-btn" href="https://hellomockiva.gumroad.com/" target="_blank" rel="noopener noreferrer" style="text-decoration:none; background:var(--iris-grad); color:#FFFFFF;">Gumroad Store &rarr;</a>
         </div>
       </div>
 
       <div class="notion-layout">
         <table class="notion-table">
           <thead>
-            <tr><th>Template / Module</th><th>Databases Included</th><th>ID Prefix</th><th>Status</th></tr>
+            <tr><th>Template</th><th>Systems &amp; Databases Included</th><th>ID</th><th>Gumroad</th></tr>
           </thead>
           <tbody id="notion-tbody">
             <tr data-kind="core">
-              <td><strong>Dev Client Hub</strong></td>
-              <td>Clients, Projects, Tasks, Time Log, Invoices, Scope Changes</td>
+              <td><strong>Freelance OS Hub</strong></td>
+              <td>Client CRM, Projects, Time Log, Proposals &amp; Cashflow Hub</td>
               <td><code>INV-001</code></td>
-              <td><span class="sec-badge iris" style="margin:0;">Core Hub</span></td>
+              <td><a class="gumroad-pill" href="https://hellomockiva.gumroad.com/l/freelance-os-notion" target="_blank" rel="noopener noreferrer">Get ($0+) &rarr;</a></td>
             </tr>
             <tr data-kind="core">
-              <td><strong>Proposal &amp; Invoice Tracker</strong></td>
-              <td>Proposals, Line Items, Rate Card (USD/EUR/GBP/SGD grouped)</td>
-              <td><code>PRP-014</code></td>
-              <td><span class="sec-badge" style="margin:0;">Add-on</span></td>
+              <td><strong>Solo Builder Brain OS</strong></td>
+              <td>PARA + GTD, Finance Tracker &amp; AI Workflow System for Founders</td>
+              <td><code>SBB-OS</code></td>
+              <td><a class="gumroad-pill" href="https://hellomockiva.gumroad.com/l/solo-builder-brain-os" target="_blank" rel="noopener noreferrer">Get ($39) &rarr;</a></td>
             </tr>
             <tr data-kind="core">
-              <td><strong>Ship Log &amp; Skill Path</strong></td>
-              <td>Releases, Bugs, Incidents, Skills, Learning Log</td>
-              <td><code>REL-204</code></td>
-              <td><span class="sec-badge green" style="margin:0;">Verified</span></td>
+              <td><strong>SubVault Notion Tracker</strong></td>
+              <td>SaaS Subscriptions, Trials &amp; Software License Renewal Alerts</td>
+              <td><code>SUB-NTN</code></td>
+              <td><a class="gumroad-pill" href="https://hellomockiva.gumroad.com/l/subvault-notion" target="_blank" rel="noopener noreferrer">Get ($0+) &rarr;</a></td>
             </tr>
             <tr data-kind="sb">
-              <td><strong>Second Brain OS Pro</strong></td>
-              <td>Active Projects + Auto Progress Bars, Content Pipeline, Habits, Review (9 DBs)</td>
+              <td><strong>Second Brain OS (Pro &amp; Starter)</strong></td>
+              <td>9 Relational Databases: Projects, Auto Progress Bars, Content &amp; Habits</td>
               <td><code>SB-PRO</code></td>
-              <td><span class="sec-badge iris" style="margin:0;">9 Databases</span></td>
+              <td><a class="gumroad-pill" href="https://hellomockiva.gumroad.com/l/second-brain-os" target="_blank" rel="noopener noreferrer">Starter / $15 &rarr;</a></td>
             </tr>
             <tr data-kind="sb">
-              <td><strong>Second Brain Starter</strong></td>
-              <td>Tasks + Quick Capture Inbox (100% Free Personal Plan edition)</td>
-              <td><code>SB-FREE</code></td>
-              <td><span class="sec-badge green" style="margin:0;">Free Starter</span></td>
+              <td><strong>Solo Builder Brain Lite</strong></td>
+              <td>Free PARA + GTD Task &amp; Project Starter Edition</td>
+              <td><code>SBB-LT</code></td>
+              <td><a class="gumroad-pill" href="https://hellomockiva.gumroad.com/l/solo-builder-brain-lite" target="_blank" rel="noopener noreferrer">Free ($0+) &rarr;</a></td>
+            </tr>
+            <tr data-kind="sb">
+              <td><strong>Executive &amp; VA OS</strong></td>
+              <td>Executive Calendar, Delegation Queue &amp; Virtual Assistant SOP Hub</td>
+              <td><code>EVA-OS</code></td>
+              <td><a class="gumroad-pill" href="https://hellomockiva.gumroad.com/l/notion-executive-va-os" target="_blank" rel="noopener noreferrer">Free ($0) &rarr;</a></td>
             </tr>
           </tbody>
         </table>
@@ -1093,6 +1130,9 @@
             <div>Work Value: <strong id="out-val">$1,080</strong> &nbsp;&middot;&nbsp; Balance Due: <strong id="out-bal">$480</strong></div>
             <div style="margin-top:4px;">Scope Alert: <strong id="out-alert" style="color:#FFD1DF;">Over estimate (+4h)</strong></div>
           </div>
+          <div style="margin-top:14px;">
+            <a href="https://hellomockiva.gumroad.com/l/custom-notion-template" target="_blank" rel="noopener noreferrer" style="display:inline-flex; align-items:center; gap:6px; background:#FFFFFF; color:var(--iris-3); padding:8px 14px; border-radius:10px; font-size:12.5px; font-weight:800; text-decoration:none;">Request Custom Notion Build on Gumroad &rarr;</a>
+          </div>
         </div>
       </div>
     </section>
@@ -1105,6 +1145,7 @@
           <h2>24-Sheet Annual Budget, HR 7-in-1 &amp; Live 50-30-20 Simulator</h2>
           <p class="sec-sub">Real multi-sheet workbooks built programmatically in Python. Drag the monthly income slider on the right to preview the 50-30-20 Budget sheet logic live.</p>
         </div>
+        <a class="seg-btn active" href="https://hellomockiva.gumroad.com/" target="_blank" rel="noopener noreferrer" style="text-decoration:none; background:var(--iris-grad); color:#FFFFFF;">Templates on Gumroad &rarr;</a>
       </div>
 
       <div class="excel-grid">
@@ -1112,14 +1153,17 @@
           <div class="bento-card">
             <strong style="font-size:15.5px; color:var(--ink-strong);">Ultimate Annual Budget &amp; Life Planner (24 Sheets)</strong>
             <p style="font-size:13px; color:var(--muted); margin:4px 0 0;">Built with modular Python scripts (<code>sheet_annual.py</code>, <code>sheet_dashboard.py</code>) spanning <em>Setup</em>, <em>JAN–DEC</em>, <em>Debt Payoff</em>, <em>Net Worth Tracker</em>, and <em>50-30-20 Rule</em>.</p>
+            <div class="app-links"><a class="gumroad-pill" href="https://hellomockiva.gumroad.com/" target="_blank" rel="noopener noreferrer">View on Gumroad Store &rarr;</a></div>
           </div>
           <div class="bento-card">
             <strong style="font-size:15.5px; color:var(--ink-strong);">HR Super System 7-in-1 Automatic</strong>
             <p style="font-size:13px; color:var(--muted); margin:4px 0 0;">Executive HR workbook connecting <em>DASHBOARD</em> hyperlink buttons directly to <em>DATABASE</em>, <em>PAYROLL</em>, <em>SLIP</em>, <em>KPI</em>, <em>STRUKTUR GAJI</em>, and <em>KONTRAK</em>.</p>
+            <div class="app-links"><a class="gumroad-pill" href="https://hellomockiva.gumroad.com/" target="_blank" rel="noopener noreferrer">View on Gumroad Store &rarr;</a></div>
           </div>
           <div class="bento-card">
             <strong style="font-size:15.5px; color:var(--ink-strong);">ADHD Life Planner Pastel &amp; Smart Money Tracker</strong>
             <p style="font-size:13px; color:var(--muted); margin:4px 0 0;">Visual-friendly Excel &amp; Python tracker systems built for low-friction daily budgeting and recurring bill tracking.</p>
+            <div class="app-links"><a class="gumroad-pill" href="https://hellomockiva.gumroad.com/" target="_blank" rel="noopener noreferrer">View on Gumroad Store &rarr;</a></div>
           </div>
         </div>
 
@@ -1184,31 +1228,59 @@
       </div>
     </section>
 
-    <!-- SECTION 5: DESKTOP SOFTWARE & CREDENTIALS -->
+    <!-- SECTION 5: DESKTOP SOFTWARE & GUMROAD APPS -->
     <section id="apps-work" class="section reveal" data-cat="apps">
       <div class="sec-head">
         <div>
-          <span class="sec-badge iris">Desktop Engineering &amp; AI Utilities</span>
-          <h2>Offline Software &amp; Automation Systems</h2>
-          <p class="sec-sub">Production desktop utilities and creator pipelines built alongside my Computer Systems Engineering degree (GPA 3.91).</p>
+          <span class="sec-badge iris">Offline Software Apps &amp; Utilities</span>
+          <h2>Desktop Apps Available on Gumroad</h2>
+          <p class="sec-sub">Privacy-first, 100% offline Windows &amp; macOS tools you own outright without recurring subscriptions—distributed on my Hello Mockiva Gumroad shop.</p>
         </div>
+        <a class="seg-btn active" href="https://hellomockiva.gumroad.com/" target="_blank" rel="noopener noreferrer" style="text-decoration:none; background:var(--iris-grad); color:#FFFFFF;">Shop Apps on Gumroad &rarr;</a>
       </div>
 
       <div class="apps-grid">
         <div class="bento-card">
-          <strong style="font-size:15.5px;">GrozzWhisper Desktop</strong>
-          <p style="font-size:12.5px; color:var(--muted); margin:6px 0 10px;">100% offline Windows AI audio transcription desktop app with Microsoft Store release support.</p>
-          <a href="https://github.com/imampdesign-gif/grozzwhisper-privacy" target="_blank" style="font-size:12.5px; font-weight:700; color:var(--iris-2); text-decoration:none;">View Repository &rarr;</a>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <strong style="font-size:15.5px;">SubVault Offline App</strong>
+            <span class="sec-badge green" style="margin:0;">$0+ &middot; Gumroad</span>
+          </div>
+          <p style="font-size:12.5px; color:var(--muted); margin:8px 0 0;">100% offline subscription, SaaS trial &amp; software license tracker built with Python &amp; local SQLite privacy storage.</p>
+          <div class="app-links">
+            <a class="gumroad-pill" href="https://hellomockiva.gumroad.com/l/subvault" target="_blank" rel="noopener noreferrer">Get on Gumroad &rarr;</a>
+          </div>
         </div>
         <div class="bento-card">
-          <strong style="font-size:15.5px;">SceneShelf (macOS)</strong>
-          <p style="font-size:12.5px; color:var(--muted); margin:6px 0 10px;">Native macOS production asset organizer tailored for AI video creators and scene libraries.</p>
-          <a href="https://github.com/imampdesign-gif/SceneShelf" target="_blank" style="font-size:12.5px; font-weight:700; color:var(--iris-2); text-decoration:none;">View Repository &rarr;</a>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <strong style="font-size:15.5px;">RideKeep Maintenance Alarm</strong>
+            <span class="sec-badge green" style="margin:0;">$0+ &middot; Gumroad</span>
+          </div>
+          <p style="font-size:12.5px; color:var(--muted); margin:8px 0 0;">Offline vehicle service interval, oil change, and maintenance alarm desktop utility with zero cloud dependency.</p>
+          <div class="app-links">
+            <a class="gumroad-pill" href="https://hellomockiva.gumroad.com/l/ridekeep" target="_blank" rel="noopener noreferrer">Get on Gumroad &rarr;</a>
+          </div>
         </div>
         <div class="bento-card">
-          <strong style="font-size:15.5px;">SubVault &amp; Marketing Autopilot</strong>
-          <p style="font-size:12.5px; color:var(--muted); margin:6px 0 10px;">Offline Windows license/subscription tracker + human-approved Python &amp; SQLite Gumroad outreach tool.</p>
-          <span class="sec-badge green" style="margin:0;">Python &middot; SQLite</span>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <strong style="font-size:15.5px;">GrozzWhisper Desktop</strong>
+            <span class="sec-badge iris" style="margin:0;">Windows AI</span>
+          </div>
+          <p style="font-size:12.5px; color:var(--muted); margin:8px 0 0;">100% offline Windows AI audio transcription desktop app with Microsoft Store release support.</p>
+          <div class="app-links">
+            <a class="gumroad-pill" href="https://hellomockiva.gumroad.com/" target="_blank" rel="noopener noreferrer">Gumroad Store &rarr;</a>
+            <a href="https://github.com/imampdesign-gif/grozzwhisper-privacy" target="_blank" rel="noopener noreferrer" style="font-size:12px; font-weight:700; color:var(--muted); text-decoration:none;">Source Docs</a>
+          </div>
+        </div>
+        <div class="bento-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <strong style="font-size:15.5px;">SceneShelf (macOS)</strong>
+            <span class="sec-badge iris" style="margin:0;">macOS App</span>
+          </div>
+          <p style="font-size:12.5px; color:var(--muted); margin:8px 0 0;">Native macOS production asset organizer tailored for AI video creators and scene libraries.</p>
+          <div class="app-links">
+            <a class="gumroad-pill" href="https://hellomockiva.gumroad.com/" target="_blank" rel="noopener noreferrer">Gumroad Store &rarr;</a>
+            <a href="https://github.com/imampdesign-gif/SceneShelf" target="_blank" rel="noopener noreferrer" style="font-size:12px; font-weight:700; color:var(--muted); text-decoration:none;">GitHub Repo</a>
+          </div>
         </div>
       </div>
     </section>
@@ -1216,9 +1288,10 @@
     <footer class="footer">
       <strong>Imam Padilah, S.Kom.</strong> &middot;
       <a href="cv-imam-padilah.pdf" target="_blank" style="color:var(--iris-2); font-weight:700; text-decoration:none;">Download CV (PDF)</a> &middot;
+      <a href="https://hellomockiva.gumroad.com/" target="_blank" rel="noopener noreferrer" style="color:var(--iris-2); font-weight:700; text-decoration:none;">Gumroad Store</a> &middot;
       <a href="mailto:imampadilah68@gmail.com" style="color:var(--iris-2); font-weight:700; text-decoration:none;">imampadilah68@gmail.com</a> &middot;
-      <a href="https://www.behance.net/imampadilah" target="_blank" style="color:var(--iris-2); font-weight:700; text-decoration:none;">Behance</a> &middot;
-      <a href="https://github.com/imampdesign-gif" target="_blank" style="color:var(--iris-2); font-weight:700; text-decoration:none;">GitHub</a>
+      <a href="https://www.behance.net/imampadilah" target="_blank" rel="noopener noreferrer" style="color:var(--iris-2); font-weight:700; text-decoration:none;">Behance</a> &middot;
+      <a href="https://github.com/imampdesign-gif" target="_blank" rel="noopener noreferrer" style="color:var(--iris-2); font-weight:700; text-decoration:none;">GitHub</a>
     </footer>
   </main>
 
