@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="color-scheme" content="light dark">
   <meta name="supported-color-schemes" content="light dark">
-  <title>JTA Daily Briefing — 70 Faces Media Concept Spec</title>
+  <title>The Daily Ledger — Editorial Broadsheet Email System</title>
   <!--[if mso]>
   <noscript>
     <xml>
@@ -80,15 +80,15 @@
     <tr>
       <td align="center" style="padding:24px 12px;">
 
-        <!-- 600PX BROADSHEET EMAIL CONTAINER (JTA SHARP 0PX GEOMETRY) -->
+        <!-- 600PX BROADSHEET EMAIL CONTAINER -->
         <table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0" class="email-container email-card" style="width:600px; max-width:600px; background-color:#FFFFFF; border:1px solid #DCDCDC;">
 
-          <!-- JTA PODCAST TOP STRIP (#020B3C NAVY + #ED4D2E CORAL PILL) -->
+          <!-- PODCAST TOP STRIP (#020B3C NAVY + #ED4D2E CORAL PILL) -->
           <tr>
             <td class="mobile-pad" style="background-color:#020B3C; padding:12px 28px; font-size:11px; color:#FFFFFF;">
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
                 <tr>
-                  <td align="left" style="font-weight:600; letter-spacing:0.6px;">PODCAST &middot; WAITING FOR 61 (THE JEWISH NEWSSTAND)</td>
+                  <td align="left" style="font-weight:600; letter-spacing:0.6px;">PODCAST &middot; MORNING DISPATCH AUDIO EDITION</td>
                   <td align="right"><a href="#podcast" style="display:inline-block; background-color:#ED4D2E; color:#FFFFFF; font-weight:600; padding:3px 10px; border-radius:999px;">Listen &middot; 15 min</a></td>
                 </tr>
               </table>
@@ -98,18 +98,18 @@
           <!-- BROADSHEET MASTHEAD (#121212 BLACK + #FDF062 ACCENT) -->
           <tr>
             <td class="mobile-pad" style="background-color:#121212; padding:24px 28px; border-bottom:3px solid #FDF062;">
-              <div style="font-family:Georgia, 'Times New Roman', serif; font-size:24px; font-weight:600; color:#FFFFFF; letter-spacing:1.2px;">JEWISH TELEGRAPHIC AGENCY</div>
-              <div style="margin-top:6px; font-size:11px; font-weight:600; color:#FDF062; letter-spacing:0.8px;">DAILY BRIEFING &middot; EST. 1917 &middot; 70 FACES MEDIA SPEC CONCEPT</div>
+              <div style="font-family:Georgia, 'Times New Roman', serif; font-size:24px; font-weight:600; color:#FFFFFF; letter-spacing:1.2px;">THE DAILY LEDGER</div>
+              <div style="margin-top:6px; font-size:11px; font-weight:600; color:#FDF062; letter-spacing:0.8px;">MORNING BRIEFING &middot; EDITION #142 &middot; RESPONSIVE EDITORIAL EMAIL</div>
             </td>
           </tr>
 
           <!-- LEAD STORY MODULE (ITERABLE HANDLEBARS + WORDPRESS RSS READY) -->
           <!--
-            {{#each dataFeeds.jta_daily_briefing}}
+            {{#each dataFeeds.daily_briefing}}
               {{#if @first}}
                 <h1>{{this.title}}</h1>
                 <img src="{{this.hero_img}}" alt="{{this.alt_text}}" />
-                <a href="{{this.url}}?utm_source=jta_daily&utm_medium=email">READ THE FULL REPORT -></a>
+                <a href="{{this.url}}?utm_source=daily_ledger&utm_medium=email">READ THE FULL REPORT -></a>
               {{/if}}
             {{/each}}
           -->
@@ -183,10 +183,10 @@
                 <tr>
                   <td style="padding:16px 18px;">
                     <h2 class="dark-text" style="margin:0 0 6px 0; font-family:Georgia, 'Times New Roman', serif; font-size:16px; line-height:22px; font-weight:600; color:#121212;">
-                      Weekend Reads from The New York Jewish Week: Neighborhood Exhibits
+                      Weekend Arts &amp; Museum Guide: Neighborhood Exhibitions
                     </h2>
                     <p class="dark-muted" style="margin:0; font-size:13px; line-height:20px; color:#4B5563;">
-                      Curated museum evenings, panel conversations, and printer-friendly Shabbat features. <a href="#brief-2" class="dark-accent" style="color:#121212; font-weight:600; text-decoration:underline;">View guide &rarr;</a>
+                      Curated museum evenings, panel conversations, and printer-friendly weekend features. <a href="#brief-2" class="dark-accent" style="color:#121212; font-weight:600; text-decoration:underline;">View guide &rarr;</a>
                     </p>
                   </td>
                 </tr>
@@ -194,14 +194,14 @@
             </td>
           </tr>
 
-          <!-- JTA PROMO / DONATE MODULE (#E8E8F9 LAVENDER + #211FAD VIOLET) -->
+          <!-- PROMO / DONATE MODULE (#E8E8F9 LAVENDER + #211FAD VIOLET) -->
           <tr>
             <td class="mobile-pad donor-card" style="background-color:#E8E8F9; padding:20px 28px; border-top:1px solid #CDCDCD;">
               <h3 class="dark-accent" style="margin:0 0 6px 0; font-family:Georgia, 'Times New Roman', serif; font-size:16px; font-weight:600; color:#211FAD;">
-                Support Independent Jewish Journalism
+                Support Independent Local Journalism
               </h3>
               <p class="dark-muted" style="margin:0; font-size:13px; line-height:20px; color:#121212;">
-                Reader donations keep JTA's Daily &amp; Evening Briefings free and accessible worldwide. <a href="#donate" class="dark-accent" style="color:#211FAD; font-weight:600; text-decoration:underline;">Donate to JTA &rarr;</a>
+                Reader donations keep The Daily Ledger's Morning &amp; Evening Briefings free and accessible worldwide. <a href="#donate" class="dark-accent" style="color:#211FAD; font-weight:600; text-decoration:underline;">Donate Now &rarr;</a>
               </p>
             </td>
           </tr>
@@ -210,7 +210,7 @@
           <tr>
             <td class="mobile-pad" style="background-color:#121212; padding:24px 28px; font-size:11px; line-height:18px; color:#D4D4D8; text-align:center;">
               <div style="font-weight:700; color:#FDF062; letter-spacing:1.4px; margin-bottom:8px;">EDITORIAL &nbsp;|&nbsp; DESIGN &nbsp;|&nbsp; ACCESSIBILITY &nbsp;|&nbsp; ITERABLE</div>
-              <div style="font-weight:600; color:#FFFFFF; margin-bottom:4px;">Jewish Telegraphic Agency &middot; 70 Faces Media Spec Concept</div>
+              <div style="font-weight:600; color:#FFFFFF; margin-bottom:4px;">The Daily Ledger &middot; Responsive Email Design System</div>
               <div>Concept template built for portfolio review. <a href="#preferences" style="color:#FDF062; text-decoration:underline;">Manage Preferences</a> &middot; <a href="#unsubscribe" style="color:#FDF062; text-decoration:underline;">Unsubscribe</a></div>
             </td>
           </tr>
