@@ -3,74 +3,59 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Imam Padilah, S.Kom. — Email Design, Systems &amp; 3D Portfolio Dashboard</title>
+  <title>Imam Padilah, S.Kom. — Interactive Email, Systems &amp; 3D Design Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    @property --beam-x {
+    @property --mx {
       syntax: '<percentage>';
-      initial-value: 25%;
+      initial-value: 50%;
+      inherits: true;
+    }
+    @property --my {
+      syntax: '<percentage>';
+      initial-value: 30%;
       inherits: true;
     }
 
     :root {
-      /* Exact Pinterest Reference Studio & Dashboard Palette */
-      --studio-backdrop-top: #D6DFEF;
-      --studio-backdrop-bottom: #BCC6DF;
-      --bezel-glass: rgba(225, 232, 245, 0.72);
-      --bezel-rim: rgba(255, 255, 255, 0.85);
-      --canvas: #FFFFFF;
-      --canvas-soft: #F7F8FC;
-      --pill-bg: #F1F2F7;
+      /* Color DNA extracted from Pinterest Reference (Frosted Periwinkle + Iris Purple + Coral Rose + Emerald) */
+      --bg-canvas: #EEF1F8;
+      --bg-gradient: linear-gradient(155deg, #F3F5FB 0%, #E7ECF7 50%, #DDE4F4 100%);
+      --surface: #FFFFFF;
+      --surface-glass: rgba(255, 255, 255, 0.78);
+      --surface-soft: #F4F6FB;
 
-      --iris-top: #6759B8;
-      --iris-mid: #5647A6;
-      --iris-deep: #4A3B99;
-      --iris-active: #41367D;
+      --iris-1: #6759B8;
+      --iris-2: #5647A6;
+      --iris-3: #4A3B99;
+      --iris-grad: linear-gradient(140deg, #6759B8 0%, #5647A6 54%, #4A3B99 100%);
 
-      --coral-top: #FF80A6;
-      --coral-bot: #F55B89;
-      --node-pink: #FF6B8B;
+      --coral-1: #FF80A6;
+      --coral-2: #F55B89;
+      --coral-grad: linear-gradient(140deg, #FF80A6 0%, #F55B89 100%);
+      --blush-bg: #FCE4EA;
+      --blush-ink: #D94B6E;
 
       --emerald: #10B93E;
-      --track-gray: #E8ECF2;
-      --blush-bg: #FCE4EA;
-      --blush-text: #D94B6E;
-      --pin-orange: #F35C2B;
-
+      --emerald-soft: #E8F8ED;
       --ink: #3B3B4D;
       --ink-strong: #232333;
-      --muted: #8E92A4;
-      --border-soft: rgba(59, 59, 77, 0.08);
+      --muted: #7C8096;
+      --hairline: rgba(59, 59, 77, 0.08);
 
-      /* Discipline Context Accents */
-      --jta-yellow: #FDF062;
-      --jta-navy: #020B3C;
-      --nosher-cream: #FDFAF6;
-      --nosher-blush: #FFE8ED;
-      --nosher-berry: #8B213B;
-      --alma-teal: #1D3E3D;
-      --alma-peach: #F9C1B7;
-      --kveller-magenta: #AD0059;
-      --kveller-lime: #E3E600;
-      --excel-green: #217346;
-
-      /* Motion Curves (Jakub & Emil) */
       --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
-      --shadow-bezel:
-        0 32px 72px -18px rgba(45, 53, 89, 0.32),
-        0 8px 24px -6px rgba(45, 53, 89, 0.14);
-      --shadow-bento:
-        0 2px 6px -1px rgba(59, 59, 77, 0.04),
-        0 12px 28px -8px rgba(74, 59, 153, 0.10);
-      --shadow-bento-hover:
-        0 6px 14px -2px rgba(59, 59, 77, 0.06),
-        0 20px 40px -10px rgba(74, 59, 153, 0.18);
-      --shadow-badge:
-        0 8px 18px -4px rgba(74, 59, 153, 0.42);
+      --shadow-card:
+        0 2px 6px -1px rgba(45, 53, 89, 0.04),
+        0 14px 32px -10px rgba(74, 59, 153, 0.10);
+      --shadow-card-hover:
+        0 8px 18px -4px rgba(45, 53, 89, 0.07),
+        0 24px 48px -12px rgba(74, 59, 153, 0.18);
+      --shadow-iris: 0 18px 40px -12px rgba(74, 59, 153, 0.45);
+      --shadow-coral: 0 18px 36px -12px rgba(245, 91, 137, 0.42);
     }
 
     * { box-sizing: border-box; }
@@ -78,669 +63,430 @@
 
     body {
       margin: 0;
-      min-height: 100vh;
       font-family: 'Plus Jakarta Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
       color: var(--ink);
-      background: linear-gradient(145deg, var(--studio-backdrop-top) 0%, #C6CFE2 52%, var(--studio-backdrop-bottom) 100%);
-      padding: 28px 20px 48px;
-      line-height: 1.5;
+      background: var(--bg-gradient);
+      min-height: 100vh;
+      line-height: 1.6;
       overflow-x: hidden;
     }
 
-    code, .mono {
-      font-family: 'JetBrains Mono', Consolas, monospace;
-    }
+    code, .mono { font-family: 'JetBrains Mono', Consolas, monospace; }
 
-    /* SCROLL TOP BAR */
-    .scroll-line {
+    /* SCROLL PROGRESS BAR */
+    .scroll-bar {
       position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
+      top: 0; left: 0; right: 0;
       height: 3px;
-      background: linear-gradient(90deg, var(--iris-top), var(--node-pink), var(--emerald));
+      background: linear-gradient(90deg, var(--iris-1), var(--coral-1), var(--emerald));
       transform-origin: 0% 50%;
       transform: scaleX(0);
       z-index: 200;
       pointer-events: none;
     }
 
-    /* OUTER FROSTED GLASS TABLET BEZEL */
-    .app-bezel {
-      max-width: 1380px;
-      margin: 0 auto;
-      padding: 12px;
-      border-radius: 34px;
-      background: var(--bezel-glass);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 2px solid var(--bezel-rim);
-      box-shadow: var(--shadow-bezel);
-      animation: bezelEnter 560ms var(--ease-spring) backwards;
-    }
-
-    @keyframes bezelEnter {
-      from {
-        opacity: 0;
-        transform: translateY(14px) scale(0.985);
-        filter: blur(6px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-        filter: blur(0px);
-      }
-    }
-
-    /* INNER PURE-WHITE 3-COLUMN WORKSPACE */
-    .app-shell {
-      background: var(--canvas);
-      border-radius: 24px;
-      display: grid;
-      grid-template-columns: 78px minmax(0, 1fr) 292px;
-      min-height: 820px;
-      overflow: hidden;
-    }
-
-    /* 1. LEFT FLOATING IRIS-PURPLE ICON RAIL */
-    .left-rail-wrap {
-      padding: 18px 0 18px 16px;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .left-rail {
-      flex: 1;
-      width: 62px;
-      background: linear-gradient(180deg, var(--iris-top) 0%, var(--iris-mid) 52%, var(--iris-deep) 100%);
-      border-radius: 22px;
-      padding: 18px 10px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      box-shadow: 0 14px 32px -8px rgba(74, 59, 153, 0.45);
+    /* FROSTED GLASS FLOATING HEADER */
+    .nav-wrap {
       position: sticky;
-      top: 24px;
-      max-height: calc(100vh - 76px);
+      top: 14px;
+      z-index: 100;
+      padding: 0 20px;
+      margin-top: 14px;
     }
 
-    .rail-top-btn, .rail-item, .rail-bottom-btn {
-      width: 42px;
-      height: 42px;
-      border-radius: 13px;
-      border: none;
-      background: transparent;
-      color: rgba(255, 255, 255, 0.78);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      position: relative;
-      text-decoration: none;
-      transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out), transform 140ms var(--ease-out);
-    }
-
-    .rail-top-btn {
-      border-radius: 50%;
-      border: 1.5px solid rgba(255, 255, 255, 0.35);
-      color: #FFFFFF;
-      font-weight: 800;
-      font-size: 14px;
-    }
-
-    .rail-nav-group {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      align-items: center;
-    }
-
-    .rail-item:hover, .rail-top-btn:hover, .rail-bottom-btn:hover {
-      background: rgba(255, 255, 255, 0.14);
-      color: #FFFFFF;
-      transform: translateY(-1px);
-    }
-
-    .rail-item.active {
-      background: var(--iris-active);
-      color: #FFFFFF;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 6px 14px -4px rgba(20, 14, 56, 0.5);
-    }
-
-    .rail-item:active, button:active { transform: scale(0.96); }
-
-    .rail-tooltip {
-      position: absolute;
-      left: 56px;
-      background: var(--ink-strong);
-      color: #FFFFFF;
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 8px;
-      white-space: nowrap;
-      opacity: 0;
-      pointer-events: none;
-      transform: translateX(-4px);
-      transition: opacity 150ms var(--ease-out), transform 150ms var(--ease-out);
-      z-index: 90;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
-    }
-
-    .rail-item:hover .rail-tooltip, .rail-bottom-btn:hover .rail-tooltip {
-      opacity: 1;
-      transform: translateX(0);
-    }
-
-    /* 2. CENTER WORKSPACE */
-    .workspace {
-      padding: 26px 28px 34px;
-      min-width: 0;
-    }
-
-    /* HEADER ROW */
-    .ws-header {
+    .navbar {
+      max-width: 1240px;
+      margin: 0 auto;
+      background: var(--surface-glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      border-radius: 20px;
+      padding: 10px 18px;
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
-      gap: 16px;
-      margin-bottom: 22px;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-card);
     }
 
-    .ws-eyebrow {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 2px;
-    }
-
-    .ws-title {
-      font-size: 24px;
-      font-weight: 700;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
       color: var(--ink-strong);
-      margin: 0;
+      font-weight: 800;
+      font-size: 15px;
       letter-spacing: -0.02em;
     }
 
-    .ws-controls {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .search-pill {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--pill-bg);
-      padding: 9px 14px;
-      border-radius: 999px;
-      width: 210px;
-      transition: box-shadow 180ms var(--ease-out), background-color 180ms var(--ease-out);
-    }
-
-    .search-pill:focus-within {
-      background: #FFFFFF;
-      box-shadow: 0 0 0 2px rgba(103, 89, 184, 0.3);
-    }
-
-    .search-pill input {
-      border: none;
-      background: transparent;
-      outline: none;
-      font-family: inherit;
-      font-size: 13px;
-      color: var(--ink);
-      width: 100%;
-    }
-
-    .search-pill input::placeholder { color: var(--muted); }
-
-    .avatar-btn {
+    .brand-mark {
+      width: 34px; height: 34px;
+      border-radius: 11px;
+      background: var(--iris-grad);
+      color: #FFFFFF;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      background: linear-gradient(135deg, var(--iris-top), var(--iris-deep));
-      color: #FFFFFF;
+      justify-content: center;
+      font-weight: 800;
+      box-shadow: 0 6px 14px -4px rgba(74, 59, 153, 0.45);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .nav-links a {
       text-decoration: none;
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 9px 16px;
-      border-radius: 999px;
-      box-shadow: 0 6px 16px -4px rgba(86, 71, 166, 0.45);
-      transition: transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 11px;
+      transition: color 180ms var(--ease-out), background-color 180ms var(--ease-out), transform 140ms var(--ease-out);
     }
 
-    .avatar-btn:hover {
+    .nav-links a:hover {
+      color: var(--iris-3);
+      background: rgba(103, 89, 184, 0.08);
+    }
+
+    .nav-cta {
+      background: var(--iris-grad) !important;
+      color: #FFFFFF !important;
+      padding: 8px 16px !important;
+      border-radius: 999px !important;
+      box-shadow: 0 6px 16px -4px rgba(74, 59, 153, 0.45);
+    }
+
+    .nav-cta:hover {
       transform: translateY(-1px);
-      box-shadow: 0 10px 22px -4px rgba(86, 71, 166, 0.55);
+      box-shadow: 0 10px 22px -4px rgba(74, 59, 153, 0.55) !important;
     }
 
-    /* TOP BENTO ROW (OVERVIEW HERO CHART + CORAL LAYERED STACK) */
-    .bento-top {
+    button:active, a:active { transform: scale(0.97); }
+
+    /* MAIN WRAPPER */
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 26px 20px 80px;
+    }
+
+    /* SIGNATURE EXPERT HERO (IRIS-PURPLE + CORAL-ROSE SHOWCASE) */
+    .hero-grid {
       display: grid;
-      grid-template-columns: 1.72fr 1fr;
-      gap: 20px;
-      margin-bottom: 24px;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 22px;
+      margin-bottom: 28px;
+      align-items: stretch;
     }
 
-    /* HERO OVERVIEW IRIS-PURPLE CARD */
-    .overview-card {
-      background: linear-gradient(145deg, var(--iris-top) 0%, var(--iris-mid) 55%, var(--iris-deep) 100%);
-      border-radius: 22px;
-      padding: 22px 24px;
-      color: #FFFFFF;
+    .hero-card {
       position: relative;
+      background: var(--iris-grad);
+      border-radius: 28px;
+      padding: 40px 38px;
+      color: #FFFFFF;
       overflow: hidden;
+      box-shadow: var(--shadow-iris);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 18px 38px -12px rgba(74, 59, 153, 0.48);
     }
 
-    .overview-top {
-      display: flex;
-      justify-content: space-between;
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(520px circle at var(--mx) var(--my), rgba(255, 128, 166, 0.34), transparent 62%);
+      pointer-events: none;
+    }
+
+    .hero-inner { position: relative; z-index: 2; }
+
+    .hero-chip {
+      display: inline-flex;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 10px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .overview-top h2 {
-      font-size: 18px;
-      font-weight: 600;
-      margin: 0;
-    }
-
-    .period-pill {
+      gap: 8px;
       background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      color: #FFFFFF;
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 5px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: background-color 180ms var(--ease-out);
-    }
-
-    .period-pill:hover { background: rgba(255, 255, 255, 0.24); }
-
-    /* SPLINE CHART STAGE */
-    .chart-stage {
-      position: relative;
-      height: 158px;
-      margin: 4px 0 10px;
-    }
-
-    .chart-beam {
-      position: absolute;
-      top: 12px;
-      bottom: 24px;
-      width: 46px;
-      margin-left: -23px;
-      left: var(--beam-x);
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.22) 55%, rgba(255, 255, 255, 0.06) 100%);
-      border-radius: 12px;
-      pointer-events: none;
-      transition: left 360ms var(--ease-spring);
-    }
-
-    .chart-tooltip {
-      position: absolute;
-      top: 6px;
-      left: var(--beam-x);
-      transform: translateX(-50%);
-      background: rgba(34, 26, 74, 0.88);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      padding: 6px 12px;
-      border-radius: 10px;
-      font-size: 11.5px;
-      font-weight: 600;
-      white-space: nowrap;
-      pointer-events: none;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
-      transition: left 360ms var(--ease-spring);
-      z-index: 4;
-    }
-
-    .chart-tooltip strong {
-      font-weight: 800;
-      color: #FFFFFF;
-      margin-right: 4px;
-    }
-
-    .chart-tooltip span { color: rgba(255, 255, 255, 0.78); }
-
-    svg.spline-svg {
-      width: 100%;
-      height: 124px;
-      display: block;
-      position: relative;
-      z-index: 2;
-      overflow: visible;
-    }
-
-    .chart-node-dot {
-      transition: transform 240ms var(--ease-spring), opacity 200ms var(--ease-out);
-      cursor: pointer;
-    }
-
-    .chart-months {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 4px;
-      position: relative;
-      z-index: 3;
-    }
-
-    .month-chip {
-      border: none;
-      background: transparent;
-      color: rgba(255, 255, 255, 0.68);
-      font-family: inherit;
-      font-size: 11px;
-      font-weight: 600;
-      padding: 4px 6px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out);
-    }
-
-    .month-chip:hover { color: #FFFFFF; }
-
-    .month-chip.active {
-      background: #FFFFFF;
-      color: var(--iris-deep);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    }
-
-    /* 3-COLUMN KPI POD FOOTER (CENTER FROSTED POD) */
-    .overview-kpis {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-top: 8px;
-      align-items: center;
-    }
-
-    .kpi-cell {
-      padding: 10px 12px;
-      border-radius: 14px;
-      text-align: center;
-    }
-
-    .kpi-cell.center-pod {
-      background: rgba(255, 255, 255, 0.13);
       border: 1px solid rgba(255, 255, 255, 0.22);
       backdrop-filter: blur(8px);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
     }
 
-    .kpi-lbl {
-      font-size: 11px;
-      color: rgba(255, 255, 255, 0.72);
-      display: block;
+    .hero-chip i {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--coral-1);
+      display: inline-block;
     }
 
-    .kpi-val {
-      font-size: 20px;
+    .hero-card h1 {
+      font-size: clamp(32px, 3.8vw, 46px);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
       font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -0.02em;
+      margin: 0 0 16px;
     }
 
-    /* RIGHT TOP STACKED BENTO COLUMN */
-    .bento-right-stack {
+    .hero-card h1 span {
+      color: #FFD1DF;
+    }
+
+    .hero-card p {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.86);
+      max-width: 56ch;
+      margin: 0 0 26px;
+    }
+
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-white {
+      background: #FFFFFF;
+      color: var(--iris-3);
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+      transition: transform 180ms var(--ease-spring), box-shadow 180ms var(--ease-out);
+    }
+
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(0,0,0,0.2); }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 13.5px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: background-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+    }
+
+    .btn-glass:hover { background: rgba(255, 255, 255, 0.24); transform: translateY(-2px); }
+
+    /* RIGHT HERO INTERACTIVE SPOTLIGHT STACK */
+    .hero-right {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 18px;
     }
 
-    /* COMPACT IRIS BANNER CARD */
-    .mini-iris-card {
-      background: linear-gradient(135deg, var(--iris-top), var(--iris-mid));
-      border-radius: 20px;
-      padding: 18px 20px;
-      color: #FFFFFF;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      box-shadow: 0 12px 28px -10px rgba(74, 59, 153, 0.45);
-      cursor: pointer;
-      transition: transform 220ms var(--ease-out), box-shadow 220ms var(--ease-out);
-    }
-
-    .mini-iris-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 18px 34px -10px rgba(74, 59, 153, 0.55);
-    }
-
-    .mini-icon-box {
-      width: 42px;
-      height: 42px;
-      border-radius: 13px;
-      background: rgba(255, 255, 255, 0.16);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    /* SIGNATURE CORAL-ROSE TWO-LAYER CARD (MY JOGGING ANALOG) */
-    .coral-layered-wrap {
-      flex: 1;
+    .coral-spotlight {
       position: relative;
-      padding-top: 10px;
+      flex: 1;
+      padding-top: 12px;
     }
 
     .coral-flap {
       position: absolute;
-      top: 0;
-      left: 16px;
-      right: 16px;
-      height: 36px;
-      border-radius: 18px;
-      background: rgba(255, 165, 193, 0.65);
+      top: 0; left: 18px; right: 18px;
+      height: 40px;
+      border-radius: 20px;
+      background: rgba(255, 162, 191, 0.68);
     }
 
-    .coral-card {
+    .coral-box {
       position: relative;
       height: 100%;
-      background: linear-gradient(145deg, var(--coral-top) 0%, var(--coral-bot) 100%);
-      border-radius: 22px;
-      padding: 20px;
+      background: var(--coral-grad);
+      border-radius: 26px;
+      padding: 26px;
       color: #FFFFFF;
+      box-shadow: var(--shadow-coral);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       overflow: hidden;
-      cursor: pointer;
-      box-shadow: 0 16px 32px -10px rgba(245, 91, 137, 0.46);
-      transition: transform 240ms var(--ease-spring), box-shadow 240ms var(--ease-out);
-    }
-
-    .coral-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 22px 40px -10px rgba(245, 91, 137, 0.56);
     }
 
     .coral-wave {
       position: absolute;
-      right: -12px;
-      bottom: -8px;
-      width: 140px;
-      height: 90px;
+      right: -14px; bottom: -10px;
+      width: 170px; height: 110px;
       opacity: 0.2;
       pointer-events: none;
     }
 
-    .coral-go {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.25);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      color: #FFFFFF;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      transition: transform 200ms var(--ease-spring), background-color 180ms var(--ease-out);
-    }
-
-    .coral-card:hover .coral-go {
-      transform: translateX(3px);
-      background: #FFFFFF;
-      color: var(--coral-bot);
-    }
-
-    /* 3-CARD PROTRUDING ICON BADGE ROW (BICYCLE DRILL ANALOG) */
-    .badge-row {
+    .hero-stats-card {
+      background: var(--surface);
+      border-radius: 24px;
+      padding: 20px 24px;
+      box-shadow: var(--shadow-card);
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-      margin-top: 26px;
-      margin-bottom: 26px;
-    }
-
-    .protrude-card {
-      position: relative;
-      background: var(--canvas);
-      border-radius: 20px;
-      padding: 36px 20px 20px;
-      box-shadow: var(--shadow-bento);
-      cursor: pointer;
-      transition: transform 240ms var(--ease-spring), box-shadow 240ms var(--ease-out);
-    }
-
-    .protrude-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-bento-hover);
-    }
-
-    .protrude-card.active-focus {
-      box-shadow: 0 0 0 2px var(--iris-top), var(--shadow-bento-hover);
-    }
-
-    .protrude-badge {
-      position: absolute;
-      top: -22px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 48px;
-      height: 48px;
-      border-radius: 15px;
-      background: linear-gradient(145deg, var(--iris-top), var(--iris-deep));
-      color: #FFFFFF;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: var(--shadow-badge);
-      transition: transform 240ms var(--ease-spring);
-    }
-
-    .protrude-card:hover .protrude-badge {
-      transform: translateX(-50%) translateY(-2px) scale(1.05);
-    }
-
-    .card-dots {
-      position: absolute;
-      top: 16px;
-      right: 16px;
-      color: var(--muted);
-      font-weight: 700;
-      font-size: 14px;
-      letter-spacing: 1px;
-    }
-
-    .p-card-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--ink-strong);
-      margin: 0 0 3px;
+      gap: 12px;
       text-align: center;
     }
 
-    .p-card-sub {
-      font-size: 12px;
-      color: var(--muted);
-      margin: 0 0 14px;
-      text-align: center;
+    .h-stat strong {
+      display: block;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--iris-3);
+      font-variant-numeric: tabular-nums;
     }
 
-    .prog-meta {
-      display: flex;
-      justify-content: space-between;
+    .h-stat span {
       font-size: 11.5px;
       font-weight: 600;
-      margin-bottom: 6px;
-      color: var(--ink);
-    }
-
-    .prog-track {
-      height: 7px;
-      background: var(--track-gray);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 14px;
-    }
-
-    .prog-fill {
-      height: 100%;
-      width: 100%;
-      background: var(--emerald);
-      border-radius: 999px;
-      transform-origin: left center;
-      transform: scaleX(var(--pct, 0.85));
-      animation: barFill 750ms var(--ease-spring) backwards;
-      animation-delay: calc(var(--d, 1) * 90ms);
-    }
-
-    @keyframes barFill {
-      from { transform: scaleX(0); }
-      to { transform: scaleX(var(--pct, 0.85)); }
-    }
-
-    .p-card-foot {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 11.5px;
       color: var(--muted);
     }
 
-    .blush-pill {
-      background: var(--blush-bg);
-      color: var(--blush-text);
-      font-weight: 700;
-      font-size: 11px;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    /* INTERACTIVE DISCIPLINE WORKBENCH */
-    .workbench-header {
+    /* INTERACTIVE FILTER PILLS WITH SLIDING INDICATOR */
+    .filter-shell {
+      background: var(--surface-glass);
+      backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      border-radius: 20px;
+      padding: 10px 14px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-card);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      margin-bottom: 18px;
     }
 
-    .seg-bar {
+    .filter-track {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-pill {
+      position: relative;
+      z-index: 2;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 15px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: color 180ms var(--ease-out);
+    }
+
+    .filter-pill:hover { color: var(--ink-strong); }
+
+    .filter-pill.active {
+      background: var(--iris-grad);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px -4px rgba(74, 59, 153, 0.42);
+    }
+
+    /* PORTFOLIO SECTIONS (ROUNDED WHITE BENTO + REVEAL MOTION) */
+    .section {
+      background: var(--surface);
+      border-radius: 26px;
+      padding: 34px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-card);
+      transition: box-shadow 260ms var(--ease-out), transform 260ms var(--ease-out);
+    }
+
+    .section.hidden { display: none; }
+
+    .reveal {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0px);
+    }
+
+    .js-ready .reveal:not(.is-visible) {
+      opacity: 0;
+      transform: translateY(16px);
+      filter: blur(4px);
+    }
+
+    .js-ready .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0px);
+      transition:
+        opacity 480ms var(--ease-spring),
+        transform 480ms var(--ease-spring),
+        filter 480ms var(--ease-spring),
+        box-shadow 240ms var(--ease-out);
+    }
+
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      padding-bottom: 20px;
+      margin-bottom: 26px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .sec-badge {
+      display: inline-block;
+      background: var(--blush-bg);
+      color: var(--blush-ink);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .sec-badge.iris {
+      background: rgba(103, 89, 184, 0.12);
+      color: var(--iris-3);
+    }
+
+    .sec-badge.green {
+      background: var(--emerald-soft);
+      color: #0D8C30;
+    }
+
+    .sec-head h2 {
+      font-size: clamp(22px, 2.5vw, 28px);
+      font-weight: 800;
+      color: var(--ink-strong);
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+
+    .sec-sub {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 5px 0 0;
+      max-width: 72ch;
+    }
+
+    .seg-pills {
       display: inline-flex;
       flex-wrap: wrap;
       gap: 4px;
-      background: var(--pill-bg);
-      padding: 4px;
+      background: var(--surface-soft);
+      padding: 5px;
       border-radius: 14px;
     }
 
@@ -749,66 +495,38 @@
       background: transparent;
       color: var(--muted);
       font-family: inherit;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
-      padding: 8px 13px;
+      padding: 7px 14px;
       border-radius: 10px;
       cursor: pointer;
       transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
     }
 
-    .seg-btn:hover { color: var(--ink); }
-
     .seg-btn.active {
-      background: var(--canvas);
-      color: var(--iris-deep);
-      box-shadow: 0 2px 8px rgba(59, 59, 77, 0.08);
+      background: var(--surface);
+      color: var(--iris-3);
+      box-shadow: 0 2px 8px rgba(45, 53, 89, 0.10);
     }
 
-    .wb-panel {
-      background: var(--canvas-soft);
-      border-radius: 20px;
-      padding: 22px;
-      margin-bottom: 18px;
-      box-shadow: inset 0 0 0 1px var(--border-soft);
-      animation: panelReveal 340ms var(--ease-spring) backwards;
-    }
-
-    .wb-panel.hidden { display: none; }
-
-    @keyframes panelReveal {
-      from { opacity: 0; transform: translateY(8px); filter: blur(4px); }
-      to { opacity: 1; transform: translateY(0); filter: blur(0px); }
-    }
-
-    .wb-title-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .wb-title-row h3 {
-      margin: 0;
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--ink-strong);
-    }
-
-    /* EMAIL PANEL INSIDE WORKBENCH */
-    .email-split {
+    /* 1. INTERACTIVE EMAIL LAB + DRAGGABLE A/B SLIDER */
+    .email-lab-grid {
       display: grid;
-      grid-template-columns: 1.25fr 1fr;
-      gap: 18px;
+      grid-template-columns: 1.28fr 1fr;
+      gap: 24px;
       align-items: start;
     }
 
-    .iframe-box {
-      background: #E2E6F0;
+    .preview-frame-shell {
+      background: var(--surface-soft);
+      border-radius: 20px;
+      padding: 16px;
+    }
+
+    .iframe-stage {
+      background: #E2E6F2;
       border-radius: 14px;
-      padding: 12px;
+      padding: 14px;
       display: flex;
       justify-content: center;
       overflow-x: auto;
@@ -816,7 +534,7 @@
 
     iframe#email-preview {
       width: 600px;
-      height: 540px;
+      height: 580px;
       border: none;
       border-radius: 10px;
       background: #EFECE6;
@@ -824,353 +542,317 @@
 
     iframe#email-preview.mobile { width: 375px; }
 
-    .mini-spec-card {
-      background: var(--canvas);
-      border-radius: 16px;
-      padding: 16px;
-      box-shadow: var(--shadow-bento);
+    /* DRAGGABLE A/B COMPARISON WIDGET */
+    .ab-compare-box {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      height: 290px;
+      box-shadow: var(--shadow-card);
+      user-select: none;
+      background: #1C1A33;
+      color: #FFFFFF;
     }
 
-    /* NOTION & EXCEL CARDS */
+    .ab-layer {
+      position: absolute;
+      inset: 0;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .ab-after {
+      background: var(--iris-grad);
+    }
+
+    .ab-before {
+      background: #FFFFFF;
+      color: var(--ink);
+      clip-path: inset(0 calc(100% - var(--split, 52%)) 0 0);
+    }
+
+    .ab-slider-line {
+      position: absolute;
+      top: 0; bottom: 0;
+      left: var(--split, 52%);
+      width: 3px;
+      background: var(--coral-1);
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .ab-knob {
+      position: absolute;
+      top: 50%;
+      left: var(--split, 52%);
+      transform: translate(-50%, -50%);
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: var(--coral-grad);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.28);
+      border: 2px solid #FFFFFF;
+      z-index: 11;
+      pointer-events: none;
+    }
+
+    .ab-range {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      opacity: 0;
+      cursor: ew-resize;
+      z-index: 12;
+      margin: 0;
+    }
+
+    /* CROSS-CHANNEL SWATCHES */
+    .soft-box {
+      background: var(--surface-soft);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .swatch-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .swatch-btn {
+      border: none;
+      border-radius: 12px;
+      padding: 8px;
+      background: #FFFFFF;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(45,53,89,0.06);
+      transition: transform 180ms var(--ease-spring);
+    }
+
+    .swatch-btn:hover { transform: translateY(-3px); }
+
+    .swatch-dot {
+      height: 30px;
+      border-radius: 8px;
+      margin-bottom: 5px;
+    }
+
+    /* 2. NOTION INTERACTIVE FORMULA + DATABASE INSPECTOR */
+    .notion-layout {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
     .notion-table {
       width: 100%;
       border-collapse: collapse;
-      background: var(--canvas);
-      border-radius: 14px;
+      border-radius: 18px;
       overflow: hidden;
-      font-size: 12.5px;
-      box-shadow: var(--shadow-bento);
+      background: var(--surface-soft);
+      font-size: 13px;
     }
 
     .notion-table th {
       text-align: left;
-      padding: 10px 12px;
-      background: #F4F5F8;
+      padding: 12px 14px;
+      font-size: 11.5px;
       color: var(--muted);
-      font-size: 11px;
       font-weight: 700;
+      background: rgba(103, 89, 184, 0.06);
     }
 
     .notion-table td {
-      padding: 10px 12px;
-      border-top: 1px solid var(--border-soft);
+      padding: 12px 14px;
+      border-top: 1px solid var(--hairline);
     }
 
-    .status-tag {
-      display: inline-block;
-      padding: 2px 9px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
+    .notion-calc {
+      background: var(--iris-grad);
+      color: #FFFFFF;
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: var(--shadow-iris);
     }
 
-    .excel-cards {
+    .calc-input-row {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .calc-field label {
+      display: block;
+      font-size: 11px;
+      opacity: 0.8;
+      margin-bottom: 4px;
+    }
+
+    .calc-field input {
+      width: 100%;
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.14);
+      color: #FFFFFF;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 14px;
+      outline: none;
+    }
+
+    /* 3. EXCEL INTERACTIVE 50-30-20 BUDGET SIMULATOR & SHEETS */
+    .excel-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .excel-cards-stack {
+      display: grid;
       gap: 14px;
     }
 
-    .excel-card {
-      background: var(--canvas);
-      border-radius: 16px;
-      padding: 16px;
-      box-shadow: var(--shadow-bento);
-      border-top: 4px solid var(--excel-green);
-      transition: transform 200ms var(--ease-out);
+    .bento-card {
+      background: var(--surface-soft);
+      border-radius: 18px;
+      padding: 18px 20px;
+      transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
     }
 
-    .excel-card:hover { transform: translateY(-2px); }
-
-    .sheet-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-top: 10px;
+    .bento-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-card);
     }
 
-    .sheet-tag {
-      background: #EBF5EF;
-      color: var(--excel-green);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10.5px;
-      font-weight: 600;
-      padding: 2px 7px;
-      border-radius: 6px;
+    .sim-box {
+      background: #FFFFFF;
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: var(--shadow-card);
     }
 
-    /* 3D ICONS & APPS */
+    .sim-bar-row { margin-top: 12px; }
+
+    .sim-track {
+      height: 10px;
+      background: #E8ECF2;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 5px;
+    }
+
+    .sim-fill {
+      height: 100%;
+      border-radius: 999px;
+      transform-origin: left center;
+      transition: transform 260ms var(--ease-spring);
+    }
+
+    /* 4. 3D ICON INTERACTIVE TILT GALLERY */
     .icons-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
+      gap: 18px;
     }
 
-    .icon-tile {
-      background: var(--canvas);
-      border-radius: 16px;
-      padding: 10px;
-      box-shadow: var(--shadow-bento);
+    .tilt-card {
+      background: var(--surface-soft);
+      border-radius: 20px;
+      padding: 12px;
       cursor: pointer;
+      box-shadow: var(--shadow-card);
+      transform-style: preserve-3d;
       transition: transform 220ms var(--ease-spring), box-shadow 220ms var(--ease-out);
     }
 
-    .icon-tile:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-bento-hover);
+    .tilt-card:hover {
+      box-shadow: var(--shadow-card-hover);
     }
 
-    .icon-tile img {
+    .tilt-card img {
       width: 100%;
-      height: 185px;
+      height: 220px;
       object-fit: cover;
-      border-radius: 11px;
+      border-radius: 14px;
       display: block;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
-    .apps-row {
+    /* 5. DESKTOP SOFTWARE */
+    .apps-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
-
-    /* 3. RIGHT SIDEBAR RAIL (FRIENDS + LIVE MAP ANALOG) */
-    .right-rail {
-      background: var(--canvas);
-      border-left: 1px solid var(--border-soft);
-      box-shadow: -8px 0 28px -14px rgba(59, 59, 77, 0.08);
-      padding: 26px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    .rail-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .rail-head h3 {
-      font-size: 16px;
-      font-weight: 700;
-      margin: 0;
-      color: var(--ink-strong);
-    }
-
-    .rail-link {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--iris-top);
-      text-decoration: none;
-    }
-
-    .rail-seg {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: var(--pill-bg);
-      padding: 4px;
-      border-radius: 999px;
-      gap: 4px;
-    }
-
-    .rail-seg-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 7px 10px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out);
-    }
-
-    .rail-seg-btn.active {
-      background: linear-gradient(135deg, var(--iris-top), var(--iris-deep));
-      color: #FFFFFF;
-      box-shadow: 0 4px 12px -2px rgba(74, 59, 153, 0.45);
-    }
-
-    .activity-list {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .act-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      text-decoration: none;
-      color: inherit;
-      padding: 6px;
-      border-radius: 12px;
-      transition: background-color 160ms var(--ease-out);
-    }
-
-    .act-row:hover { background: var(--canvas-soft); }
-
-    .act-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .act-avatar {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #EEF0FA, #DDE2F5);
-      color: var(--iris-deep);
-      font-weight: 800;
-      font-size: 12.5px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .act-name {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--ink-strong);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .act-sub {
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    /* LIVE WORKFLOW MAP CARD */
-    .live-map-card {
-      background: #F4F5F8;
-      border-radius: 18px;
-      padding: 16px;
-      position: relative;
-      overflow: hidden;
-      margin-top: auto;
-    }
-
-    .map-grid-bg {
-      height: 118px;
-      border-radius: 12px;
-      background: #ECEEF4;
-      position: relative;
-      margin-top: 10px;
-      overflow: hidden;
-    }
-
-    .map-pin {
-      position: absolute;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: #FFFFFF;
-      color: var(--iris-deep);
-      font-size: 10px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
-      border: 2px solid #FFFFFF;
-    }
-
-    .map-pin.orange {
-      background: var(--pin-orange);
-      color: #FFFFFF;
-      left: 46%;
-      top: 40%;
-      transform: translate(-50%, -50%);
+      gap: 18px;
     }
 
     /* LIGHTBOX & TOAST */
     .lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 250;
-      background: rgba(25, 22, 48, 0.68);
-      backdrop-filter: blur(8px);
-      display: none;
-      align-items: center;
-      justify-content: center;
+      position: fixed; inset: 0; z-index: 250;
+      background: rgba(35, 35, 51, 0.72);
+      backdrop-filter: blur(10px);
+      display: none; align-items: center; justify-content: center;
       padding: 20px;
     }
-
     .lightbox.open { display: flex; }
 
     .lightbox-panel {
       background: #FFFFFF;
-      border-radius: 22px;
-      max-width: 560px;
-      width: 100%;
-      padding: 18px;
-      box-shadow: 0 28px 60px rgba(0,0,0,0.3);
-      animation: panelReveal 260ms var(--ease-spring);
+      border-radius: 24px;
+      max-width: 580px; width: 100%;
+      padding: 20px;
+      box-shadow: 0 30px 70px rgba(0,0,0,0.32);
+      animation: lbIn 280ms var(--ease-spring);
+    }
+
+    @keyframes lbIn {
+      from { opacity: 0; transform: scale(0.94) translateY(10px); filter: blur(4px); }
+      to { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
     }
 
     .lightbox-panel img {
-      width: 100%;
-      max-height: 70vh;
-      object-fit: contain;
-      border-radius: 14px;
+      width: 100%; max-height: 70vh;
+      object-fit: contain; border-radius: 14px;
     }
 
     .toast {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      z-index: 300;
-      background: var(--iris-deep);
-      color: #FFFFFF;
-      padding: 10px 18px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 700;
-      opacity: 0;
-      transform: translateY(8px);
-      filter: blur(3px);
+      position: fixed; bottom: 24px; right: 24px; z-index: 300;
+      background: var(--iris-3); color: #FFFFFF;
+      padding: 11px 18px; border-radius: 12px;
+      font-size: 13px; font-weight: 700;
+      opacity: 0; transform: translateY(8px); filter: blur(3px);
       pointer-events: none;
       transition: opacity 200ms var(--ease-spring), transform 200ms var(--ease-spring), filter 200ms var(--ease-spring);
     }
-
     .toast.show { opacity: 1; transform: translateY(0); filter: blur(0); }
 
-    @media (max-width: 1120px) {
-      .app-shell { grid-template-columns: 74px minmax(0, 1fr); }
-      .right-rail { grid-column: 1 / -1; border-left: none; border-top: 1px solid var(--border-soft); }
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13.5px;
+      padding: 16px 0 6px;
     }
 
-    @media (max-width: 860px) {
-      body { padding: 10px 10px 78px; }
-      .app-bezel { padding: 8px; border-radius: 24px; }
-      .app-shell { grid-template-columns: 1fr; border-radius: 18px; }
-      .left-rail-wrap {
-        position: fixed;
-        bottom: 12px;
-        left: 16px;
-        right: 16px;
-        z-index: 150;
-        padding: 0;
-      }
-      .left-rail {
-        width: 100%;
-        flex-direction: row;
-        padding: 8px 14px;
-        border-radius: 18px;
-      }
-      .rail-nav-group { flex-direction: row; }
-      .rail-top-btn, .rail-tooltip { display: none; }
-      .bento-top, .badge-row, .email-split, .excel-cards, .icons-grid, .apps-row {
+    @media (max-width: 980px) {
+      .hero-grid, .email-lab-grid, .notion-layout, .excel-grid, .icons-grid, .apps-grid {
         grid-template-columns: 1fr;
       }
+      .section { padding: 24px; }
+      .hero-card { padding: 28px 24px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1185,549 +867,366 @@
 </head>
 <body>
 
-  <div class="scroll-line" id="scroll-line"></div>
+  <div class="scroll-bar" id="scroll-bar"></div>
 
-  <div class="app-bezel">
-    <div class="app-shell">
-
-      <!-- 1. FLOATING IRIS-PURPLE LEFT RAIL -->
-      <div class="left-rail-wrap">
-        <aside class="left-rail" aria-label="Portfolio sections">
-          <a class="rail-top-btn" href="#top" title="Imam Padilah">IP</a>
-
-          <nav class="rail-nav-group">
-            <button class="rail-item active" onclick="focusWorkbench('all', this)" aria-label="Dashboard Overview">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-              <span class="rail-tooltip">Overview</span>
-            </button>
-            <button class="rail-item" onclick="focusWorkbench('email', this)" aria-label="Email & Media">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-              <span class="rail-tooltip">Email &amp; 70FM Spec</span>
-            </button>
-            <button class="rail-item" onclick="focusWorkbench('notion', this)" aria-label="Notion Templates">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="9" y1="9" x2="21" y2="9"/></svg>
-              <span class="rail-tooltip">Notion Systems</span>
-            </button>
-            <button class="rail-item" onclick="focusWorkbench('excel', this)" aria-label="Excel Automation">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-              <span class="rail-tooltip">Excel Planners</span>
-            </button>
-            <button class="rail-item" onclick="focusWorkbench('3d', this)" aria-label="3D Icons">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-              <span class="rail-tooltip">3D Icons (Blender)</span>
-            </button>
-            <button class="rail-item" onclick="focusWorkbench('apps', this)" aria-label="Desktop Apps">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-              <span class="rail-tooltip">Desktop Apps</span>
-            </button>
-          </nav>
-
-          <a class="rail-bottom-btn" href="cv-imam-padilah.pdf" target="_blank" aria-label="Download CV PDF">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            <span class="rail-tooltip">Download CV (PDF)</span>
-          </a>
-        </aside>
+  <div class="nav-wrap">
+    <nav class="navbar">
+      <a class="brand" href="#top">
+        <span class="brand-mark">IP</span>
+        <span>Imam Padilah, S.Kom.</span>
+      </a>
+      <div class="nav-links">
+        <a href="#email-work">Email &amp; Media</a>
+        <a href="#notion-work">Notion Systems</a>
+        <a href="#excel-work">Excel Planners</a>
+        <a href="#icon-work">3D Icons</a>
+        <a href="#apps-work">Apps</a>
+        <a class="nav-cta" href="cv-imam-padilah.pdf" target="_blank">Download CV (PDF)</a>
       </div>
-
-      <!-- 2. CENTER WORKSPACE -->
-      <main class="workspace" id="top">
-
-        <!-- HEADER ROW -->
-        <header class="ws-header">
-          <div>
-            <div class="ws-eyebrow">Imam Padilah, S.Kom. &middot; Email &amp; Systems Designer</div>
-            <h1 class="ws-title">Portfolio Dashboard</h1>
-          </div>
-          <div class="ws-controls">
-            <label class="search-pill">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8E92A4" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              <input id="search-input" type="search" placeholder="Search Email, Notion, Excel..." oninput="filterSearch(this.value)">
-            </label>
-            <a class="avatar-btn" href="cv-imam-padilah.pdf" target="_blank">
-              <span>Download CV (PDF)</span>
-            </a>
-          </div>
-        </header>
-
-        <!-- TOP BENTO: HERO OVERVIEW SPLINE CHART + CORAL STACK -->
-        <section class="bento-top">
-          <!-- LEFT HERO PURPLE CHART CARD -->
-          <div class="overview-card">
-            <div class="overview-top">
-              <h2>Overview &amp; Production Craft</h2>
-              <button class="period-pill" onclick="cycleChartPoint()">Interactive Metrics &darr;</button>
-            </div>
-
-            <div class="chart-stage" id="chart-stage" style="--beam-x: 25%;">
-              <div class="chart-beam" id="chart-beam"></div>
-              <div class="chart-tooltip" id="chart-tooltip">
-                <strong id="tt-val">98 / 100</strong>
-                <span id="tt-label">Email &amp; Dark Mode QA</span>
-              </div>
-
-              <svg class="spline-svg" viewBox="0 0 600 120" preserveAspectRatio="none">
-                <defs>
-                  <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28"/>
-                    <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.01"/>
-                  </linearGradient>
-                </defs>
-                <path d="M 0,88 C 25,84 35,78 50,74 C 85,64 115,52 150,49 C 185,46 215,41 250,43 C 285,45 315,62 350,60 C 385,58 415,28 450,28 C 485,28 515,40 550,38 C 575,37 590,34 600,32 L 600,120 L 0,120 Z" fill="url(#areaGrad)"/>
-                <path d="M 0,88 C 25,84 35,78 50,74 C 85,64 115,52 150,49 C 185,46 215,41 250,43 C 285,45 315,62 350,60 C 385,58 415,28 450,28 C 485,28 515,40 550,38 C 575,37 590,34 600,32" fill="none" stroke="rgba(255,255,255,0.88)" stroke-width="3" stroke-linecap="round"/>
-                <!-- Interactive active point -->
-                <circle id="active-dot-halo" cx="150" cy="49" r="11" fill="rgba(255,107,139,0.28)"/>
-                <circle id="active-dot" cx="150" cy="49" r="5.5" fill="#FF6B8B" stroke="#FFFFFF" stroke-width="2.5"/>
-              </svg>
-
-              <div class="chart-months">
-                <button class="month-chip" onclick="selectMetric(0, this)">HTML</button>
-                <button class="month-chip active" onclick="selectMetric(1, this)">Email QA</button>
-                <button class="month-chip" onclick="selectMetric(2, this)">Notion</button>
-                <button class="month-chip" onclick="selectMetric(3, this)">Excel</button>
-                <button class="month-chip" onclick="selectMetric(4, this)">3D Blender</button>
-                <button class="month-chip" onclick="selectMetric(5, this)">Python</button>
-              </div>
-            </div>
-
-            <div class="overview-kpis">
-              <div class="kpi-cell">
-                <span class="kpi-lbl">Antigravity Works</span>
-                <span class="kpi-val">12+ Builds</span>
-              </div>
-              <div class="kpi-cell center-pod">
-                <span class="kpi-lbl">CS Eng. Degree</span>
-                <span class="kpi-val">3.91 GPA</span>
-              </div>
-              <div class="kpi-cell">
-                <span class="kpi-lbl">Excel &amp; Notion</span>
-                <span class="kpi-val">24 Sheets</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- RIGHT BENTO STACK: FEATURED 70FM + TWO-LAYER CORAL 3D ICON CARD -->
-          <div class="bento-right-stack">
-            <div class="mini-iris-card" onclick="focusWorkbench('email')">
-              <div style="display:flex; align-items:center; gap:12px;">
-                <div class="mini-icon-box">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                </div>
-                <div>
-                  <strong style="font-size:15px; display:block;">70 Faces Media Spec</strong>
-                  <span style="font-size:12px; opacity:0.82;">JTA, Nosher, Hey Alma, Kveller</span>
-                </div>
-              </div>
-              <span style="font-weight:800; font-size:18px;">&rsaquo;</span>
-            </div>
-
-            <div class="coral-layered-wrap">
-              <div class="coral-flap"></div>
-              <div class="coral-card" onclick="focusWorkbench('3d')">
-                <svg class="coral-wave" viewBox="0 0 140 90"><path d="M0 60 Q 35 20 70 50 T 140 30 L 140 90 L 0 90 Z" fill="#FFFFFF"/></svg>
-                <div style="display:flex; justify-content:space-between; align-items:center;">
-                  <div style="display:flex; align-items:center; gap:8px;">
-                    <div class="mini-icon-box" style="width:36px; height:36px; border-radius:11px;">
-                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
-                    </div>
-                    <strong style="font-size:14px;">3D Icon Suites</strong>
-                  </div>
-                  <span style="font-size:11px; opacity:0.9; font-weight:600;">Blender</span>
-                </div>
-
-                <div style="margin:12px 0 8px;">
-                  <div style="font-size:11.5px; opacity:0.85;">Spacepixel Creative Studio</div>
-                  <div style="font-size:26px; font-weight:800; line-height:1.15;">4 Collections</div>
-                </div>
-
-                <div style="display:flex; justify-content:space-between; align-items:center;">
-                  <span style="font-size:11.5px; font-weight:600; opacity:0.92;">Marketing &middot; Chatbot &middot; Space</span>
-                  <span class="coral-go">&rsaquo;</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- 3-CARD PROTRUDING ICON BADGE ROW -->
-        <section class="badge-row">
-          <div class="protrude-card" onclick="focusWorkbench('email')">
-            <div class="protrude-badge">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            </div>
-            <span class="card-dots">&bull;&bull;&bull;</span>
-            <h3 class="p-card-title">Email &amp; Campaigns</h3>
-            <p class="p-card-sub">600px HTML &middot; Iterable A/B</p>
-            <div class="prog-meta"><span>WCAG AAA &amp; Dark Mode</span><span>98%</span></div>
-            <div class="prog-track"><div class="prog-fill" style="--pct:0.98; --d:1;"></div></div>
-            <div class="p-card-foot"><span>4 Case Studies</span><span class="blush-pill">Live Iframe</span></div>
-          </div>
-
-          <div class="protrude-card" onclick="focusWorkbench('notion')">
-            <div class="protrude-badge">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="9" y1="9" x2="21" y2="9"/></svg>
-            </div>
-            <span class="card-dots">&bull;&bull;&bull;</span>
-            <h3 class="p-card-title">Notion Templates</h3>
-            <p class="p-card-sub">DevDesk &middot; Second Brain OS</p>
-            <div class="prog-meta"><span>Formula 2.0 &amp; Rollups</span><span>92%</span></div>
-            <div class="prog-track"><div class="prog-fill" style="--pct:0.92; --d:2;"></div></div>
-            <div class="p-card-foot"><span>18-Page Spec</span><span class="blush-pill">9+ Databases</span></div>
-          </div>
-
-          <div class="protrude-card" onclick="focusWorkbench('excel')">
-            <div class="protrude-badge">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-            </div>
-            <span class="card-dots">&bull;&bull;&bull;</span>
-            <h3 class="p-card-title">Excel Automation</h3>
-            <p class="p-card-sub">Annual Budget &middot; HR 7-in-1</p>
-            <div class="prog-meta"><span>Python Workbook Engine</span><span>95%</span></div>
-            <div class="prog-track"><div class="prog-fill" style="--pct:0.95; --d:3;"></div></div>
-            <div class="p-card-foot"><span>3 Workbooks</span><span class="blush-pill">24 Tabs</span></div>
-          </div>
-        </section>
-
-        <!-- INTERACTIVE PROJECT WORKBENCH -->
-        <section id="workbench">
-          <div class="workbench-header">
-            <h2 style="font-size:18px; font-weight:700; margin:0; color:var(--ink-strong);">Project Showcase &amp; Interactive Previews</h2>
-            <div class="seg-bar" role="tablist">
-              <button class="seg-btn active" data-wb="all" onclick="focusWorkbench('all', this)">All Work</button>
-              <button class="seg-btn" data-wb="email" onclick="focusWorkbench('email', this)">Email</button>
-              <button class="seg-btn" data-wb="notion" onclick="focusWorkbench('notion', this)">Notion</button>
-              <button class="seg-btn" data-wb="excel" onclick="focusWorkbench('excel', this)">Excel</button>
-              <button class="seg-btn" data-wb="3d" onclick="focusWorkbench('3d', this)">3D Icons</button>
-              <button class="seg-btn" data-wb="apps" onclick="focusWorkbench('apps', this)">Desktop Apps</button>
-            </div>
-          </div>
-
-          <!-- PANEL 1: EMAIL & 70FM SPEC -->
-          <div class="wb-panel" data-panel="email" data-search="email jta nosher hey alma kveller html newsletter iterable">
-            <div class="wb-title-row">
-              <h3>01 · Email Design &amp; Cross-Channel Campaigns (70 Faces Media Spec)</h3>
-              <div style="display:flex; gap:8px; align-items:center;">
-                <div class="seg-bar">
-                  <button class="seg-btn active" onclick="setEmailWidth('desktop', this)">600px</button>
-                  <button class="seg-btn" onclick="setEmailWidth('mobile', this)">375px</button>
-                </div>
-                <a class="btn-jta" href="daily-ledger-newsletter.html" target="_blank">Open HTML Email</a>
-              </div>
-            </div>
-
-            <div class="email-split">
-              <div class="iframe-box">
-                <iframe id="email-preview" src="daily-ledger-newsletter.html" title="Responsive JTA Spec Newsletter"></iframe>
-              </div>
-              <div style="display:grid; gap:14px;">
-                <div class="mini-spec-card" style="background:var(--nosher-cream);">
-                  <img src="assets/hero-culinary-culture.jpg" alt="The Nosher culinary newsletter preview" style="width:100%; height:145px; object-fit:cover; border-radius:10px; margin-bottom:10px;">
-                  <strong style="font-size:14px; color:var(--nosher-berry);">The Nosher &middot; Hey Alma &middot; Kveller Specs</strong>
-                  <p style="font-size:12px; color:var(--muted); margin:4px 0 10px;">Adapted across Email (600&times;300), IG Carousel (1080&times;1350), IG Story (1080&times;1920), and Web Hero (1440&times;500) + Iterable 10/10/80 A/B study.</p>
-                  <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                    <button class="seg-btn active" onclick="copyHex('#6759B8')" style="font-size:11px; padding:5px 9px;">Copy #6759B8</button>
-                    <button class="seg-btn" onclick="copyHex('#FDF062')" style="background:var(--jta-yellow); color:#121212; font-size:11px; padding:5px 9px;">Copy #FDF062</button>
-                    <button class="seg-btn" onclick="copyHex('#AD0059')" style="background:var(--kveller-magenta); color:#FFFFFF; font-size:11px; padding:5px 9px;">Copy #AD0059</button>
-                  </div>
-                </div>
-
-                <div class="mini-spec-card" style="background:#1E1B3A; color:#FFFFFF;">
-                  <strong style="font-size:12.5px; color:var(--mint);">Iterable Handlebars + WordPress RSS Block</strong>
-                  <div class="mono" style="font-size:11px; margin-top:8px; color:#E2E8F0; line-height:1.5;">
-                    {{#each dataFeeds.jta_daily_briefing}}<br>
-                    &nbsp;&nbsp;{{#if @first}} &lt;h1&gt;{{this.title}}&lt;/h1&gt; {{/if}}<br>
-                    {{/each}}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- PANEL 2: NOTION TEMPLATES -->
-          <div class="wb-panel" data-panel="notion" data-search="notion devdesk second brain template formula database freelance">
-            <div class="wb-title-row">
-              <h3>02 · Notion Template Architecture (DevDesk Bundle &amp; Second Brain OS Pro)</h3>
-              <div class="seg-bar">
-                <button class="seg-btn active" onclick="switchNotion('devdesk', this)">DevDesk Bundle</button>
-                <button class="seg-btn" onclick="switchNotion('secondbrain', this)">Second Brain OS (9 DBs)</button>
-                <button class="seg-btn" onclick="switchNotion('formulas', this)">Formula 2.0</button>
-              </div>
-            </div>
-
-            <div id="notion-view-devdesk">
-              <table class="notion-table">
-                <thead>
-                  <tr><th>Module</th><th>Connected Databases</th><th>ID Prefix</th><th>Status</th></tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><strong>Dev Client Hub</strong></td>
-                    <td>Clients, Projects, Tasks, Time Log, Invoices, Scope Changes</td>
-                    <td><code>INV-001</code></td>
-                    <td><span class="status-tag" style="background:#E0F2FE; color:#0369A1;">Core Hub</span></td>
-                  </tr>
-                  <tr>
-                    <td><strong>Proposal &amp; Invoice Tracker</strong></td>
-                    <td>Proposals, Line Items, Rate Card (+ Multi-Currency Grouping)</td>
-                    <td><code>PRP-014</code></td>
-                    <td><span class="status-tag" style="background:#FEF3C7; color:#B45309;">Add-on</span></td>
-                  </tr>
-                  <tr>
-                    <td><strong>Ship Log &amp; Skill Path</strong></td>
-                    <td>Releases, Bugs, Incidents, Skills, Learning Log (Repo/Prod URLs)</td>
-                    <td><code>REL-204 / SKL-08</code></td>
-                    <td><span class="status-tag" style="background:#DCFCE7; color:#15803D;">Verified</span></td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <div id="notion-view-secondbrain" style="display:none;">
-              <div class="excel-cards">
-                <div class="excel-card" style="border-top-color:var(--iris-top);">
-                  <strong style="font-size:14px;">Second Brain Starter (Free)</strong>
-                  <p style="font-size:12px; color:var(--muted); margin:6px 0 0;">Tasks + Quick Capture Inbox engineered for Notion Free Plan onboarding.</p>
-                </div>
-                <div class="excel-card" style="border-top-color:var(--coral-bot);">
-                  <strong style="font-size:14px;">Second Brain OS Pro (9 DBs)</strong>
-                  <p style="font-size:12px; color:var(--muted); margin:6px 0 0;">Active Projects + auto progress bars, Content Pipeline, Habit Tracker, Reading List &amp; Weekly Review.</p>
-                </div>
-                <div class="excel-card" style="border-top-color:var(--emerald);">
-                  <strong style="font-size:14px;">Multi-Currency Rules</strong>
-                  <p style="font-size:12px; color:var(--muted); margin:6px 0 0;">Supports USD, EUR, GBP, AUD, CAD, SGD grouped cleanly without mixing currencies.</p>
-                </div>
-              </div>
-            </div>
-
-            <div id="notion-view-formulas" style="display:none;">
-              <div class="mini-spec-card mono" style="background:#191630; color:#F1F5F9; font-size:11.5px; line-height:1.6;">
-                <span style="color:var(--mint);">// Work Value &amp; Overdue Checks (Notion Formula 2.0)</span><br>
-                if(prop("Billing Type") == "Hourly", prop("Hours Logged") * prop("Rate"), prop("Rate"))<br>
-                not empty(prop("Due Date")) and prop("Due Date") &lt; now() and prop("Status") != "Done"
-              </div>
-            </div>
-          </div>
-
-          <!-- PANEL 3: EXCEL SYSTEMS -->
-          <div class="wb-panel" data-panel="excel" data-search="excel budget planner hr super system 7-in-1 adhd python sheet">
-            <div class="wb-title-row">
-              <h3>03 · Automated Excel Systems &amp; Python Workbook Builders</h3>
-              <span class="mono" style="font-size:11px; color:var(--excel-green); font-weight:700;">=SUMIFS('Variable Transactions'!$E:$E, ...)</span>
-            </div>
-            <div class="excel-cards">
-              <div class="excel-card">
-                <strong style="font-size:14.5px; color:var(--excel-green);">Ultimate Annual Budget (24 Sheets)</strong>
-                <p style="font-size:12px; color:var(--muted); margin:6px 0 0;">Built with modular Python generators (<code>sheet_annual.py</code>, <code>sheet_dashboard.py</code>) linking Setup &amp; 12 monthly sheets to live dashboards.</p>
-                <div class="sheet-tags">
-                  <span class="sheet-tag">JAN–DEC</span>
-                  <span class="sheet-tag">Annual Dashboard</span>
-                  <span class="sheet-tag">Debt Payoff</span>
-                  <span class="sheet-tag">50-30-20</span>
-                </div>
-              </div>
-              <div class="excel-card" style="border-top-color:#2980B9;">
-                <strong style="font-size:14.5px; color:#1E40AF;">HR Super System 7-in-1 Automatic</strong>
-                <p style="font-size:12px; color:var(--muted); margin:6px 0 0;">Color-coded hub dashboard with hyperlink navigation buttons across employee records, payroll slips, contracts, and KPI scores.</p>
-                <div class="sheet-tags">
-                  <span class="sheet-tag" style="color:#1E40AF; background:#EFF6FF;">DASHBOARD</span>
-                  <span class="sheet-tag" style="color:#1E40AF; background:#EFF6FF;">PAYROLL</span>
-                  <span class="sheet-tag" style="color:#1E40AF; background:#EFF6FF;">KPI</span>
-                  <span class="sheet-tag" style="color:#1E40AF; background:#EFF6FF;">STRUKTUR GAJI</span>
-                </div>
-              </div>
-              <div class="excel-card" style="border-top-color:var(--coral-bot);">
-                <strong style="font-size:14.5px; color:var(--kveller-magenta);">ADHD Life Planner Pastel &amp; Trackers</strong>
-                <p style="font-size:12px; color:var(--muted); margin:6px 0 0;">Pastel productivity workbook alongside <em>Smart Money Tracker 2.0</em> and <em>Modular Template Master</em> automation scripts.</p>
-                <div class="sheet-tags">
-                  <span class="sheet-tag" style="color:var(--kveller-magenta); background:var(--blush-bg);">Net Worth</span>
-                  <span class="sheet-tag" style="color:var(--kveller-magenta); background:var(--blush-bg);">Smart Calendar</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- PANEL 4: 3D ICONS -->
-          <div class="wb-panel" data-panel="3d" data-search="3d icon blender marketing chatbot autumn galaxy spacepixel behance">
-            <div class="wb-title-row">
-              <h3>04 · Blender 3D Icon Collections (Click to Inspect Full Grid)</h3>
-              <a class="rail-link" href="https://www.behance.net/imampadilah" target="_blank">Behance Portfolio &rarr;</a>
-            </div>
-            <div class="icons-grid">
-              <div class="icon-tile" onclick="openLightbox('assets/3d-icon-digital-marketing.png', 'Digital Marketing 3D Icons')">
-                <img src="assets/3d-icon-digital-marketing.png" alt="Digital Marketing 3D Icons">
-                <strong style="font-size:13px;">Digital Marketing</strong>
-              </div>
-              <div class="icon-tile" onclick="openLightbox('assets/3d-icon-chatbot.png', '3D Chatbot Icon Collection')">
-                <img src="assets/3d-icon-chatbot.png" alt="3D Chatbot Icons">
-                <strong style="font-size:13px;">3D Chatbot Pack</strong>
-              </div>
-              <div class="icon-tile" onclick="openLightbox('assets/3d-icon-autumn.png', 'Autumn 3D Icon Collection')">
-                <img src="assets/3d-icon-autumn.png" alt="Autumn 3D Icons">
-                <strong style="font-size:13px;">Autumn 3D Icons</strong>
-              </div>
-              <div class="icon-tile" onclick="openLightbox('assets/3d-icon-galaxy-space.png', '3D Galaxy & Space Icons')">
-                <img src="assets/3d-icon-galaxy-space.png" alt="3D Galaxy Space Icons">
-                <strong style="font-size:13px;">Galaxy &amp; Space</strong>
-              </div>
-            </div>
-          </div>
-
-          <!-- PANEL 5: DESKTOP APPS -->
-          <div class="wb-panel" data-panel="apps" data-search="grozzwhisper sceneshelf subvault desktop macos windows python ai">
-            <div class="wb-title-row">
-              <h3>05 · Desktop Software &amp; Automation Engineering</h3>
-            </div>
-            <div class="apps-row">
-              <div class="mini-spec-card">
-                <strong style="font-size:14.5px;">GrozzWhisper Desktop</strong>
-                <p style="font-size:12px; color:var(--muted); margin:6px 0 8px;">100% offline Windows AI audio transcription desktop app with Microsoft Store support.</p>
-                <a class="rail-link" href="https://github.com/imampdesign-gif/grozzwhisper-privacy" target="_blank">View Repo &rarr;</a>
-              </div>
-              <div class="mini-spec-card">
-                <strong style="font-size:14.5px;">SceneShelf (macOS)</strong>
-                <p style="font-size:12px; color:var(--muted); margin:6px 0 8px;">Native macOS production asset organizer designed for AI video creators.</p>
-                <a class="rail-link" href="https://github.com/imampdesign-gif/SceneShelf" target="_blank">View Repo &rarr;</a>
-              </div>
-              <div class="mini-spec-card">
-                <strong style="font-size:14.5px;">SubVault &amp; Marketing Autopilot</strong>
-                <p style="font-size:12px; color:var(--muted); margin:6px 0 8px;">Offline license/subscription tracker + human-approved Python outreach pipeline.</p>
-                <span style="font-size:11.5px; font-weight:700; color:var(--muted);">Python &middot; SQLite</span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-      </main>
-
-      <!-- 3. RIGHT ACTIVITY & PROFILE RAIL (FRIENDS + LIVE MAP ANALOG) -->
-      <aside class="right-rail">
-        <div class="rail-head">
-          <h3>Experience</h3>
-          <a class="rail-link" href="cv-imam-padilah.pdf" target="_blank">CV PDF</a>
-        </div>
-
-        <div class="rail-seg">
-          <button class="rail-seg-btn active" onclick="switchRightTab('history', this)">Career</button>
-          <button class="rail-seg-btn" onclick="switchRightTab('links', this)">Connect</button>
-        </div>
-
-        <div class="activity-list" id="right-history">
-          <div class="act-row">
-            <div class="act-left">
-              <span class="act-avatar" style="background:#EFEDFF; color:var(--iris-deep);">SC</span>
-              <div>
-                <div class="act-name">Spacepixel Studio</div>
-                <div class="act-sub">3D Designer &middot; 2024&ndash;Present</div>
-              </div>
-            </div>
-            <span class="blush-pill" style="background:#EBF5EF; color:var(--excel-green);">Active</span>
-          </div>
-
-          <div class="act-row">
-            <div class="act-left">
-              <span class="act-avatar" style="background:#FCE4EA; color:var(--coral-bot);">AT</span>
-              <div>
-                <div class="act-name">Alfamart (Trijaya Tbk)</div>
-                <div class="act-sub">Store Trainee &middot; 2023</div>
-              </div>
-            </div>
-            <span style="font-size:11px; color:var(--muted);">5 mo</span>
-          </div>
-
-          <div class="act-row">
-            <div class="act-left">
-              <span class="act-avatar" style="background:#E0F2FE; color:#0369A1;">UT</span>
-              <div>
-                <div class="act-name">Univ. Teknologi Mataram</div>
-                <div class="act-sub">S.Kom. &middot; GPA 3.91 &middot; 2022</div>
-              </div>
-            </div>
-            <span style="font-size:11px; color:var(--muted);">3.91</span>
-          </div>
-
-          <div class="act-row">
-            <div class="act-left">
-              <span class="act-avatar">PB</span>
-              <div>
-                <div class="act-name">Pengenbisa.com</div>
-                <div class="act-sub">Web &amp; DB Dev &middot; 2019&ndash;2021</div>
-              </div>
-            </div>
-            <span style="font-size:11px; color:var(--muted);">2 yr</span>
-          </div>
-
-          <div class="act-row">
-            <div class="act-left">
-              <span class="act-avatar" style="background:#FEF3C7; color:#B45309;">KP</span>
-              <div>
-                <div class="act-name">KemenPAN-RB (SPBE)</div>
-                <div class="act-sub">Evaluation Asst &middot; 2020</div>
-              </div>
-            </div>
-            <span style="font-size:11px; color:var(--muted);">Merit</span>
-          </div>
-        </div>
-
-        <div class="activity-list" id="right-links" style="display:none;">
-          <a class="act-row" href="mailto:imampadilah68@gmail.com">
-            <div class="act-left">
-              <span class="act-avatar">@</span>
-              <div><div class="act-name">Email Direct</div><div class="act-sub">imampadilah68@gmail.com</div></div>
-            </div>
-            <span>&rsaquo;</span>
-          </a>
-          <a class="act-row" href="https://www.behance.net/imampadilah" target="_blank">
-            <div class="act-left">
-              <span class="act-avatar">Be</span>
-              <div><div class="act-name">Behance 3D Icons</div><div class="act-sub">behance.net/imampadilah</div></div>
-            </div>
-            <span>&rsaquo;</span>
-          </a>
-          <a class="act-row" href="https://github.com/imampdesign-gif" target="_blank">
-            <div class="act-left">
-              <span class="act-avatar">GH</span>
-              <div><div class="act-name">GitHub</div><div class="act-sub">imampdesign-gif</div></div>
-            </div>
-            <span>&rsaquo;</span>
-          </a>
-          <a class="act-row" href="cv-imam-padilah.pdf" target="_blank">
-            <div class="act-left">
-              <span class="act-avatar" style="background:#EBF5EF; color:var(--excel-green);">CV</span>
-              <div><div class="act-name">Download Resume</div><div class="act-sub">1-Page ATS PDF</div></div>
-            </div>
-            <span>&rsaquo;</span>
-          </a>
-        </div>
-
-        <!-- LIVE PIPELINE MAP CARD -->
-        <div class="live-map-card">
-          <div class="rail-head">
-            <h3 style="font-size:14.5px;">Automation Pipeline</h3>
-            <span class="rail-link" style="cursor:pointer;" onclick="focusWorkbench('email')">View</span>
-          </div>
-          <div class="map-grid-bg">
-            <svg width="100%" height="100%" viewBox="0 0 240 118" style="position:absolute; inset:0;">
-              <path d="M 15,85 Q 75,20 120,58 T 225,32" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
-              <path d="M 20,30 L 220,95" fill="none" stroke="#E2E5EE" stroke-width="2.5"/>
-            </svg>
-            <div class="map-pin" style="left:14%; top:72%;">WP</div>
-            <div class="map-pin orange" title="AI + Human QA">QA</div>
-            <div class="map-pin" style="left:82%; top:24%; background:var(--iris-deep); color:#FFFFFF;">ESP</div>
-          </div>
-          <div style="font-size:11.5px; color:var(--muted); margin-top:10px;">
-            WordPress RSS &rarr; Zapier &rarr; Human QA &rarr; Iterable Send
-          </div>
-        </div>
-      </aside>
-
-    </div>
+    </nav>
   </div>
 
-  <!-- 3D ICON LIGHTBOX -->
+  <main class="container" id="top">
+
+    <!-- HERO SECTION -->
+    <section class="hero-grid">
+      <div class="hero-card" id="hero-card">
+        <div class="hero-inner">
+          <div class="hero-chip"><i></i> Available for Remote Roles &middot; Email, Systems &amp; 3D Design</div>
+          <h1>Designing interactive <span>editorial campaigns</span>, automated workspaces &amp; 3D icons.</h1>
+          <p>
+            Computer Systems Engineering graduate (GPA 3.91) and Spacepixel 3D Designer building responsive HTML5 newsletters, relational Notion Formula 2.0 workspaces, 24-sheet Excel systems, and Blender 3D icon packs.
+          </p>
+          <div class="hero-btns">
+            <a class="btn-white" href="cv-imam-padilah.pdf" target="_blank">Download Resume (PDF)</a>
+            <a class="btn-glass" href="https://www.behance.net/imampadilah" target="_blank">Behance 3D Work</a>
+            <a class="btn-glass" href="https://github.com/imampdesign-gif" target="_blank">GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="coral-spotlight">
+          <div class="coral-flap"></div>
+          <div class="coral-box">
+            <svg class="coral-wave" viewBox="0 0 170 110"><path d="M0 75 Q 40 25 85 60 T 170 35 L 170 110 L 0 110 Z" fill="#FFFFFF"/></svg>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:12px; font-weight:700; opacity:0.9;">Interactive Portfolio Mode</span>
+              <span style="background:rgba(255,255,255,0.22); padding:4px 10px; border-radius:999px; font-size:11px; font-weight:700;">Live Labs Below</span>
+            </div>
+            <div style="margin:14px 0;">
+              <div style="font-size:28px; font-weight:800; line-height:1.15;">5 Disciplines</div>
+              <div style="font-size:13px; opacity:0.9; margin-top:4px;">Drag A/B sliders, test Notion formulas, simulate Excel budgets &amp; tilt 3D icons.</div>
+            </div>
+            <a href="#email-work" style="color:#FFFFFF; font-size:13px; font-weight:700; text-decoration:none; display:inline-flex; align-items:center; gap:6px;">Explore Interactive Labs &rarr;</a>
+          </div>
+        </div>
+
+        <div class="hero-stats-card">
+          <div class="h-stat"><strong>3.91</strong><span>GPA &middot; S.Kom.</span></div>
+          <div class="h-stat"><strong>24 Tabs</strong><span>Excel Engine</span></div>
+          <div class="h-stat"><strong>4 Packs</strong><span>3D Blender Icons</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FILTER DOCK -->
+    <div class="filter-shell">
+      <div class="filter-track" role="tablist">
+        <button class="filter-pill active" onclick="filterSection('all', this)">All Work (5)</button>
+        <button class="filter-pill" onclick="filterSection('email', this)">Email &amp; Media</button>
+        <button class="filter-pill" onclick="filterSection('notion', this)">Notion Templates</button>
+        <button class="filter-pill" onclick="filterSection('excel', this)">Excel Planners</button>
+        <button class="filter-pill" onclick="filterSection('3d', this)">3D Icons</button>
+        <button class="filter-pill" onclick="filterSection('apps', this)">Desktop Apps</button>
+      </div>
+      <span id="filter-status" style="font-size:12.5px; font-weight:600; color:var(--muted);">Showing all 5 interactive sections</span>
+    </div>
+
+    <!-- SECTION 1: INTERACTIVE EMAIL LAB + DRAGGABLE A/B SLIDER -->
+    <section id="email-work" class="section reveal" data-cat="email">
+      <div class="sec-head">
+        <div>
+          <span class="sec-badge iris">Interactive Email Lab &middot; 70 Faces Media Spec</span>
+          <h2>Responsive Editorial Newsletters &amp; A/B Comparison Slider</h2>
+          <p class="sec-sub">Switch between 600px Desktop and 375px Mobile viewports in real time, and drag the interactive Before/After A/B conversion slider on the right.</p>
+        </div>
+        <div class="seg-pills">
+          <button class="seg-btn active" onclick="setEmailWidth('desktop', this)">600px Desktop</button>
+          <button class="seg-btn" onclick="setEmailWidth('mobile', this)">375px Mobile</button>
+          <a class="seg-btn" href="daily-ledger-newsletter.html" target="_blank" style="text-decoration:none; background:var(--iris-grad); color:#FFFFFF;">Open Full Email</a>
+        </div>
+      </div>
+
+      <div class="email-lab-grid">
+        <div class="preview-frame-shell">
+          <div class="iframe-stage">
+            <iframe id="email-preview" src="daily-ledger-newsletter.html" title="Responsive Email Preview"></iframe>
+          </div>
+        </div>
+
+        <div style="display:grid; gap:18px;">
+          <!-- DRAGGABLE BEFORE/AFTER A/B COMPARISON SLIDER -->
+          <div class="ab-compare-box" id="ab-compare" style="--split: 55%;">
+            <div class="ab-layer ab-after">
+              <div style="display:flex; justify-content:space-between;">
+                <span style="background:rgba(255,255,255,0.22); padding:4px 10px; border-radius:999px; font-size:11px; font-weight:700;">AFTER &middot; VARIANT B WINNER</span>
+                <span style="font-size:12px; font-weight:700; color:#A7F3D0;">+41% RSVP Lift</span>
+              </div>
+              <div>
+                <h3 style="margin:0 0 6px; font-size:20px;">Above-the-Fold High-Contrast CTA</h3>
+                <p style="margin:0; font-size:12.5px; opacity:0.9;">Open: 28.9% (+35%) &middot; CTR: 4.1% (+78%) &middot; 48px accessible button &amp; Iterable 10/10/80 test.</p>
+              </div>
+              <span style="display:inline-block; width:fit-content; background:#FFFFFF; color:var(--iris-3); font-size:12px; font-weight:800; padding:8px 16px; border-radius:999px;">Reserve Early-Bird Seat &rarr;</span>
+            </div>
+
+            <div class="ab-layer ab-before">
+              <div style="display:flex; justify-content:space-between;">
+                <span style="background:var(--blush-bg); color:var(--blush-ink); padding:4px 10px; border-radius:999px; font-size:11px; font-weight:700;">BEFORE &middot; VARIANT A CONTROL</span>
+                <span style="font-size:12px; font-weight:700; color:var(--blush-ink);">Baseline 4.1% RSVP</span>
+              </div>
+              <div>
+                <h3 style="margin:0 0 6px; font-size:20px; color:var(--ink-strong);">Buried CTA &amp; Long Intro Friction</h3>
+                <p style="margin:0; font-size:12.5px; color:var(--muted);">Open: 21.4% &middot; CTR: 2.3% &middot; 4-line text block pushed primary link 620px below fold.</p>
+              </div>
+              <span style="display:inline-block; width:fit-content; border:1px solid #D1D5DB; color:var(--muted); font-size:12px; padding:7px 14px; border-radius:8px;">View event details &rarr;</span>
+            </div>
+
+            <div class="ab-slider-line"></div>
+            <div class="ab-knob">&harr;</div>
+            <input class="ab-range" type="range" min="10" max="90" value="55" aria-label="Drag to compare Control A and Winner B" oninput="document.getElementById('ab-compare').style.setProperty('--split', this.value + '%')">
+          </div>
+
+          <div class="soft-box">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong style="font-size:14px;">70FM Multi-Brand Tokens &amp; Handlebars</strong>
+              <span style="font-size:11.5px; color:var(--muted);">Click hex to copy</span>
+            </div>
+            <div class="swatch-row">
+              <button class="swatch-btn" onclick="copyHex('#6759B8')"><div class="swatch-dot" style="background:#6759B8;"></div>#6759B8</button>
+              <button class="swatch-btn" onclick="copyHex('#FF80A6')"><div class="swatch-dot" style="background:#FF80A6;"></div>#FF80A6</button>
+              <button class="swatch-btn" onclick="copyHex('#FDF062')"><div class="swatch-dot" style="background:#FDF062;"></div>#FDF062</button>
+              <button class="swatch-btn" onclick="copyHex('#10B93E')"><div class="swatch-dot" style="background:#10B93E;"></div>#10B93E</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE NOTION SYSTEMS & LIVE FORMULA CALCULATOR -->
+    <section id="notion-work" class="section reveal" data-cat="notion">
+      <div class="sec-head">
+        <div>
+          <span class="sec-badge">Notion Architecture &middot; Formula 2.0</span>
+          <h2>Notion Templates: DevDesk Bundle &amp; Second Brain OS Pro</h2>
+          <p class="sec-sub">Filter the relational database modules on the left, or test the live Notion Formula 2.0 billing &amp; scope alert estimator on the right.</p>
+        </div>
+        <div class="seg-pills">
+          <button class="seg-btn active" onclick="filterNotionRows('all', this)">All Modules</button>
+          <button class="seg-btn" onclick="filterNotionRows('core', this)">Dev Client Hub</button>
+          <button class="seg-btn" onclick="filterNotionRows('sb', this)">Second Brain (9 DBs)</button>
+        </div>
+      </div>
+
+      <div class="notion-layout">
+        <table class="notion-table">
+          <thead>
+            <tr><th>Template / Module</th><th>Databases Included</th><th>ID Prefix</th><th>Status</th></tr>
+          </thead>
+          <tbody id="notion-tbody">
+            <tr data-kind="core">
+              <td><strong>Dev Client Hub</strong></td>
+              <td>Clients, Projects, Tasks, Time Log, Invoices, Scope Changes</td>
+              <td><code>INV-001</code></td>
+              <td><span class="sec-badge iris" style="margin:0;">Core Hub</span></td>
+            </tr>
+            <tr data-kind="core">
+              <td><strong>Proposal &amp; Invoice Tracker</strong></td>
+              <td>Proposals, Line Items, Rate Card (USD/EUR/GBP/SGD grouped)</td>
+              <td><code>PRP-014</code></td>
+              <td><span class="sec-badge" style="margin:0;">Add-on</span></td>
+            </tr>
+            <tr data-kind="core">
+              <td><strong>Ship Log &amp; Skill Path</strong></td>
+              <td>Releases, Bugs, Incidents, Skills, Learning Log</td>
+              <td><code>REL-204</code></td>
+              <td><span class="sec-badge green" style="margin:0;">Verified</span></td>
+            </tr>
+            <tr data-kind="sb">
+              <td><strong>Second Brain OS Pro</strong></td>
+              <td>Active Projects + Auto Progress Bars, Content Pipeline, Habits, Review (9 DBs)</td>
+              <td><code>SB-PRO</code></td>
+              <td><span class="sec-badge iris" style="margin:0;">9 Databases</span></td>
+            </tr>
+            <tr data-kind="sb">
+              <td><strong>Second Brain Starter</strong></td>
+              <td>Tasks + Quick Capture Inbox (100% Free Personal Plan edition)</td>
+              <td><code>SB-FREE</code></td>
+              <td><span class="sec-badge green" style="margin:0;">Free Starter</span></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- LIVE NOTION FORMULA SIMULATOR -->
+        <div class="notion-calc">
+          <strong style="font-size:15px;">Live Notion Formula 2.0 Simulator</strong>
+          <div style="font-size:12px; opacity:0.85; margin-top:4px;">Adjust logged hours vs. estimate to preview the live formula result:</div>
+          <div class="calc-input-row">
+            <div class="calc-field">
+              <label>Hourly Rate ($)</label>
+              <input id="n-rate" type="number" value="45" min="1" oninput="updateNotionCalc()">
+            </div>
+            <div class="calc-field">
+              <label>Hours Logged</label>
+              <input id="n-logged" type="number" value="24" min="0" oninput="updateNotionCalc()">
+            </div>
+            <div class="calc-field">
+              <label>Hours Estimated</label>
+              <input id="n-est" type="number" value="20" min="0" oninput="updateNotionCalc()">
+            </div>
+            <div class="calc-field">
+              <label>Paid ($)</label>
+              <input id="n-paid" type="number" value="600" min="0" oninput="updateNotionCalc()">
+            </div>
+          </div>
+          <div style="background:rgba(255,255,255,0.14); border-radius:14px; padding:12px 14px; font-size:12.5px;">
+            <div>Work Value: <strong id="out-val">$1,080</strong> &nbsp;&middot;&nbsp; Balance Due: <strong id="out-bal">$480</strong></div>
+            <div style="margin-top:4px;">Scope Alert: <strong id="out-alert" style="color:#FFD1DF;">Over estimate (+4h)</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: INTERACTIVE EXCEL WORKBOOK SIMULATOR -->
+    <section id="excel-work" class="section reveal" data-cat="excel">
+      <div class="sec-head">
+        <div>
+          <span class="sec-badge green">Automated Excel &middot; Python OpenPyXL</span>
+          <h2>24-Sheet Annual Budget, HR 7-in-1 &amp; Live 50-30-20 Simulator</h2>
+          <p class="sec-sub">Real multi-sheet workbooks built programmatically in Python. Drag the monthly income slider on the right to preview the 50-30-20 Budget sheet logic live.</p>
+        </div>
+      </div>
+
+      <div class="excel-grid">
+        <div class="excel-cards-stack">
+          <div class="bento-card">
+            <strong style="font-size:15.5px; color:var(--ink-strong);">Ultimate Annual Budget &amp; Life Planner (24 Sheets)</strong>
+            <p style="font-size:13px; color:var(--muted); margin:4px 0 0;">Built with modular Python scripts (<code>sheet_annual.py</code>, <code>sheet_dashboard.py</code>) spanning <em>Setup</em>, <em>JAN–DEC</em>, <em>Debt Payoff</em>, <em>Net Worth Tracker</em>, and <em>50-30-20 Rule</em>.</p>
+          </div>
+          <div class="bento-card">
+            <strong style="font-size:15.5px; color:var(--ink-strong);">HR Super System 7-in-1 Automatic</strong>
+            <p style="font-size:13px; color:var(--muted); margin:4px 0 0;">Executive HR workbook connecting <em>DASHBOARD</em> hyperlink buttons directly to <em>DATABASE</em>, <em>PAYROLL</em>, <em>SLIP</em>, <em>KPI</em>, <em>STRUKTUR GAJI</em>, and <em>KONTRAK</em>.</p>
+          </div>
+          <div class="bento-card">
+            <strong style="font-size:15.5px; color:var(--ink-strong);">ADHD Life Planner Pastel &amp; Smart Money Tracker</strong>
+            <p style="font-size:13px; color:var(--muted); margin:4px 0 0;">Visual-friendly Excel &amp; Python tracker systems built for low-friction daily budgeting and recurring bill tracking.</p>
+          </div>
+        </div>
+
+        <div class="sim-box">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="font-size:15px;">50-30-20 Budget Rule Simulator</strong>
+            <span class="sec-badge green" id="sim-income-lbl" style="margin:0;">$4,000 / mo</span>
+          </div>
+          <input type="range" min="1000" max="12000" step="250" value="4000" style="width:100%; margin:12px 0; accent-color:var(--iris-2);" oninput="updateBudgetSim(this.value)">
+
+          <div class="sim-bar-row">
+            <div style="display:flex; justify-content:space-between; font-size:12.5px; font-weight:700;"><span>50% Needs</span><span id="b-needs">$2,000</span></div>
+            <div class="sim-track"><div class="sim-fill" id="bar-needs" style="background:var(--iris-1); transform:scaleX(0.5);"></div></div>
+          </div>
+          <div class="sim-bar-row">
+            <div style="display:flex; justify-content:space-between; font-size:12.5px; font-weight:700;"><span>30% Wants</span><span id="b-wants">$1,200</span></div>
+            <div class="sim-track"><div class="sim-fill" id="bar-wants" style="background:var(--coral-2); transform:scaleX(0.3);"></div></div>
+          </div>
+          <div class="sim-bar-row">
+            <div style="display:flex; justify-content:space-between; font-size:12.5px; font-weight:700;"><span>20% Savings &amp; Debt</span><span id="b-save">$800</span></div>
+            <div class="sim-track"><div class="sim-fill" id="bar-save" style="background:var(--emerald); transform:scaleX(0.2);"></div></div>
+          </div>
+          <div class="mono" style="margin-top:14px; font-size:11px; color:var(--muted); background:var(--surface-soft); padding:10px; border-radius:10px;">
+            =SUMIFS('Variable Transactions'!$E:$E, ...)
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: INTERACTIVE 3D TILT ICON COLLECTIONS -->
+    <section id="icon-work" class="section reveal" data-cat="3d">
+      <div class="sec-head">
+        <div>
+          <span class="sec-badge">Blender 3D &middot; Spacepixel Creative Studio</span>
+          <h2>3D Icon Collections (Interactive 3D Tilt &amp; Zoom Gallery)</h2>
+          <p class="sec-sub">Move your cursor over any 3D icon sheet for subtle dimensional tilt, or click to inspect the full 5&times;4 grid in high resolution.</p>
+        </div>
+        <a class="seg-btn active" href="https://www.behance.net/imampadilah" target="_blank" style="text-decoration:none; background:var(--iris-grad); color:#FFFFFF;">View Behance</a>
+      </div>
+
+      <div class="icons-grid">
+        <div class="tilt-card" onmousemove="tiltCard(event, this)" onmouseleave="resetTilt(this)" onclick="openLightbox('assets/3d-icon-digital-marketing.png', 'Digital Marketing 3D Icon Collection')">
+          <img src="assets/3d-icon-digital-marketing.png" alt="Digital Marketing 3D Icons">
+          <strong style="font-size:14.5px;">Digital Marketing 3D Icons</strong>
+          <p style="font-size:12px; color:var(--muted); margin:4px 0 0;">Campaign megaphones, analytics &amp; badges.</p>
+        </div>
+        <div class="tilt-card" onmousemove="tiltCard(event, this)" onmouseleave="resetTilt(this)" onclick="openLightbox('assets/3d-icon-chatbot.png', '3D Chatbot Icon Collection')">
+          <img src="assets/3d-icon-chatbot.png" alt="3D Chatbot Icons">
+          <strong style="font-size:14.5px;">3D Chatbot Icon Collection</strong>
+          <p style="font-size:12px; color:var(--muted); margin:4px 0 0;">Conversational UI bots &amp; speech bubbles.</p>
+        </div>
+        <div class="tilt-card" onmousemove="tiltCard(event, this)" onmouseleave="resetTilt(this)" onclick="openLightbox('assets/3d-icon-autumn.png', 'Autumn 3D Icon Collection')">
+          <img src="assets/3d-icon-autumn.png" alt="Autumn 3D Icons">
+          <strong style="font-size:14.5px;">Autumn 3D Icon Collection</strong>
+          <p style="font-size:12px; color:var(--muted); margin:4px 0 0;">Warm seasonal foliage &amp; cozy editorial props.</p>
+        </div>
+        <div class="tilt-card" onmousemove="tiltCard(event, this)" onmouseleave="resetTilt(this)" onclick="openLightbox('assets/3d-icon-galaxy-space.png', '3D Galaxy & Space Icon Collection')">
+          <img src="assets/3d-icon-galaxy-space.png" alt="3D Galaxy Space Icons">
+          <strong style="font-size:14.5px;">3D Galaxy &amp; Space Icons</strong>
+          <p style="font-size:12px; color:var(--muted); margin:4px 0 0;">Planets, rockets &amp; stylized cosmic shaders.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: DESKTOP SOFTWARE & CREDENTIALS -->
+    <section id="apps-work" class="section reveal" data-cat="apps">
+      <div class="sec-head">
+        <div>
+          <span class="sec-badge iris">Desktop Engineering &amp; AI Utilities</span>
+          <h2>Offline Software &amp; Automation Systems</h2>
+          <p class="sec-sub">Production desktop utilities and creator pipelines built alongside my Computer Systems Engineering degree (GPA 3.91).</p>
+        </div>
+      </div>
+
+      <div class="apps-grid">
+        <div class="bento-card">
+          <strong style="font-size:15.5px;">GrozzWhisper Desktop</strong>
+          <p style="font-size:12.5px; color:var(--muted); margin:6px 0 10px;">100% offline Windows AI audio transcription desktop app with Microsoft Store release support.</p>
+          <a href="https://github.com/imampdesign-gif/grozzwhisper-privacy" target="_blank" style="font-size:12.5px; font-weight:700; color:var(--iris-2); text-decoration:none;">View Repository &rarr;</a>
+        </div>
+        <div class="bento-card">
+          <strong style="font-size:15.5px;">SceneShelf (macOS)</strong>
+          <p style="font-size:12.5px; color:var(--muted); margin:6px 0 10px;">Native macOS production asset organizer tailored for AI video creators and scene libraries.</p>
+          <a href="https://github.com/imampdesign-gif/SceneShelf" target="_blank" style="font-size:12.5px; font-weight:700; color:var(--iris-2); text-decoration:none;">View Repository &rarr;</a>
+        </div>
+        <div class="bento-card">
+          <strong style="font-size:15.5px;">SubVault &amp; Marketing Autopilot</strong>
+          <p style="font-size:12.5px; color:var(--muted); margin:6px 0 10px;">Offline Windows license/subscription tracker + human-approved Python &amp; SQLite Gumroad outreach tool.</p>
+          <span class="sec-badge green" style="margin:0;">Python &middot; SQLite</span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <strong>Imam Padilah, S.Kom.</strong> &middot;
+      <a href="cv-imam-padilah.pdf" target="_blank" style="color:var(--iris-2); font-weight:700; text-decoration:none;">Download CV (PDF)</a> &middot;
+      <a href="mailto:imampadilah68@gmail.com" style="color:var(--iris-2); font-weight:700; text-decoration:none;">imampadilah68@gmail.com</a> &middot;
+      <a href="https://www.behance.net/imampadilah" target="_blank" style="color:var(--iris-2); font-weight:700; text-decoration:none;">Behance</a> &middot;
+      <a href="https://github.com/imampdesign-gif" target="_blank" style="color:var(--iris-2); font-weight:700; text-decoration:none;">GitHub</a>
+    </footer>
+  </main>
+
   <div class="lightbox" id="lightbox" onclick="closeLightbox()">
     <div class="lightbox-panel" onclick="event.stopPropagation()">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
         <strong id="lb-title" style="font-size:16px; color:var(--ink-strong);">3D Icon Collection</strong>
-        <button onclick="closeLightbox()" style="border:none; background:var(--pill-bg); padding:7px 14px; border-radius:10px; font-weight:700; cursor:pointer;">Close</button>
+        <button onclick="closeLightbox()" style="border:none; background:var(--surface-soft); padding:7px 14px; border-radius:10px; font-weight:700; cursor:pointer;">Close</button>
       </div>
       <img id="lb-img" src="" alt="">
     </div>
@@ -1736,112 +1235,122 @@
   <div id="toast" class="toast">Copied to clipboard</div>
 
   <script>
-    // Scroll Progress ScaleX
-    var scrollLine = document.getElementById('scroll-line');
+    document.documentElement.classList.add('js-ready');
+    var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Scroll Progress
+    var scrollBar = document.getElementById('scroll-bar');
     window.addEventListener('scroll', function() {
       var h = document.documentElement.scrollHeight - window.innerHeight;
-      scrollLine.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, window.scrollY / h) : 0) + ')';
+      scrollBar.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, window.scrollY / h) : 0) + ')';
     }, { passive: true });
 
-    // Interactive Hero Overview Chart Data
-    var chartPoints = [
-      { label: 'HTML / Email CSS', val: '600 / 375px', xPct: 8.33, cx: 50, cy: 74, shift: '-15%' },
-      { label: 'Email & Dark Mode QA', val: '98 / 100', xPct: 25, cx: 150, cy: 49, shift: '-50%' },
-      { label: 'Notion Formula 2.0', val: '2 Systems', xPct: 41.67, cx: 250, cy: 43, shift: '-50%' },
-      { label: 'Excel Python Sheets', val: '24 Tabs', xPct: 58.33, cx: 350, cy: 60, shift: '-50%' },
-      { label: 'Blender 3D Icons', val: '4 Suites', xPct: 75, cx: 450, cy: 28, shift: '-50%' },
-      { label: 'Python & Zapier', val: '65% Faster', xPct: 91.67, cx: 550, cy: 38, shift: '-85%' }
-    ];
-    var currentMetric = 1;
+    // Cursor-tracking radial glow inside Hero card
+    var heroCard = document.getElementById('hero-card');
+    heroCard.addEventListener('pointermove', function(e) {
+      if (reducedMotion) return;
+      var rect = heroCard.getBoundingClientRect();
+      var x = ((e.clientX - rect.left) / rect.width * 100).toFixed(1) + '%';
+      var y = ((e.clientY - rect.top) / rect.height * 100).toFixed(1) + '%';
+      heroCard.style.setProperty('--mx', x);
+      heroCard.style.setProperty('--my', y);
+    });
 
-    function selectMetric(idx, btn) {
-      currentMetric = idx;
-      var pt = chartPoints[idx];
-      document.getElementById('chart-stage').style.setProperty('--beam-x', pt.xPct + '%');
-      var tt = document.getElementById('chart-tooltip');
-      tt.style.transform = 'translateX(' + pt.shift + ')';
-      document.getElementById('tt-val').textContent = pt.val;
-      document.getElementById('tt-label').textContent = pt.label;
-      document.getElementById('active-dot').setAttribute('cx', pt.cx);
-      document.getElementById('active-dot').setAttribute('cy', pt.cy);
-      document.getElementById('active-dot-halo').setAttribute('cx', pt.cx);
-      document.getElementById('active-dot-halo').setAttribute('cy', pt.cy);
-
-      document.querySelectorAll('.month-chip').forEach(function(m, i) {
-        m.classList.toggle('active', i === idx);
-      });
+    // Scroll Reveal
+    var revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      var obs = new IntersectionObserver(function(entries) {
+        entries.forEach(function(en) {
+          if (en.isIntersecting) {
+            en.target.classList.add('is-visible');
+            obs.unobserve(en.target);
+          }
+        });
+      }, { threshold: 0.06 });
+      revealEls.forEach(function(el) { obs.observe(el); });
+    } else {
+      revealEls.forEach(function(el) { el.classList.add('is-visible'); });
     }
 
-    function cycleChartPoint() {
-      var next = (currentMetric + 1) % chartPoints.length;
-      var chips = document.querySelectorAll('.month-chip');
-      selectMetric(next, chips[next]);
+    // Category Filter
+    function filterSection(cat, btn) {
+      document.querySelectorAll('.filter-pill').forEach(function(p) { p.classList.remove('active'); });
+      btn.classList.add('active');
+      document.querySelectorAll('.section[data-cat]').forEach(function(sec) {
+        var match = (cat === 'all' || sec.getAttribute('data-cat') === cat);
+        sec.classList.toggle('hidden', !match);
+        if (match) sec.classList.add('is-visible');
+      });
+      document.getElementById('filter-status').textContent =
+        cat === 'all' ? 'Showing all 5 interactive sections' : 'Filtered: ' + btn.textContent;
     }
 
-    // Workbench Filtering + Rail Sync
-    function focusWorkbench(cat, triggerEl) {
-      document.querySelectorAll('.seg-btn[data-wb]').forEach(function(b) {
-        b.classList.toggle('active', b.getAttribute('data-wb') === cat);
-      });
-
-      document.querySelectorAll('.wb-panel').forEach(function(panel) {
-        if (cat === 'all' || panel.getAttribute('data-panel') === cat) {
-          panel.classList.remove('hidden');
-        } else {
-          panel.classList.add('hidden');
-        }
-      });
-
-      if (triggerEl && triggerEl.classList.contains('rail-item')) {
-        document.querySelectorAll('.rail-item').forEach(function(r) { r.classList.remove('active'); });
-        triggerEl.classList.add('active');
-        document.getElementById('workbench').scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    }
-
-    function filterSearch(q) {
-      var term = q.trim().toLowerCase();
-      document.querySelectorAll('.wb-panel').forEach(function(panel) {
-        var text = (panel.getAttribute('data-search') + ' ' + panel.innerText).toLowerCase();
-        panel.classList.toggle('hidden', term.length > 0 && text.indexOf(term) === -1);
-      });
-    }
-
+    // Email Preview Width
     function setEmailWidth(mode, btn) {
       document.getElementById('email-preview').classList.toggle('mobile', mode === 'mobile');
       btn.parentElement.querySelectorAll('.seg-btn').forEach(function(b) { b.classList.remove('active'); });
       btn.classList.add('active');
     }
 
-    function switchNotion(tab, btn) {
-      ['devdesk', 'secondbrain', 'formulas'].forEach(function(id) {
-        document.getElementById('notion-view-' + id).style.display = (id === tab) ? 'block' : 'none';
-      });
+    // Notion Filter & Live Formula 2.0 Simulator
+    function filterNotionRows(kind, btn) {
       btn.parentElement.querySelectorAll('.seg-btn').forEach(function(b) { b.classList.remove('active'); });
       btn.classList.add('active');
+      document.querySelectorAll('#notion-tbody tr').forEach(function(row) {
+        row.style.display = (kind === 'all' || row.getAttribute('data-kind') === kind) ? '' : 'none';
+      });
     }
 
-    function switchRightTab(tab, btn) {
-      document.getElementById('right-history').style.display = (tab === 'history') ? 'flex' : 'none';
-      document.getElementById('right-links').style.display = (tab === 'links') ? 'flex' : 'none';
-      btn.parentElement.querySelectorAll('.rail-seg-btn').forEach(function(b) { b.classList.remove('active'); });
-      btn.classList.add('active');
+    function updateNotionCalc() {
+      var rate = Number(document.getElementById('n-rate').value) || 0;
+      var logged = Number(document.getElementById('n-logged').value) || 0;
+      var est = Number(document.getElementById('n-est').value) || 0;
+      var paid = Number(document.getElementById('n-paid').value) || 0;
+      var val = rate * logged;
+      var bal = val - paid;
+      document.getElementById('out-val').textContent = '$' + val.toLocaleString();
+      document.getElementById('out-bal').textContent = '$' + bal.toLocaleString();
+      var alertEl = document.getElementById('out-alert');
+      if (est > 0 && logged > est) {
+        alertEl.textContent = 'Over estimate (+' + (logged - est) + 'h)';
+        alertEl.style.color = '#FFD1DF';
+      } else {
+        alertEl.textContent = 'On track';
+        alertEl.style.color = '#A7F3D0';
+      }
     }
 
+    // Excel Live 50-30-20 Budget Simulator
+    function updateBudgetSim(val) {
+      var inc = Number(val) || 4000;
+      document.getElementById('sim-income-lbl').textContent = '$' + inc.toLocaleString() + ' / mo';
+      document.getElementById('b-needs').textContent = '$' + Math.round(inc * 0.5).toLocaleString();
+      document.getElementById('b-wants').textContent = '$' + Math.round(inc * 0.3).toLocaleString();
+      document.getElementById('b-save').textContent = '$' + Math.round(inc * 0.2).toLocaleString();
+    }
+
+    // 3D Card Pointer Tilt
+    function tiltCard(e, card) {
+      if (reducedMotion) return;
+      var r = card.getBoundingClientRect();
+      var rx = (((e.clientY - r.top) / r.height) - 0.5) * -8;
+      var ry = (((e.clientX - r.left) / r.width) - 0.5) * 8;
+      card.style.transform = 'perspective(900px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-4px)';
+    }
+
+    function resetTilt(card) {
+      card.style.transform = '';
+    }
+
+    // Lightbox & Toast
     function openLightbox(src, title) {
       document.getElementById('lb-img').src = src;
       document.getElementById('lb-img').alt = title;
       document.getElementById('lb-title').textContent = title;
       document.getElementById('lightbox').classList.add('open');
     }
-
-    function closeLightbox() {
-      document.getElementById('lightbox').classList.remove('open');
-    }
-
-    document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape') closeLightbox();
-    });
+    function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
 
     function copyHex(hex) {
       if (navigator.clipboard) navigator.clipboard.writeText(hex);
