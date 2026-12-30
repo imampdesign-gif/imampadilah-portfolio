@@ -110,6 +110,7 @@
       font-size: 24px;
       letter-spacing: 0.04em;
       color: var(--ink-dark);
+      transition: color 0.3s ease;
     }
 
     .brand-sq {
@@ -153,7 +154,7 @@
       font-size: 11px;
       font-weight: 700;
       text-decoration: none;
-      transition: transform 0.2s var(--ease-out), border-color 0.2s ease;
+      transition: transform 0.2s var(--ease-out), border-color 0.2s ease, background 0.3s ease, color 0.3s ease;
     }
 
     .circle-btn:hover { transform: translateY(-2px); border-color: var(--crimson-bright); }
@@ -988,19 +989,25 @@
     .band-paper .shot-card:hover { box-shadow: 0 8px 22px rgba(17,18,22,0.09); }
     .band-obsidian .shot-card:hover { box-shadow: 0 16px 36px rgba(0,0,0,0.52); }
 
-    /* Showcase Stagger & Clip-Path Print Reveal */
+    /* Showcase Stagger & Crisp Reveal */
     .js-ready .section-block .shot-card,
     .js-ready .section-block .tilt-card,
     .js-ready .section-block .bento-card {
       opacity: 0;
-      transform: translate3d(0, 18px, 0) scale(0.97);
-      filter: blur(4px);
+      transform: translate3d(0, 14px, 0) scale(0.985);
     }
     .js-ready .section-block.is-visible .shot-card,
     .js-ready .section-block.is-visible .tilt-card,
     .js-ready .section-block.is-visible .bento-card {
-      animation: showcaseEnter 0.56s var(--ease-out) both;
-      animation-delay: calc(var(--stagger, 0) * 55ms);
+      animation: showcaseEnter 0.44s var(--ease-out) both;
+      animation-delay: calc(var(--stagger, 0) * 42ms);
+    }
+    .js-ready #youtube-work .shot-card {
+      transform: translate3d(0, 10px, 0);
+    }
+    .js-ready #youtube-work.is-visible .shot-card {
+      animation: showcaseEnterCrisp 0.34s var(--ease-out) both;
+      animation-delay: calc(var(--stagger, 0) * 28ms);
     }
     .js-ready #dtc-work .shot-card img {
       transform: scale(1.06);
@@ -1010,8 +1017,12 @@
     .js-ready #dtc-work .shot-card:hover img { transform: scale(1.04); }
 
     @keyframes showcaseEnter {
-      from { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.97); filter: blur(4px); }
-      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0px); }
+      from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.985); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes showcaseEnterCrisp {
+      from { opacity: 0; transform: translate3d(0, 10px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
     }
     @keyframes panelEnter {
       from { opacity: 0; transform: translate3d(0, 8px, 0); filter: blur(3px); }
@@ -2154,9 +2165,7 @@ GET https://brand.media/feed/?category=daily-digest
       elCurtain.style.borderTopRightRadius = curtainRadius.toFixed(1) + 'px';
       elCurtain.style.pointerEvents = p23 > 0.25 ? 'auto' : 'none';
 
-      // Light/Dark topbar sync
-      var isPaperHeader = (p > 0.48 && rectInsideReel());
-      topbarEl.classList.toggle('on-paper', isPaperHeader);
+      // Light/Dark topbar sync handled cleanly once per frame in syncTopbarSurface()
 
       // ACT 3: SPLIT TYPOGRAPHY SCRUB
       var act3Vis = seg(p, 0.36, 0.46) * (1 - p34);
@@ -2197,9 +2206,24 @@ GET https://brand.media/feed/?category=daily-digest
       });
     }
 
-    function rectInsideReel() {
+    var lastPaperTopbar = null;
+    function syncTopbarSurface(pVal) {
       var r = reelEl.getBoundingClientRect();
-      return r.bottom > 100 && r.top <= 0;
+      var wantPaper = false;
+      if (r.bottom <= 66) {
+        document.querySelectorAll('.band-paper').forEach(function(bp) {
+          var br = bp.getBoundingClientRect();
+          if (br.top < 66 && br.bottom > 66) wantPaper = true;
+        });
+        actRailEl.classList.add('hide-rail');
+      } else {
+        wantPaper = (pVal > 0.48 && r.bottom > 100 && r.top <= 0);
+        actRailEl.classList.remove('hide-rail');
+      }
+      if (wantPaper !== lastPaperTopbar) {
+        lastPaperTopbar = wantPaper;
+        topbarEl.classList.toggle('on-paper', wantPaper);
+      }
     }
 
     function animationLoop() {
@@ -2207,23 +2231,11 @@ GET https://brand.media/feed/?category=daily-digest
       smoothP = reducedMotion ? targetP : (smoothP + (targetP - smoothP) * 0.11);
       if (Math.abs(targetP - smoothP) < 0.0004) smoothP = targetP;
       applyCinemaState(smoothP);
+      syncTopbarSurface(smoothP);
 
-      // Update global scroll bar & topbar outside cinema reel
+      // Update global scroll bar
       var h = document.documentElement.scrollHeight - window.innerHeight;
       scrollBar.style.transform = 'scaleX(' + (h > 0 ? clamp01(window.scrollY / h) : 0) + ')';
-
-      var r = reelEl.getBoundingClientRect();
-      var inArchivePaper = false;
-      document.querySelectorAll('.band-paper').forEach(function(bp) {
-        var br = bp.getBoundingClientRect();
-        if (br.top < 66 && br.bottom > 66) inArchivePaper = true;
-      });
-      if (r.bottom <= 66) {
-        topbarEl.classList.toggle('on-paper', inArchivePaper);
-        actRailEl.classList.add('hide-rail');
-      } else {
-        actRailEl.classList.remove('hide-rail');
-      }
 
       requestAnimationFrame(animationLoop);
     }
@@ -2232,6 +2244,7 @@ GET https://brand.media/feed/?category=daily-digest
       requestAnimationFrame(animationLoop);
     } else {
       applyCinemaState(0);
+      syncTopbarSurface(0);
     }
 
     function jumpToAct(pVal) {
@@ -2282,9 +2295,10 @@ GET https://brand.media/feed/?category=daily-digest
 
     // Assign Stagger Indices + Specular Glint Tracking for All Showcase Cards
     document.querySelectorAll('.section-block').forEach(function(sec) {
+      var mod = sec.id === 'youtube-work' ? 4 : 9;
       var cards = sec.querySelectorAll('.shot-card, .tilt-card, .bento-card');
       cards.forEach(function(c, idx) {
-        c.style.setProperty('--stagger', idx % 9);
+        c.style.setProperty('--stagger', idx % mod);
         if (c.classList.contains('shot-card')) {
           c.addEventListener('pointermove', function(e) {
             if (reducedMotion) return;
@@ -2312,18 +2326,32 @@ GET https://brand.media/feed/?category=daily-digest
       abObs.observe(abBox);
     }
 
-    // Scroll Reveal Observer for Archive Sections (large rootMargin + threshold 0 so tall sections never stall invisible!)
+    // Scroll Reveal Observer for Archive Sections + Instant Hash / Nav Activation
     var revealEls = document.querySelectorAll('.reveal');
+    function revealTargetImmediately(hash) {
+      if (!hash || hash.length < 2) return;
+      var target = document.querySelector(hash);
+      if (target && target.classList.contains('reveal')) target.classList.add('is-visible');
+    }
     if ('IntersectionObserver' in window) {
       var obs = new IntersectionObserver(function(entries) {
         entries.forEach(function(en) {
           if (en.isIntersecting) { en.target.classList.add('is-visible'); obs.unobserve(en.target); }
         });
-      }, { rootMargin: '180px 0px 180px 0px', threshold: 0 });
+      }, { rootMargin: '220px 0px 220px 0px', threshold: 0 });
       revealEls.forEach(function(el) { obs.observe(el); });
     } else {
       revealEls.forEach(function(el) { el.classList.add('is-visible'); });
     }
+    revealTargetImmediately(window.location.hash);
+    window.addEventListener('hashchange', function() { revealTargetImmediately(window.location.hash); });
+    document.querySelectorAll('.nav-center .nav-link').forEach(function(link) {
+      link.addEventListener('click', function() {
+        document.querySelectorAll('.nav-center .nav-link').forEach(function(l) { l.classList.remove('active'); });
+        link.classList.add('active');
+        revealTargetImmediately(link.getAttribute('href'));
+      });
+    });
 
     // Category Archive Filter
     function filterSection(cat, btn) {
