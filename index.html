@@ -866,8 +866,13 @@
       padding-bottom: 18px;
       margin-bottom: 28px;
     }
-    .band-paper .sec-head { border-bottom: 1px solid var(--line-light); }
-    .band-obsidian .sec-head { border-bottom: 1px solid var(--line-dark); }
+    .band-paper .sec-head { border-bottom: 1px solid var(--line-light); transform-origin: left center; }
+    .band-obsidian .sec-head { border-bottom: 1px solid var(--line-dark); transform-origin: left center; }
+    .js-ready .section-block:not(.is-visible) .sec-head { opacity: 0; transform: translateY(14px); }
+    .js-ready .section-block.is-visible .sec-head {
+      opacity: 1; transform: translateY(0);
+      transition: opacity 0.48s var(--ease-out), transform 0.48s var(--ease-out);
+    }
 
     .sec-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--crimson); display: block; margin-bottom: 6px; }
     .band-obsidian .sec-eyebrow { color: var(--crimson-bright); }
@@ -948,10 +953,77 @@
     .band-paper .showcase-head p { color: var(--muted-light); }
     .band-obsidian .showcase-head p { color: var(--muted-dark); }
 
-    .shot-card { margin: 0; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.28s var(--ease-out), border-color 0.2s ease; }
-    .band-paper .shot-card { background: var(--paper-alt); border: 1px solid var(--line-light); }
-    .band-obsidian .shot-card { background: var(--carbon); border: 1px solid var(--line-dark); }
-    .shot-card:hover { transform: translateY(-4px); border-color: var(--crimson); }
+    .shot-card {
+      position: relative;
+      margin: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      --glint-x: 50%;
+      --glint-y: 50%;
+      transition: transform 0.34s var(--ease-out), border-color 0.25s ease, box-shadow 0.34s var(--ease-out);
+    }
+    .shot-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(280px circle at var(--glint-x) var(--glint-y), rgba(240, 68, 84, 0.14), transparent 70%);
+      transition: opacity 0.25s ease;
+    }
+    .shot-card:hover::after { opacity: 1; }
+    .band-paper .shot-card {
+      background: var(--paper-alt);
+      border: 1px solid var(--line-light);
+      box-shadow: 0 1px 2px rgba(17,18,22,0.04), 0 4px 12px rgba(17,18,22,0.04);
+    }
+    .band-obsidian .shot-card {
+      background: var(--carbon);
+      border: 1px solid var(--line-dark);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.32);
+    }
+    .shot-card:hover { transform: translateY(-5px); border-color: var(--crimson); }
+    .band-paper .shot-card:hover { box-shadow: 0 8px 22px rgba(17,18,22,0.09); }
+    .band-obsidian .shot-card:hover { box-shadow: 0 16px 36px rgba(0,0,0,0.52); }
+
+    /* Showcase Stagger & Clip-Path Print Reveal */
+    .js-ready .section-block .shot-card,
+    .js-ready .section-block .tilt-card,
+    .js-ready .section-block .bento-card {
+      opacity: 0;
+      transform: translate3d(0, 18px, 0) scale(0.97);
+      filter: blur(4px);
+    }
+    .js-ready .section-block.is-visible .shot-card,
+    .js-ready .section-block.is-visible .tilt-card,
+    .js-ready .section-block.is-visible .bento-card {
+      animation: showcaseEnter 0.56s var(--ease-out) both;
+      animation-delay: calc(var(--stagger, 0) * 55ms);
+    }
+    .js-ready #dtc-work .shot-card img {
+      transform: scale(1.06);
+      transition: transform 0.65s var(--ease-out);
+    }
+    .js-ready #dtc-work.is-visible .shot-card img { transform: scale(1); }
+    .js-ready #dtc-work .shot-card:hover img { transform: scale(1.04); }
+
+    @keyframes showcaseEnter {
+      from { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.97); filter: blur(4px); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0px); }
+    }
+    @keyframes panelEnter {
+      from { opacity: 0; transform: translate3d(0, 8px, 0); filter: blur(3px); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0px); }
+    }
+    @keyframes valuePulseFlash {
+      0% { transform: scale(1); color: #6EE7B7; }
+      40% { transform: scale(1.06); color: #FFFFFF; }
+      100% { transform: scale(1); }
+    }
+    .flash-val { animation: valuePulseFlash 0.35s var(--ease-out); }
+
     .shot-trigger { padding: 0; border: none; background: var(--obsidian); width: 100%; aspect-ratio: 4 / 3; overflow: hidden; cursor: zoom-in; display: block; }
     .shot-trigger.square { aspect-ratio: 1 / 1; }
     .shot-trigger.tall { aspect-ratio: 4 / 4.8; }
@@ -977,7 +1049,48 @@
     #email-preview { width: 100%; max-width: 620px; height: 510px; border: 0; border-radius: 8px; background: #FFFFFF; transition: max-width 0.3s var(--ease-out); }
     #email-preview.mobile { max-width: 375px; border: 8px solid #16181F; border-radius: 26px; }
     .anatomy-panel, .code-panel { display: none; }
+    .pill-cta:active, .seg-btn:active, .filter-pill:active, .gumroad-pill:active { transform: scale(0.97); }
     .anatomy-panel.active { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .anatomy-panel.active .anatomy-card { animation: panelEnter 0.38s var(--ease-out) both; }
+    .anatomy-panel.active .anatomy-card:nth-child(2) { animation-delay: 45ms; }
+    .anatomy-panel.active .anatomy-card:nth-child(3) { animation-delay: 90ms; }
+    .anatomy-panel.active .anatomy-card:nth-child(4) { animation-delay: 135ms; }
+    .anatomy-panel.active .anatomy-card:nth-child(5) { animation-delay: 180ms; }
+    .code-panel.active { animation: panelEnter 0.32s var(--ease-out) both; }
+    .ops-panel.active { display: block; animation: panelEnter 0.3s var(--ease-out) both; }
+    #email-preview { transition: max-width 0.38s var(--ease-out), border-radius 0.35s ease, opacity 0.24s ease, filter 0.24s ease; }
+    #email-preview.switching { opacity: 0.45; filter: blur(2px); }
+    .tilt-card {
+      position: relative;
+      background: var(--carbon);
+      border: 1px solid var(--line-dark);
+      border-radius: 12px;
+      padding: 14px;
+      cursor: pointer;
+      --glint-x: 50%;
+      --glint-y: 50%;
+      transition: transform 0.22s var(--ease-out), border-color 0.2s ease, box-shadow 0.25s ease;
+    }
+    .tilt-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 12px;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(240px circle at var(--glint-x) var(--glint-y), rgba(255, 255, 255, 0.14), transparent 72%);
+      transition: opacity 0.2s ease;
+    }
+    .tilt-card:hover::after { opacity: 1; }
+    .tilt-card:hover { border-color: var(--crimson-bright); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55); }
+    .tilt-card img { width: 100%; height: 184px; object-fit: cover; border-radius: 8px; margin-bottom: 10px; }
+
+    /* Lightbox & Toast */
+    .lightbox { position: fixed; inset: 0; z-index: 120; background: rgba(9, 10, 13, 0); backdrop-filter: blur(0px); display: flex; align-items: center; justify-content: center; padding: 24px; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.26s var(--ease-out), background 0.26s ease, backdrop-filter 0.26s ease, visibility 0.26s; }
+    .lightbox.open { opacity: 1; visibility: visible; pointer-events: auto; background: rgba(9, 10, 13, 0.88); backdrop-filter: blur(8px); }
+    .lightbox-panel { max-width: 1080px; width: 100%; max-height: 92vh; background: var(--carbon); border: 1px solid var(--line-dark); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 12px; transform: scale(0.94) translateY(10px); filter: blur(4px); transition: transform 0.34s var(--ease-out), filter 0.34s var(--ease-out); }
+    .lightbox.open .lightbox-panel { transform: scale(1) translateY(0); filter: blur(0px); }
+    .lightbox-panel img { max-height: 76vh; width: 100%; object-fit: contain; border-radius: 8px; background: var(--obsidian); }
     .anatomy-card { background: var(--carbon); border: 1px solid var(--line-dark); border-radius: 10px; padding: 14px; color: var(--ink-dark); }
     .anatomy-num { display: block; font-family: var(--mono); font-size: 11px; font-weight: 600; color: var(--crimson-bright); margin-bottom: 4px; }
     .code-panel.active { display: block; background: #0B0C10; color: #E2E8F0; padding: 16px; border-radius: 8px; font-family: var(--mono); font-size: 12px; line-height: 1.55; white-space: pre-wrap; overflow-x: auto; min-height: 360px; }
@@ -991,6 +1104,9 @@
     .ab-after { background: linear-gradient(135deg, #16181F, #4A1019); color: #FFFFFF; }
     .ab-slider-line { position: absolute; top: 0; bottom: 0; left: var(--split, 50%); width: 2px; background: #FFFFFF; }
     .ab-knob { position: absolute; top: 50%; left: var(--split, 50%); transform: translate(-50%, -50%); width: 30px; height: 30px; border-radius: 999px; background: var(--crimson); color: #fff; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+    .ab-compare-box.sweeping .ab-before { transition: clip-path 0.42s var(--ease-out); }
+    .ab-compare-box.sweeping .ab-slider-line,
+    .ab-compare-box.sweeping .ab-knob { transition: left 0.42s var(--ease-out); }
     .ab-range { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
     .ab-test-row { width: 100%; text-align: left; padding: 10px 12px; margin-top: 8px; border-radius: 8px; border: 1px solid var(--line-light); background: var(--paper); cursor: pointer; color: var(--ink-light); }
     .ab-test-row.active { border-color: var(--crimson); background: #FFFFFF; }
@@ -1033,10 +1149,6 @@
     .sim-track { width: 100%; height: 10px; border-radius: 999px; background: var(--carbon); margin-top: 5px; overflow: hidden; }
     .sim-fill { height: 100%; width: 100%; transform-origin: left center; transition: transform 0.25s var(--ease-out); }
 
-    .tilt-card { background: var(--carbon); border: 1px solid var(--line-dark); border-radius: 12px; padding: 14px; cursor: pointer; transition: transform 0.2s ease, border-color 0.2s ease; }
-    .tilt-card:hover { border-color: var(--crimson-bright); }
-    .tilt-card img { width: 100%; height: 184px; object-fit: cover; border-radius: 8px; margin-bottom: 10px; }
-
     /* Footer */
     .dark-footer { background: var(--obsidian); color: var(--ink-dark); padding: 36px 44px; border-top: 1px solid var(--line-dark); }
     .dark-footer-inner { max-width: 1320px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
@@ -1044,11 +1156,6 @@
     .footer-links a { text-decoration: none; color: var(--ink-dark); }
     .footer-links a:hover { color: var(--crimson-bright); }
 
-    /* Lightbox & Toast */
-    .lightbox { position: fixed; inset: 0; z-index: 120; background: rgba(9, 10, 13, 0.88); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 24px; }
-    .lightbox.open { display: flex; }
-    .lightbox-panel { max-width: 1080px; width: 100%; max-height: 92vh; background: var(--carbon); border: 1px solid var(--line-dark); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
-    .lightbox-panel img { max-height: 76vh; width: 100%; object-fit: contain; border-radius: 8px; background: var(--obsidian); }
     .toast { position: fixed; bottom: 24px; right: 24px; z-index: 130; background: var(--crimson); color: #fff; padding: 10px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 700; opacity: 0; transform: translateY(12px); transition: opacity 0.25s ease, transform 0.25s ease; pointer-events: none; }
     .toast.show { opacity: 1; transform: translateY(0); }
 
@@ -1099,6 +1206,10 @@
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+      .js-ready .section-block .shot-card,
+      .js-ready .section-block .tilt-card,
+      .js-ready .section-block .bento-card,
+      .js-ready .section-block .sec-head { opacity: 1 !important; transform: none !important; filter: none !important; }
       html { scroll-behavior: auto; }
     }
   </style>
@@ -1763,9 +1874,9 @@ GET https://brand.media/feed/?category=daily-digest
         <div class="sim-box">
           <div style="display:flex; justify-content:space-between; align-items:center;"><strong style="font-size:15px;">Excel 50-30-20 Budget Simulator</strong><span class="chip-tag chip-emerald" id="sim-income-lbl">$4,000 / mo</span></div>
           <input type="range" min="1000" max="12000" step="250" value="4000" style="width:100%; margin:14px 0; accent-color:var(--crimson);" oninput="updateBudgetSim(this.value)" />
-          <div class="sim-bar-row"><div style="display:flex; justify-content:space-between; font-size:12.5px; font-weight:700;"><span>50% Needs</span><span id="b-needs">$2,000</span></div><div class="sim-track"><div class="sim-fill" style="background:var(--paper); transform:scaleX(0.5);"></div></div></div>
-          <div class="sim-bar-row"><div style="display:flex; justify-content:space-between; font-size:12.5px; font-weight:700;"><span>30% Wants</span><span id="b-wants">$1,200</span></div><div class="sim-track"><div class="sim-fill" style="background:var(--crimson-bright); transform:scaleX(0.3);"></div></div></div>
-          <div class="sim-bar-row"><div style="display:flex; justify-content:space-between; font-size:12.5px; font-weight:700;"><span>20% Savings</span><span id="b-save">$800</span></div><div class="sim-track"><div class="sim-fill" style="background:var(--emerald); transform:scaleX(0.2);"></div></div></div>
+          <div class="sim-bar-row"><div style="display:flex; justify-content:space-between; font-size:12.5px; font-weight:700;"><span>50% Needs</span><span id="b-needs">$2,000</span></div><div class="sim-track"><div class="sim-fill" id="bar-needs" style="background:var(--paper); transform:scaleX(0.333);"></div></div></div>
+          <div class="sim-bar-row"><div style="display:flex; justify-content:space-between; font-size:12.5px; font-weight:700;"><span>30% Wants</span><span id="b-wants">$1,200</span></div><div class="sim-track"><div class="sim-fill" id="bar-wants" style="background:var(--crimson-bright); transform:scaleX(0.2);"></div></div></div>
+          <div class="sim-bar-row"><div style="display:flex; justify-content:space-between; font-size:12.5px; font-weight:700;"><span>20% Savings</span><span id="b-save">$800</span></div><div class="sim-track"><div class="sim-fill" id="bar-save" style="background:var(--emerald); transform:scaleX(0.133);"></div></div></div>
           <div style="font-family:var(--mono); margin-top:14px; font-size:11px; color:var(--muted-dark); background:var(--carbon); padding:10px; border-radius:8px;">=SUMIFS('Variable Transactions'!$E:$E, ...)</div>
         </div>
       </div>
@@ -2116,6 +2227,38 @@ GET https://brand.media/feed/?category=daily-digest
       document.getElementById('c-phone-img').src = phoneSlides[phoneSlideIdx].img;
     }
 
+    // Assign Stagger Indices + Specular Glint Tracking for All Showcase Cards
+    document.querySelectorAll('.section-block').forEach(function(sec) {
+      var cards = sec.querySelectorAll('.shot-card, .tilt-card, .bento-card');
+      cards.forEach(function(c, idx) {
+        c.style.setProperty('--stagger', idx % 9);
+        if (c.classList.contains('shot-card')) {
+          c.addEventListener('pointermove', function(e) {
+            if (reducedMotion) return;
+            var r = c.getBoundingClientRect();
+            c.style.setProperty('--glint-x', (e.clientX - r.left).toFixed(0) + 'px');
+            c.style.setProperty('--glint-y', (e.clientY - r.top).toFixed(0) + 'px');
+          }, { passive: true });
+        }
+      });
+    });
+
+    // Subtle Spotlight Sweep on A/B Drag Comparison on First Reveal
+    var abBox = document.getElementById('ab-compare');
+    if (abBox && !reducedMotion && 'IntersectionObserver' in window) {
+      var abObs = new IntersectionObserver(function(entries) {
+        if (entries[0].isIntersecting) {
+          abObs.unobserve(abBox);
+          abBox.classList.add('sweeping');
+          setTimeout(function() { abBox.style.setProperty('--split', '34%'); }, 180);
+          setTimeout(function() { abBox.style.setProperty('--split', '68%'); }, 540);
+          setTimeout(function() { abBox.style.setProperty('--split', '50%'); }, 900);
+          setTimeout(function() { abBox.classList.remove('sweeping'); }, 1350);
+        }
+      }, { threshold: 0.45 });
+      abObs.observe(abBox);
+    }
+
     // Scroll Reveal Observer for Archive Sections
     var revealEls = document.querySelectorAll('.reveal');
     if ('IntersectionObserver' in window) {
@@ -2244,6 +2387,7 @@ GET https://brand.media/feed/?category=daily-digest
       var iframe = document.getElementById('email-preview');
       btn.parentElement.querySelectorAll('.seg-btn').forEach(function(b) { b.classList.remove('active'); });
       btn.classList.add('active');
+      iframe.classList.add('switching');
       document.getElementById('edition-badge').textContent = meta.badge;
       document.getElementById('email-open-link').href = file;
       var av = document.getElementById('inbox-avatar');
@@ -2255,7 +2399,10 @@ GET https://brand.media/feed/?category=daily-digest
       if (document.getElementById('code-panel').classList.contains('active')) {
         document.getElementById('code-panel').textContent = meta.code;
       }
-      iframe.onload = applyIframeDarkMode;
+      iframe.onload = function() {
+        applyIframeDarkMode();
+        iframe.classList.remove('switching');
+      };
       iframe.src = file;
     }
 
@@ -2354,8 +2501,17 @@ GET https://brand.media/feed/?category=daily-digest
     function filterNotionRows(kind, btn) {
       btn.parentElement.querySelectorAll('.seg-btn').forEach(function(b) { b.classList.remove('active'); });
       btn.classList.add('active');
+      var visIdx = 0;
       document.querySelectorAll('#notion-tbody tr').forEach(function(row) {
-        row.style.display = (kind === 'all' || row.getAttribute('data-kind') === kind) ? '' : 'none';
+        var match = (kind === 'all' || row.getAttribute('data-kind') === kind);
+        row.style.display = match ? '' : 'none';
+        if (match && !reducedMotion) {
+          row.style.animation = 'none';
+          row.offsetHeight;
+          row.style.animation = 'panelEnter 0.28s cubic-bezier(0.22,1,0.36,1) both';
+          row.style.animationDelay = (visIdx * 35) + 'ms';
+          visIdx++;
+        }
       });
     }
 
@@ -2365,8 +2521,13 @@ GET https://brand.media/feed/?category=daily-digest
       var est = Number(document.getElementById('n-est').value) || 0;
       var paid = Number(document.getElementById('n-paid').value) || 0;
       var val = rate * logged; var bal = val - paid;
-      document.getElementById('out-val').textContent = '$' + val.toLocaleString();
-      document.getElementById('out-bal').textContent = '$' + bal.toLocaleString();
+      var valEl = document.getElementById('out-val');
+      var balEl = document.getElementById('out-bal');
+      valEl.textContent = '$' + val.toLocaleString();
+      balEl.textContent = '$' + bal.toLocaleString();
+      [valEl, balEl].forEach(function(el) {
+        if (!reducedMotion) { el.classList.remove('flash-val'); void el.offsetWidth; el.classList.add('flash-val'); }
+      });
       var alertEl = document.getElementById('out-alert');
       if (est > 0 && logged > est) {
         alertEl.textContent = 'Over estimate (+' + (logged - est) + 'h)';
@@ -2379,18 +2540,26 @@ GET https://brand.media/feed/?category=daily-digest
 
     function updateBudgetSim(val) {
       var inc = Number(val) || 4000;
+      var needs = Math.round(inc * 0.5);
+      var wants = Math.round(inc * 0.3);
+      var save = Math.round(inc * 0.2);
       document.getElementById('sim-income-lbl').textContent = '$' + inc.toLocaleString() + ' / mo';
-      document.getElementById('b-needs').textContent = '$' + Math.round(inc * 0.5).toLocaleString();
-      document.getElementById('b-wants').textContent = '$' + Math.round(inc * 0.3).toLocaleString();
-      document.getElementById('b-save').textContent = '$' + Math.round(inc * 0.2).toLocaleString();
+      document.getElementById('b-needs').textContent = '$' + needs.toLocaleString();
+      document.getElementById('b-wants').textContent = '$' + wants.toLocaleString();
+      document.getElementById('b-save').textContent = '$' + save.toLocaleString();
+      document.getElementById('bar-needs').style.transform = 'scaleX(' + (needs / 6000).toFixed(3) + ')';
+      document.getElementById('bar-wants').style.transform = 'scaleX(' + (wants / 6000).toFixed(3) + ')';
+      document.getElementById('bar-save').style.transform = 'scaleX(' + (save / 6000).toFixed(3) + ')';
     }
 
     function tiltCard(e, card) {
       if (reducedMotion) return;
       var r = card.getBoundingClientRect();
-      var rx = (((e.clientY - r.top) / r.height) - 0.5) * -8;
-      var ry = (((e.clientX - r.left) / r.width) - 0.5) * 8;
-      card.style.transform = 'perspective(900px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-4px)';
+      var rx = (((e.clientY - r.top) / r.height) - 0.5) * -9;
+      var ry = (((e.clientX - r.left) / r.width) - 0.5) * 9;
+      card.style.setProperty('--glint-x', (e.clientX - r.left).toFixed(0) + 'px');
+      card.style.setProperty('--glint-y', (e.clientY - r.top).toFixed(0) + 'px');
+      card.style.transform = 'perspective(900px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-6px)';
     }
     function resetTilt(card) { card.style.transform = ''; }
 
