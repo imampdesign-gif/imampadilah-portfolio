@@ -1025,8 +1025,11 @@
     .flash-val { animation: valuePulseFlash 0.35s var(--ease-out); }
 
     .shot-trigger { padding: 0; border: none; background: var(--obsidian); width: 100%; aspect-ratio: 4 / 3; overflow: hidden; cursor: zoom-in; display: block; }
+    .shot-trigger.wide { aspect-ratio: 16 / 9; }
     .shot-trigger.square { aspect-ratio: 1 / 1; }
     .shot-trigger.tall { aspect-ratio: 4 / 4.8; }
+    .thumb-card { transition: transform 0.28s var(--ease-out), border-color 0.2s ease, box-shadow 0.28s var(--ease-out); }
+    .thumb-card:hover { transform: translateY(-4px) scale(1.015); border-color: var(--crimson-bright); box-shadow: 0 14px 32px rgba(184, 29, 45, 0.26); }
     .shot-trigger img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform 0.35s var(--ease-out); }
     .shot-card:hover .shot-trigger img { transform: scale(1.03); }
     .shot-cap { padding: 14px 16px; font-size: 13px; line-height: 1.45; }
@@ -1712,6 +1715,54 @@
           <figure class="shot-card"><button class="shot-trigger" onclick="openLightbox('assets/social/youtube-thumbnail-dummy-preview.png', 'YouTube Thumbnail — Composite Photomanipulation')"><img src="assets/social/youtube-thumbnail-dummy-preview.png" loading="lazy" alt="YouTube Thumbnail" /></button><figcaption class="shot-cap"><strong>YouTube Thumbnail Composite</strong>Lighting match, separation rim light &amp; crisp curiosity hook.</figcaption></figure>
           <figure class="shot-card"><button class="shot-trigger tall" onclick="openLightbox('assets/dtc/graphic-design-portfolio-showcase.png', 'IP Creative — 12-Panel Social Carousel System')"><img src="assets/dtc/graphic-design-portfolio-showcase.png" loading="lazy" alt="12-Panel Carousels" /></button><figcaption class="shot-cap"><strong>12-Panel Editorial Carousels</strong>Swipe-first slogan hooks &amp; bold yellow-black brand hierarchy.</figcaption></figure>
           <figure class="shot-card"><button class="shot-trigger tall" onclick="openLightbox('assets/social/karya-visual-atm-portfolio.png', 'Karya Visual — Social Creative Direction Board')"><img src="assets/social/karya-visual-atm-portfolio.png" loading="lazy" alt="Karya Visual" /></button><figcaption class="shot-cap"><strong>Karya Visual Direction Board</strong>Typography-led promotional posters &amp; social visual series.</figcaption></figure>
+        </div>
+      </div>
+
+      <!-- PHOTOCRAFT YOUTUBE THUMBNAIL DESIGNER SHOWCASE (4 BOARDS + 20 NICHES) -->
+      <div class="showcase-block" id="photocraft-thumbnails">
+        <div class="showcase-head">
+          <div>
+            <span class="chip-tag chip-crimson">PhotoCraft (.pcraft) &middot; 20 Unique High-CTR Niches + 4 Hero Studies</span>
+            <h3>YouTube Thumbnail Designer Portfolio (PhotoCraft Studio)</h3>
+            <p>Multi-layer <code>.pcraft</code> compositions built with rim-light extraction, ocular contrast, facial emotion grading, and 3-word curiosity hooks across 20 YouTube niches.</p>
+          </div>
+          <div class="seg-pills">
+            <button class="seg-btn active" onclick="filterThumbNiches('all', this)">All 20</button>
+            <button class="seg-btn" onclick="filterThumbNiches('tech', this)">Tech &amp; AI</button>
+            <button class="seg-btn" onclick="filterThumbNiches('creator', this)">Business &amp; Creator</button>
+            <button class="seg-btn" onclick="filterThumbNiches('story', this)">Story &amp; Mystery</button>
+            <button class="seg-btn" onclick="filterThumbNiches('lifestyle', this)">Lifestyle &amp; Craft</button>
+          </div>
+        </div>
+
+        <div class="grid-4" style="margin-bottom:20px;">
+          <figure class="shot-card thumb-card"><button class="shot-trigger" onclick="openLightbox('assets/social/youtube-20-niches-grid.png', 'PhotoCraft 20-Niche YouTube Thumbnail Master Grid')"><img src="assets/social/youtube-20-niches-grid.png" loading="lazy" alt="PhotoCraft 20 Niche Grid" /></button><figcaption class="shot-cap"><strong>20-Niche Master Showcase</strong>Complete 20-card high-CTR library in PhotoCraft.</figcaption></figure>
+          <figure class="shot-card thumb-card"><button class="shot-trigger" onclick="openLightbox('assets/social/youtube-4niche-showcase.png', 'High-CTR 4-Niche Strategic Thumbnail Study')"><img src="assets/social/youtube-4niche-showcase.png" loading="lazy" alt="4 Niche High CTR Showcase" /></button><figcaption class="shot-cap"><strong>4-Niche High-CTR Study</strong>NEXT LEVEL, DON'T BUY IT, HIDDEN TRUTH &amp; VS split.</figcaption></figure>
+          <figure class="shot-card thumb-card"><button class="shot-trigger wide" onclick="openLightbox('assets/social/youtube-ai-security.png', 'AI Security 5-Phase Roadmap Thumbnail (PhotoCraft)')"><img src="assets/social/youtube-ai-security.png" loading="lazy" alt="AI Security Start Here" /></button><figcaption class="shot-cap"><strong>AI Security — START HERE</strong>Roadmap graphic overlay &amp; desk depth compositing.</figcaption></figure>
+          <figure class="shot-card thumb-card"><button class="shot-trigger wide" onclick="openLightbox('assets/social/youtube-next-level.png', 'NEXT LEVEL 3-Step System Thumbnail (PhotoCraft)')"><img src="assets/social/youtube-next-level.png" loading="lazy" alt="Next Level 3-Step System" /></button><figcaption class="shot-cap"><strong>NEXT LEVEL — 10X Result</strong>Dual-tone glowing headline &amp; hand-drawn notebook curve.</figcaption></figure>
+        </div>
+
+        <div class="grid-4" id="thumb-20-grid">
+          <figure class="shot-card thumb-card" data-tniche="creator"><button class="shot-trigger wide" onclick="openLightbox('assets/social/thumbs/01_gaming.webp', '01 · Gaming — I BROKE THE GAME!')"><img src="assets/social/thumbs/01_gaming.webp" loading="lazy" alt="01 Gaming" /></button><figcaption class="shot-cap"><strong>01. I BROKE THE GAME!</strong>Gaming &middot; Neon Magenta/Cyan Rim</figcaption></figure>
+          <figure class="shot-card thumb-card" data-tniche="lifestyle"><button class="shot-trigger wide" onclick="openLightbox('assets/social/thumbs/02_fitness.webp', '02 · Fitness — ZERO TO BEAST.')"><img src="assets/social/thumbs/02_fitness.webp" loading="lazy" alt="02 Fitness" /></button><figcaption class="shot-cap"><strong>02. ZERO TO BEAST.</strong>Fitness &middot; High-Contrast Sweat Grit</figcaption></figure>
+          <figure class="shot-card thumb-card" data-tniche="lifestyle"><button class="shot-trigger wide" onclick="openLightbox('assets/social/thumbs/03_cooking.webp', '03 · Culinary — 10X FLAVOR!')"><img src="assets/social/thumbs/03_cooking.webp" loading="lazy" alt="03 Culinary" /></button><figcaption class="shot-cap"><strong>03. 10X FLAVOR!</strong>Culinary &middot; Flame Sear &amp; Warm Grade</figcaption></figure>
+          <figure class="shot-card thumb-card" data-tniche="lifestyle"><button class="shot-trigger wide" onclick="openLightbox('assets/social/thumbs/04_supercar.webp', '04 · Automotive — WORTH $300K?')"><img src="assets/social/thumbs/04_supercar.webp" loading="lazy" alt="04 Supercar" /></button><figcaption class="shot-cap"><strong>04. WORTH $300K?</strong>Automotive &middot; Dark Studio Supercar</figcaption></figure>
+          <figure class="shot-card thumb-card" data-tniche="tech"><button class="shot-trigger wide" onclick="openLightbox('assets/social/thumbs/05_coding.webp', '05 · Software & Tech — SHIP AI FASTER.')"><img src="assets/social/thumbs/05_coding.webp" loading="lazy" alt="05 Coding" /></button><figcaption class="shot-cap"><strong>05. SHIP AI FASTER.</strong>Dev &amp; Tech &middot; Code Glow Split</figcaption></figure>
+          <figure class="shot-card thumb-card" data-tniche="creator"><button class="shot-trigger wide" onclick="openLightbox('assets/social/thumbs/06_podcast.webp', '06 · Podcast — NOBODY TALKS THIS')"><img src="assets/social/thumbs/06_podcast.webp" loading="lazy" alt="06 Podcast" /></button><figcaption class="shot-cap"><strong>06. NOBODY TALKS THIS</strong>Podcast &middot; Studio Mic &amp; Tension</figcaption></figure>
+          <figure class="shot-card thumb-card" data-tniche="story"><button class="shot-trigger wide" onclick="openLightbox('assets/social/thumbs/07_travel.webp', '07 · Travel & Adventure — EDGE OF NOWHERE')"><img src="assets/social/thumbs/07_travel.webp" loading="lazy" alt="07 Travel" /></button><figcaption class="shot-cap"><strong>07. EDGE OF NOWHERE</strong>Travel &middot; Cliffside Horizon</figcaption></figure>
+          <figure class="shot-card thumb-card" data-tniche="creator"><button class="shot-trigger wide" onclick="openLightbox('assets/social/thumbs/08_realestate.webp', '08 · Luxury Real Estate — $12.5M DREAM HOME')"><img src="assets/social/thumbs/08_realestate.webp" loading="lazy" alt="08 Real Estate" /></button><figcaption class="shot-cap"><strong>08. $12.5M DREAM HOME</strong>Real Estate &middot; Twilight Villa</figcaption></figure>
+          <figure class="shot-card thumb-card" data-tniche="creator"><button class="shot-trigger wide" onclick="openLightbox('assets/social/thumbs/09_crypto.webp', '09 · Trading & Finance — NEXT BREAKOUT')"><img src="assets/social/thumbs/09_crypto.webp" loading="lazy" alt="09 Finance" /></button><figcaption class="shot-cap"><strong>09. NEXT BREAKOUT</strong>Trading &middot; Emerald Chart Signal</figcaption></figure>
+          <figure class="shot-card thumb-card" data-tniche="story"><button class="shot-trigger wide" onclick="openLightbox('assets/social/thumbs/10_horror.webp', '10 · Mystery & Horror — DO NOT ENTER.')"><img src="assets/social/thumbs/10_horror.webp" loading="lazy" alt="10 Horror" /></button><figcaption class="shot-cap"><strong>10. DO NOT ENTER.</strong>Mystery &middot; Corridor Silhouette</figcaption></figure>
+          <figure class="shot-card thumb-card" data-tniche="creator"><button class="shot-trigger wide" onclick="openLightbox('assets/social/thumbs/11_camera.webp', '11 · Filmmaking — CINEMA ON BUDGET')"><img src="assets/social/thumbs/11_camera.webp" loading="lazy" alt="11 Filmmaking" /></button><figcaption class="shot-cap"><strong>11. CINEMA ON BUDGET</strong>Filmmaking &middot; Anamorphic Flare</figcaption></figure>
+          <figure class="shot-card thumb-card" data-tniche="lifestyle"><button class="shot-trigger wide" onclick="openLightbox('assets/social/thumbs/12_music.webp', '12 · Music Production — INSTANT HIT SOUND')"><img src="assets/social/thumbs/12_music.webp" loading="lazy" alt="12 Music" /></button><figcaption class="shot-cap"><strong>12. INSTANT HIT SOUND</strong>Audio &middot; Studio Console Neon</figcaption></figure>
+          <figure class="shot-card thumb-card" data-tniche="tech"><button class="shot-trigger wide" onclick="openLightbox('assets/social/thumbs/13_science.webp', '13 · Space & Science — WE FOUND A SIGNAL')"><img src="assets/social/thumbs/13_science.webp" loading="lazy" alt="13 Science" /></button><figcaption class="shot-cap"><strong>13. WE FOUND A SIGNAL</strong>Space &middot; Deep Cosmos Rim</figcaption></figure>
+          <figure class="shot-card thumb-card" data-tniche="creator"><button class="shot-trigger wide" onclick="openLightbox('assets/social/thumbs/14_minimal.webp', '14 · Productivity & Design — WORK LESS.')"><img src="assets/social/thumbs/14_minimal.webp" loading="lazy" alt="14 Minimal" /></button><figcaption class="shot-cap"><strong>14. WORK LESS.</strong>Minimalist &middot; Calm Daylight</figcaption></figure>
+          <figure class="shot-card thumb-card" data-tniche="creator"><button class="shot-trigger wide" onclick="openLightbox('assets/social/thumbs/15_business.webp', '15 · Entrepreneurship — $0 TO $100K/MO')"><img src="assets/social/thumbs/15_business.webp" loading="lazy" alt="15 Business" /></button><figcaption class="shot-cap"><strong>15. $0 TO $100K/MO</strong>Founder Story &middot; Dramatic Keylight</figcaption></figure>
+          <figure class="shot-card thumb-card" data-tniche="story"><button class="shot-trigger wide" onclick="openLightbox('assets/social/thumbs/16_history.webp', '16 · History Essay — HOW ROME COLLAPSED')"><img src="assets/social/thumbs/16_history.webp" loading="lazy" alt="16 History" /></button><figcaption class="shot-cap"><strong>16. HOW ROME COLLAPSED</strong>History &middot; Classical Bust + Ember</figcaption></figure>
+          <figure class="shot-card thumb-card" data-tniche="tech"><button class="shot-trigger wide" onclick="openLightbox('assets/social/thumbs/17_gadget.webp', '17 · Tech Review — THE REAL VERDICT.')"><img src="assets/social/thumbs/17_gadget.webp" loading="lazy" alt="17 Gadget" /></button><figcaption class="shot-cap"><strong>17. THE REAL VERDICT.</strong>Tech Review &middot; Honest Test</figcaption></figure>
+          <figure class="shot-card thumb-card" data-tniche="lifestyle"><button class="shot-trigger wide" onclick="openLightbox('assets/social/thumbs/18_health.webp', '18 · Health & Science — STOP DOING THIS')"><img src="assets/social/thumbs/18_health.webp" loading="lazy" alt="18 Health" /></button><figcaption class="shot-cap"><strong>18. STOP DOING THIS</strong>Medical &middot; Clean Lab Authority</figcaption></figure>
+          <figure class="shot-card thumb-card" data-tniche="lifestyle"><button class="shot-trigger wide" onclick="openLightbox('assets/social/thumbs/19_craft.webp', '19 · DIY & Maker — BUILT IN 1 NIGHT')"><img src="assets/social/thumbs/19_craft.webp" loading="lazy" alt="19 Craft" /></button><figcaption class="shot-cap"><strong>19. BUILT IN 1 NIGHT</strong>Workshop &middot; Tungsten Spark</figcaption></figure>
+          <figure class="shot-card thumb-card" data-tniche="tech"><button class="shot-trigger wide" onclick="openLightbox('assets/social/thumbs/20_ai_future.webp', '20 · AI & Robotics — AI JUST CHANGED.')"><img src="assets/social/thumbs/20_ai_future.webp" loading="lazy" alt="20 AI Future" /></button><figcaption class="shot-cap"><strong>20. AI JUST CHANGED.</strong>Robotics &middot; Cyber Rim Lighting</figcaption></figure>
         </div>
       </div>
 
@@ -2562,6 +2613,23 @@ GET https://brand.media/feed/?category=daily-digest
       card.style.transform = 'perspective(900px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-6px)';
     }
     function resetTilt(card) { card.style.transform = ''; }
+
+    function filterThumbNiches(tag, btn) {
+      btn.parentElement.querySelectorAll('.seg-btn').forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      var visIdx = 0;
+      document.querySelectorAll('#thumb-20-grid .shot-card').forEach(function(card) {
+        var match = (tag === 'all' || card.getAttribute('data-tniche') === tag);
+        card.style.display = match ? 'flex' : 'none';
+        if (match && !reducedMotion) {
+          card.style.animation = 'none';
+          card.offsetHeight;
+          card.style.animation = 'showcaseEnter 0.42s cubic-bezier(0.22,1,0.36,1) both';
+          card.style.animationDelay = (visIdx * 32) + 'ms';
+          visIdx++;
+        }
+      });
+    }
 
     function openLightbox(src, title) {
       document.getElementById('lb-img').src = src;
