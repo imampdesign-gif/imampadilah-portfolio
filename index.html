@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Imam Padilah — Email Designer, Brand Architect & DTC Creative</title>
-  <meta name="description" content="Portfolio of Imam Padilah: High-converting Klaviyo HTML emails, STRATA 8-phase brand identity & 23 illustrations, KOVA hardware UI, Shopify PDP & Meta Ads, YouTube thumbnails, Notion OS, Excel BI, Blender 3D icons, and offline software." />
+  <meta name="description" content="Portfolio of Imam Padilah: Klaviyo HTML emails, STRATA 8-phase brand identity & 23 illustrations, KOVA hardware UI, Shopify PDP & Meta Ads, YouTube thumbnails, Notion OS, Excel BI, Blender 3D icons, and offline software." />
   <link rel="icon" href="data:," />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -49,11 +49,11 @@
       overflow-x: clip;
     }
 
-    .section-block, .deck-band, .encore-band { scroll-margin-top: 132px; }
-
     img { display: block; max-width: 100%; }
     a { color: inherit; }
     button { font-family: inherit; }
+
+    .section-block, .deck-band, .encore-band { scroll-margin-top: 132px; }
 
     /* Scroll progress line */
     .scroll-bar {
@@ -65,7 +65,7 @@
       background: linear-gradient(90deg, var(--crimson), var(--crimson-bright));
       transform-origin: left center;
       transform: scaleX(0);
-      z-index: 90;
+      z-index: 95;
       pointer-events: none;
     }
 
@@ -75,18 +75,31 @@
       top: 0;
       left: 0;
       right: 0;
-      z-index: 80;
-      height: 68px;
-      padding: 0 40px;
+      z-index: 90;
+      height: 66px;
+      padding: 0 36px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: rgba(13, 14, 18, 0.82);
+      background: rgba(13, 14, 18, 0.78);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--line-dark);
-      transition: background 0.3s ease;
+      transition: background 0.35s ease, color 0.35s ease, border-color 0.35s ease;
     }
+
+    .topbar.on-paper {
+      background: rgba(244, 242, 236, 0.88);
+      border-bottom-color: var(--line-light);
+      color: var(--ink-light);
+    }
+
+    .topbar.on-paper .brand-lockup,
+    .topbar.on-paper .nav-link.active,
+    .topbar.on-paper .nav-link:hover { color: var(--ink-light); }
+    .topbar.on-paper .nav-link { color: var(--muted-light); }
+    .topbar.on-paper .circle-btn { background: var(--paper-alt); border-color: var(--line-light); color: var(--ink-light); }
+    .topbar.on-paper .circle-btn.crimson { background: var(--crimson); color: #FFFFFF; border-color: transparent; }
 
     .brand-lockup {
       display: inline-flex;
@@ -110,13 +123,13 @@
     .nav-center {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 22px;
     }
 
     .nav-link {
       text-decoration: none;
-      font-size: 11.5px;
-      font-weight: 600;
+      font-size: 11px;
+      font-weight: 700;
       letter-spacing: 0.09em;
       text-transform: uppercase;
       color: var(--muted-dark);
@@ -125,15 +138,11 @@
 
     .nav-link:hover, .nav-link.active { color: var(--ink-dark); }
 
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
 
     .circle-btn {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 999px;
       border: 1px solid var(--line-dark);
       background: var(--carbon);
@@ -144,41 +153,48 @@
       font-size: 11px;
       font-weight: 700;
       text-decoration: none;
-      transition: transform 0.2s var(--ease-out), border-color 0.2s ease, background 0.2s ease;
+      transition: transform 0.2s var(--ease-out), border-color 0.2s ease;
     }
 
-    .circle-btn:hover {
-      transform: translateY(-2px);
-      border-color: var(--crimson-bright);
-    }
+    .circle-btn:hover { transform: translateY(-2px); border-color: var(--crimson-bright); }
+    .circle-btn.crimson { background: var(--crimson); color: #FFFFFF; border-color: transparent; padding: 0 14px; width: auto; }
 
-    .circle-btn.light {
-      background: var(--ink-dark);
-      color: var(--ink-light);
-      border-color: transparent;
-      padding: 0 14px;
-      width: auto;
-      gap: 6px;
-    }
-
-    .circle-btn.crimson {
-      background: var(--crimson);
-      color: #FFFFFF;
-      border-color: transparent;
-      padding: 0 14px;
-      width: auto;
-    }
-
-    /* BAND 01 — DARK POSTER HERO (PIN 1110981801858164785) */
-    .poster-hero {
+    /* =====================================================================
+       5-ACT PINNED SCROLL CINEMA STAGE (EXACT PIN 1110981801858164785 CHOREOGRAPHY)
+       ===================================================================== */
+    .cinema-reel {
       position: relative;
-      min-height: 820px;
-      padding: 96px 48px 88px;
+      height: 460vh;
       background: var(--obsidian);
+    }
+
+    .cinema-viewport {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      width: 100%;
       overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      background: var(--obsidian);
+      isolation: isolate;
+    }
+
+    /* Crosshair & Orbit Concentric Blueprint Grid */
+    .cinema-crosshair-h {
+      position: absolute;
+      left: 0; right: 0; top: 50%;
+      height: 1px;
+      background: var(--line-dark);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .cinema-crosshair-v {
+      position: absolute;
+      top: 0; bottom: 0; left: 50%;
+      width: 1px;
+      background: var(--line-dark);
+      pointer-events: none;
+      z-index: 1;
     }
 
     .orbit-ring {
@@ -189,528 +205,623 @@
       border-radius: 999px;
       border: 1px solid var(--line-dark);
       pointer-events: none;
-      transition: transform 0.25s ease-out;
+      z-index: 2;
+      will-change: transform;
     }
 
-    .orbit-ring.outer { width: 760px; height: 760px; }
-    .orbit-ring.inner { width: 510px; height: 510px; }
+    .orbit-ring.outer { width: min(760px, 86vw); height: min(760px, 86vw); }
+    .orbit-ring.inner { width: min(500px, 58vw); height: min(500px, 58vw); }
 
-    .hero-top-meta {
-      position: relative;
-      z-index: 4;
+    /* Persistent Morphing Hero Elements (Act 1 -> Act 2) */
+    .c-hero-header {
+      position: absolute;
+      top: 84px;
+      left: 44px;
+      right: 44px;
+      z-index: 10;
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      align-items: center;
       flex-wrap: wrap;
+      gap: 12px;
+      will-change: transform, opacity;
     }
 
-    .micro-pills {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .micro-pills { display: flex; gap: 8px; flex-wrap: wrap; }
 
     .micro-pill {
       padding: 5px 12px;
       border-radius: 999px;
       background: var(--carbon);
       border: 1px solid var(--line-dark);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      color: var(--muted-dark);
-    }
-
-    .hero-stamp {
-      font-size: 11px;
-      font-weight: 600;
+      font-size: 10.5px;
+      font-weight: 700;
       letter-spacing: 0.08em;
       color: var(--muted-dark);
-      text-transform: uppercase;
     }
 
-    .hero-billing {
-      position: relative;
-      z-index: 4;
-      margin-top: 22px;
+    .c-billing-row {
+      position: absolute;
+      top: 136px;
+      left: 60px;
+      right: 60px;
+      z-index: 10;
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-      align-items: center;
       text-align: center;
+      gap: 12px;
+      will-change: transform, opacity;
     }
 
-    .hero-billing span {
+    .c-billing-row span {
       font-family: var(--display);
       font-size: 22px;
       letter-spacing: 0.06em;
       color: var(--ink-dark);
     }
 
-    .hero-center-stage {
-      position: relative;
-      min-height: 460px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 12px 0;
-    }
-
-    .hero-crest-num {
+    .c-crest {
       position: absolute;
-      top: -18px;
       left: 50%;
+      top: 158px;
       transform: translateX(-50%);
       font-family: var(--display);
       font-size: 46px;
       letter-spacing: 0.08em;
       color: var(--ink-dark);
-      z-index: 3;
-      animation: heroFadeUp 0.7s var(--ease-out) both;
+      z-index: 11;
+      will-change: transform, opacity;
     }
 
-    .crimson-sun {
+    .c-crimson-sun {
       position: absolute;
       left: 50%;
       top: 50%;
-      width: 356px;
-      height: 356px;
+      width: 340px;
+      height: 340px;
+      margin-left: -170px;
+      margin-top: -195px;
       border-radius: 999px;
       background: var(--crimson);
-      transform: translate(-50%, -52%);
-      z-index: 1;
-      animation: sunPop 0.85s var(--ease-out) both;
+      z-index: 4;
+      will-change: transform, opacity;
+      box-shadow: 0 24px 64px rgba(184, 29, 45, 0.35);
     }
 
-    .hero-wordmark-bg {
-      position: relative;
-      z-index: 2;
+    .c-wordmark {
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      transform: translate(-50%, -62%);
       margin: 0;
       font-family: var(--display);
-      font-size: clamp(72px, 13.5vw, 196px);
-      line-height: 0.9;
+      font-size: clamp(72px, 13.5vw, 198px);
+      line-height: 0.88;
       letter-spacing: 0.015em;
       color: var(--ink-dark);
-      text-align: center;
-      user-select: none;
       white-space: nowrap;
-      transform: translateY(-38px);
-      animation: heroFadeUp 0.75s 0.08s var(--ease-out) both;
+      z-index: 6;
+      user-select: none;
+      will-change: transform, opacity;
     }
 
-    .hero-cutout-wrap {
+    .c-portrait {
       position: absolute;
       left: 50%;
-      bottom: -88px;
-      transform: translateX(-50%);
-      z-index: 4;
-      width: min(440px, 78vw);
+      bottom: 6vh;
+      width: min(410px, 76vw);
+      margin-left: calc(min(410px, 76vw) / -2);
+      z-index: 14;
       pointer-events: none;
-      animation: cutoutRise 0.9s 0.14s var(--ease-out) both;
+      will-change: transform, opacity;
     }
 
-    .hero-cutout-wrap img {
+    .c-portrait img {
       width: 100%;
       height: auto;
-      filter: drop-shadow(0 28px 44px rgba(0, 0, 0, 0.7));
+      filter: drop-shadow(0 28px 44px rgba(0, 0, 0, 0.72));
     }
 
-    .bracket-tag {
+    .c-hero-bottom {
       position: absolute;
-      right: 12px;
-      top: 50%;
-      transform: translateY(-50%) rotate(90deg);
-      font-family: var(--mono);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted-dark);
-      z-index: 4;
-    }
-
-    .hero-bottom-meta {
-      position: relative;
-      z-index: 5;
+      left: 44px;
+      right: 44px;
+      bottom: 108px;
+      z-index: 15;
       display: flex;
-      align-items: flex-end;
       justify-content: space-between;
-      gap: 24px;
-      margin-top: 24px;
+      align-items: flex-end;
+      gap: 20px;
+      will-change: transform, opacity;
     }
 
-    .hero-story {
-      max-width: 340px;
-    }
+    .c-hero-story { max-width: 320px; }
+    .c-hero-story .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.09em; color: var(--crimson-bright); margin-bottom: 5px; }
+    .c-hero-story p { margin: 0; font-size: 13.5px; line-height: 1.48; color: var(--muted-dark); }
 
-    .hero-story .eyebrow {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.09em;
-      color: var(--crimson-bright);
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-
-    .hero-story p {
-      margin: 0;
-      font-size: 14px;
-      line-height: 1.5;
-      color: var(--muted-dark);
-    }
-
-    .hero-cta-cluster {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .pill-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 12px 22px;
-      border-radius: 999px;
-      border: 1px solid var(--line-dark);
-      background: var(--carbon);
-      color: var(--ink-dark);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      text-decoration: none;
-      cursor: pointer;
-      transition: transform 0.2s var(--ease-out), background 0.2s ease, border-color 0.2s ease;
-    }
-
-    .pill-cta:hover {
-      transform: translateY(-2px);
-      border-color: var(--crimson-bright);
-    }
-
-    .pill-cta.primary {
-      background: var(--crimson);
-      border-color: transparent;
-      color: #FFFFFF;
-    }
-
-    .disc-badge {
-      width: 60px;
-      height: 60px;
-      border-radius: 999px;
+    /* Perforated Filmstrip Ticker Ribbon (Sweeps up during Act 1 -> Act 2!) */
+    .c-filmstrip {
+      position: absolute;
+      left: -6%;
+      right: -6%;
+      bottom: 24px;
+      z-index: 16;
       background: var(--crimson);
       color: #FFFFFF;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      font-family: var(--display);
-      font-size: 20px;
-      line-height: 1;
-      text-decoration: none;
-      box-shadow: 0 12px 28px rgba(184, 29, 45, 0.4);
-      transition: transform 0.25s var(--ease-out);
-    }
-
-    .disc-badge:hover { transform: scale(1.06) rotate(-6deg); }
-
-    /* Diagonal Kinetic Ticker Ribbon */
-    .ticker-outer {
-      position: relative;
-      z-index: 6;
+      transform: rotate(-2.2deg);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65);
+      border-top: 2px dashed rgba(13, 14, 18, 0.72);
+      border-bottom: 2px dashed rgba(13, 14, 18, 0.72);
+      padding: 8px 0;
       overflow: hidden;
-      padding: 24px 0 36px;
-      margin-top: -36px;
-      background: transparent;
-      pointer-events: auto;
-    }
-
-    .ticker-band {
-      position: relative;
-      background: var(--crimson);
-      color: #FFFFFF;
-      padding: 11px 0;
-      margin: 0 -24px;
-      transform: rotate(-2deg);
-      overflow: hidden;
-      border-top: 1px solid rgba(255, 255, 255, 0.16);
-      border-bottom: 1px solid rgba(0, 0, 0, 0.35);
-      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+      will-change: transform, opacity;
     }
 
     .ticker-track {
       display: flex;
       width: max-content;
-      animation: tickerLoop 28s linear infinite;
+      animation: tickerLoop 24s linear infinite;
     }
-
-    .ticker-band:hover .ticker-track { animation-play-state: paused; }
 
     .ticker-item {
       font-family: var(--display);
       font-size: 24px;
       letter-spacing: 0.08em;
       white-space: nowrap;
-      padding-right: 28px;
+      padding-right: 32px;
     }
 
-    /* BAND 02 — TRIO METRIC DIALS & INTERACTIVE FANNED DECK */
-    .deck-band {
-      position: relative;
-      padding: 96px 48px 92px;
-      background: var(--obsidian);
-      overflow: hidden;
+    /* ACT 02 ELEMENTS: 3 METRIC DIALS + DEALT FANNED STACK */
+    .c-act2-meta-left {
+      position: absolute;
+      left: 52px;
+      top: 150px;
+      z-index: 12;
+      max-width: 260px;
+      will-change: transform, opacity;
     }
 
-    .deck-top-grid {
-      position: relative;
-      z-index: 4;
-      max-width: 1320px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 280px 1fr 300px;
-      gap: 24px;
-      align-items: center;
+    .c-act2-meta-right {
+      position: absolute;
+      right: 52px;
+      top: 150px;
+      z-index: 12;
+      max-width: 290px;
+      text-align: right;
+      will-change: transform, opacity;
     }
 
-    .deck-meta-eyebrow {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.09em;
-      color: var(--muted-dark);
-      text-transform: uppercase;
-    }
-
-    .deck-meta-title {
-      font-family: var(--display);
-      font-size: 28px;
-      letter-spacing: 0.04em;
-      color: var(--ink-dark);
-      margin: 6px 0 8px;
-    }
-
-    .dials-cluster {
+    .c-dials-stage {
+      position: absolute;
+      left: 50%;
+      top: 108px;
+      transform: translateX(-50%);
+      z-index: 13;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 0;
+      will-change: transform, opacity;
     }
 
     .metric-dial {
-      width: 146px;
-      height: 146px;
+      width: 138px;
+      height: 138px;
       border-radius: 999px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      transition: transform 0.35s var(--ease-out);
+      will-change: transform;
     }
 
-    .metric-dial:hover { transform: translateY(-6px) scale(1.03); }
+    .metric-dial.paper { background: var(--paper); color: var(--ink-light); margin-right: -14px; }
+    .metric-dial.crimson { width: 156px; height: 156px; background: var(--crimson); color: #fff; z-index: 2; box-shadow: 0 18px 40px rgba(184, 29, 45, 0.45); }
+    .metric-dial.carbon { background: var(--carbon); color: var(--ink-dark); border: 1px solid var(--line-dark); margin-left: -14px; }
+    .metric-dial .d-lbl { font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; opacity: 0.85; }
+    .metric-dial .d-val { font-family: var(--display); font-size: 52px; line-height: 0.94; margin-top: 2px; }
 
-    .metric-dial.paper {
-      background: var(--paper);
-      color: var(--ink-light);
-      margin-right: -14px;
-      z-index: 1;
-    }
-
-    .metric-dial.crimson {
-      width: 168px;
-      height: 168px;
-      background: var(--crimson);
-      color: #FFFFFF;
-      z-index: 3;
-      box-shadow: 0 20px 44px rgba(184, 29, 45, 0.4);
-    }
-
-    .metric-dial.carbon {
-      background: var(--carbon);
-      color: var(--ink-dark);
-      border: 1px solid var(--line-dark);
-      margin-left: -14px;
-      z-index: 1;
-    }
-
-    .metric-dial .d-lbl {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      opacity: 0.85;
-    }
-
-    .metric-dial .d-val {
-      font-family: var(--display);
-      font-size: 56px;
-      line-height: 0.95;
-      margin-top: 2px;
-    }
-
-    .deck-quote {
-      font-size: 15px;
-      line-height: 1.55;
-      color: var(--muted-dark);
-      text-align: right;
-      margin: 0;
-    }
-
-    /* Interactive Fanned Deck */
-    .fanned-stage {
-      position: relative;
-      z-index: 4;
-      max-width: 1100px;
-      height: 360px;
-      margin: 56px auto 0;
+    .c-deck-stage {
+      position: absolute;
+      left: 50%;
+      top: 296px;
+      width: min(980px, 92vw);
+      height: 330px;
+      transform: translateX(-50%);
+      z-index: 15;
       display: flex;
       align-items: center;
       justify-content: center;
+      will-change: transform, opacity;
     }
 
     .fan-card {
       position: absolute;
-      width: min(410px, 82vw);
+      width: min(390px, 80vw);
       background: var(--carbon);
       border: 1px solid var(--line-dark);
       border-radius: 14px;
       overflow: hidden;
       cursor: pointer;
-      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.55);
-      transition: transform 0.55s var(--ease-out), opacity 0.4s ease, border-color 0.25s ease, z-index 0s;
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.6);
+      transition: border-color 0.25s ease;
+      will-change: transform, opacity;
     }
 
-    .fan-card img {
-      width: 100%;
-      height: 235px;
-      object-fit: cover;
-    }
-
+    .fan-card img { width: 100%; height: 222px; object-fit: cover; }
     .fan-card-cap {
-      padding: 12px 16px;
+      padding: 11px 15px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(13, 14, 18, 0.92);
+      background: rgba(13, 14, 18, 0.94);
       border-top: 1px solid var(--line-dark);
     }
-
-    .fan-card-cap strong { font-size: 14px; color: var(--ink-dark); }
+    .fan-card-cap strong { font-size: 13.5px; color: var(--ink-dark); }
     .fan-card-cap span { font-size: 11px; font-weight: 700; color: var(--crimson-bright); letter-spacing: 0.06em; }
 
-    .fan-card[data-pos="center"] { transform: translateX(0) translateY(-10px) rotate(0deg) scale(1.04); z-index: 5; border-color: var(--crimson-bright); }
-    .fan-card[data-pos="left"] { transform: translateX(-230px) translateY(16px) rotate(-10deg) scale(0.92); z-index: 3; opacity: 0.88; }
-    .fan-card[data-pos="right"] { transform: translateX(230px) translateY(16px) rotate(10deg) scale(0.92); z-index: 3; opacity: 0.88; }
-    .fan-card[data-pos="center"]:hover { transform: translateX(0) translateY(-16px) rotate(0deg) scale(1.06); }
-
-    .deck-controls {
-      position: relative;
-      z-index: 6;
-      max-width: 1320px;
-      margin: 12px auto 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .round-arrow {
-      width: 52px;
-      height: 52px;
-      border-radius: 999px;
-      border: 1px solid var(--line-dark);
-      font-size: 18px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.2s var(--ease-out);
-    }
-
-    .round-arrow.crimson { background: var(--crimson); color: #FFFFFF; border-color: transparent; }
-    .round-arrow.paper { background: var(--paper); color: var(--ink-light); border-color: transparent; }
-    .round-arrow:hover { transform: scale(1.08); }
-
-    /* BAND 03 — PAPER TYPOGRAPHIC SCRUB TRANSITION */
-    .scrub-band {
+    /* =====================================================================
+       RISING CURVED WHITE PAPER CURTAIN (ACT 3 -> ACT 4 -> ACT 5)
+       ===================================================================== */
+    .c-paper-curtain {
+      position: absolute;
+      inset: 0;
+      z-index: 22;
       background: var(--paper);
       color: var(--ink-light);
-      padding: 68px 48px 44px;
-      border-top: 1px solid var(--line-light);
-      overflow: hidden;
-    }
-
-    .scrub-inner { max-width: 1320px; margin: 0 auto; }
-
-    .scrub-top-tag {
-      text-align: right;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.09em;
-      color: var(--crimson);
-      text-transform: uppercase;
-      margin-bottom: 12px;
-    }
-
-    .scrub-words-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
+      border-top-left-radius: 44px;
+      border-top-right-radius: 44px;
+      box-shadow: 0 -24px 64px rgba(0, 0, 0, 0.55);
+      overflow: visible;
       will-change: transform;
     }
 
-    .scrub-word {
-      font-family: var(--display);
-      font-size: clamp(56px, 11vw, 152px);
-      line-height: 0.88;
-      color: var(--ink-light);
-      transition: transform 0.08s linear;
+    .c-curtain-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      border-top-left-radius: 44px;
+      border-top-right-radius: 44px;
     }
 
-    .scrub-by {
+    .c-paper-crosshair-h {
+      position: absolute;
+      left: 0; right: 0; top: 50%;
+      height: 1px;
+      background: var(--line-light);
+      pointer-events: none;
+    }
+
+    .c-paper-crosshair-v {
+      position: absolute;
+      top: 0; bottom: 0; left: 50%;
+      width: 1px;
+      background: var(--line-light);
+      pointer-events: none;
+    }
+
+    .c-paper-orbit {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: min(620px, 84vw);
+      height: min(620px, 84vw);
+      transform: translate(-50%, -50%);
+      border-radius: 999px;
+      border: 1px solid var(--line-light);
+      pointer-events: none;
+    }
+
+    /* Circular seam buttons straddling the rising curtain top border (Exact Pin 1110981801858164785!) */
+    .seam-arrow {
+      position: absolute;
+      top: -26px;
+      width: 54px;
+      height: 54px;
+      border-radius: 999px;
+      border: none;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 30;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+      transition: transform 0.2s var(--ease-out);
+    }
+
+    .seam-arrow:hover { transform: scale(1.1); }
+    .seam-arrow.left { left: 52px; background: var(--crimson); color: #FFFFFF; }
+    .seam-arrow.right { right: 52px; background: #FFFFFF; color: var(--ink-light); border: 1px solid var(--line-light); }
+
+    /* Act 3 Typography Scrub Row inside Curtain */
+    .c-act3-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 84px 48px 40px;
+      z-index: 6;
+      will-change: transform, opacity;
+    }
+
+    .c-split-row {
+      width: 100%;
+      max-width: 1280px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .c-split-word {
       font-family: var(--display);
-      font-size: clamp(28px, 4vw, 52px);
+      font-size: clamp(64px, 12.5vw, 174px);
+      line-height: 0.88;
+      color: var(--ink-light);
+      will-change: transform;
+    }
+
+    .c-split-by {
+      font-family: var(--display);
+      font-size: clamp(28px, 4.5vw, 56px);
       color: var(--muted-light);
     }
 
-    .swiss-ticks {
-      margin: 22px 0 26px;
-      padding: 12px 0;
+    .c-ticks-row {
+      width: 100%;
+      max-width: 1280px;
+      margin: 18px 0 20px;
+      padding: 10px 0;
       border-top: 1px solid var(--line-light);
       border-bottom: 1px solid var(--line-light);
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
       font-size: 11.5px;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
+      will-change: transform, opacity;
     }
 
-    .swiss-ticks .mid { color: var(--crimson); }
-
-    .scrub-lead {
-      text-align: center;
+    .c-act3-sub {
       font-size: 20px;
-      font-weight: 600;
-      max-width: 760px;
-      margin: 0 auto;
-      line-height: 1.4;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      text-align: center;
+      color: var(--ink-light);
+      max-width: 680px;
+      margin: 0;
+    }
+
+    .c-mini-badges-row {
+      width: 100%;
+      max-width: 1280px;
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .mini-stack { display: flex; align-items: center; }
+    .mini-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 2px solid var(--paper);
+      background: var(--obsidian);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: -8px;
+    }
+    .mini-dot.red { background: var(--crimson); }
+
+    .spin-seal {
+      width: 68px;
+      height: 68px;
+      border-radius: 999px;
+      background: var(--obsidian);
+      color: #FFFFFF;
+      border: 3px solid var(--crimson);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--display);
+      font-size: 19px;
+      line-height: 0.95;
+      will-change: transform;
+    }
+
+    /* Act 4 Center Interactive Phone Card + Flanking Parallax Thumbnails */
+    .c-act4-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 76px 40px 24px;
+      pointer-events: none;
+      will-change: opacity;
+    }
+
+    .c-act4-side {
+      position: absolute;
+      top: 132px;
+      width: 260px;
+      will-change: transform, opacity;
+    }
+    .c-act4-side.left { left: 56px; text-align: left; }
+    .c-act4-side.right { right: 56px; text-align: right; }
+
+    .c-phone-card {
+      position: relative;
+      width: min(332px, 84vw);
+      background: var(--obsidian);
+      color: var(--ink-dark);
+      border-radius: 22px;
+      padding: 18px 16px;
+      border: 1px solid var(--line-dark);
+      box-shadow: 0 32px 72px rgba(13, 14, 18, 0.34);
+      pointer-events: auto;
+      z-index: 12;
+      will-change: transform, opacity;
+    }
+
+    .c-phone-crest {
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      background: var(--crimson);
+      color: #FFFFFF;
+      font-family: var(--display);
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 18px rgba(184, 29, 45, 0.45);
+    }
+
+    .c-phone-screen {
+      width: 100%;
+      height: 256px;
+      border-radius: 12px;
+      background: var(--carbon);
+      overflow: hidden;
+      margin: 10px 0 12px;
+    }
+
+    .c-phone-screen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: opacity 0.25s ease;
+    }
+
+    .c-flank-card {
+      position: absolute;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line-light);
+      background: var(--obsidian);
+      box-shadow: 0 22px 46px rgba(13, 14, 18, 0.25);
+      pointer-events: auto;
+      cursor: pointer;
+      will-change: transform, opacity;
+    }
+
+    .c-flank-card img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Act 5 Light Editorial Encore Layer inside Paper Curtain */
+    .c-act5-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding-top: 72px;
+      pointer-events: none;
+      will-change: opacity;
+    }
+
+    .c-encore-title {
+      margin: 0;
+      font-family: var(--display);
+      font-size: clamp(64px, 12vw, 174px);
+      line-height: 0.9;
+      color: var(--ink-light);
+      text-align: center;
+      will-change: transform, opacity;
+    }
+
+    .c-encore-subrow {
+      width: min(980px, 90vw);
+      display: flex;
+      justify-content: space-between;
+      margin-top: 12px;
+      font-family: var(--display);
+      font-size: 24px;
+      letter-spacing: 0.05em;
       color: var(--ink-light);
     }
 
-    /* STICKY ARCHIVE FILTER BAR */
+    .c-encore-cutout {
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      width: min(350px, 70vw);
+      transform: translateX(-50%);
+      z-index: 12;
+      will-change: transform, opacity;
+    }
+
+    .c-encore-cutout img { width: 100%; height: auto; }
+
+    /* Floating Act Rail Navigation on Right */
+    .act-rail {
+      position: fixed;
+      right: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 85;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: rgba(13, 14, 18, 0.72);
+      backdrop-filter: blur(10px);
+      padding: 8px 6px;
+      border-radius: 999px;
+      border: 1px solid var(--line-dark);
+      transition: opacity 0.25s ease;
+    }
+
+    .act-rail.hide-rail { opacity: 0; pointer-events: none; }
+
+    .act-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--muted-dark);
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .act-dot.active { background: var(--crimson); color: #FFFFFF; }
+
+    /* =====================================================================
+       COMPLETE PORTFOLIO ARCHIVE BELOW THE CINEMA REEL (ALL BUILT PROJECTS)
+       ===================================================================== */
     .archive-nav-wrap {
       position: sticky;
-      top: 68px;
-      z-index: 60;
-      background: rgba(244, 242, 236, 0.92);
+      top: 66px;
+      z-index: 65;
+      background: rgba(244, 242, 236, 0.94);
       backdrop-filter: blur(12px);
-      border-top: 1px solid var(--line-light);
+      border-top: 2px solid var(--crimson);
       border-bottom: 1px solid var(--line-light);
-      padding: 12px 48px;
+      padding: 12px 44px;
     }
 
     .archive-nav-inner {
@@ -723,12 +834,7 @@
       flex-wrap: wrap;
     }
 
-    .filter-track {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .filter-track { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .filter-pill {
       padding: 8px 14px;
@@ -743,39 +849,12 @@
     }
 
     .filter-pill:hover { border-color: var(--crimson); }
+    .filter-pill.active { background: var(--crimson); border-color: var(--crimson); color: #FFFFFF; }
+    #filter-status { font-size: 12px; font-weight: 600; color: var(--muted-light); }
 
-    .filter-pill.active {
-      background: var(--crimson);
-      border-color: var(--crimson);
-      color: #FFFFFF;
-    }
-
-    #filter-status {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted-light);
-    }
-
-    /* PORTFOLIO SECTIONS — ALTERNATING PAPER & OBSIDIAN BANDS */
-    .band-paper {
-      background: var(--paper);
-      color: var(--ink-light);
-      padding: 68px 48px;
-      border-bottom: 1px solid var(--line-light);
-    }
-
-    .band-obsidian {
-      background: var(--obsidian);
-      color: var(--ink-dark);
-      padding: 72px 48px;
-      border-bottom: 1px solid var(--line-dark);
-    }
-
-    .band-inner {
-      max-width: 1320px;
-      margin: 0 auto;
-    }
-
+    .band-paper { background: var(--paper); color: var(--ink-light); padding: 68px 44px; border-bottom: 1px solid var(--line-light); }
+    .band-obsidian { background: var(--obsidian); color: var(--ink-dark); padding: 72px 44px; border-bottom: 1px solid var(--line-dark); }
+    .band-inner { max-width: 1320px; margin: 0 auto; }
     .section-block.hidden { display: none; }
 
     .sec-head {
@@ -787,48 +866,54 @@
       padding-bottom: 18px;
       margin-bottom: 28px;
     }
-
     .band-paper .sec-head { border-bottom: 1px solid var(--line-light); }
     .band-obsidian .sec-head { border-bottom: 1px solid var(--line-dark); }
 
-    .sec-eyebrow {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: var(--crimson);
-      display: block;
-      margin-bottom: 6px;
-    }
-
+    .sec-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--crimson); display: block; margin-bottom: 6px; }
     .band-obsidian .sec-eyebrow { color: var(--crimson-bright); }
-
-    .sec-head h2 {
-      margin: 0;
-      font-family: var(--display);
-      font-size: clamp(36px, 4.5vw, 56px);
-      line-height: 0.95;
-      letter-spacing: 0.015em;
-    }
-
-    .sec-sub {
-      margin: 8px 0 0;
-      max-width: 66ch;
-      font-size: 15px;
-      line-height: 1.5;
-    }
-
+    .sec-head h2 { margin: 0; font-family: var(--display); font-size: clamp(36px, 4.5vw, 56px); line-height: 0.95; letter-spacing: 0.015em; }
+    .sec-sub { margin: 8px 0 0; max-width: 66ch; font-size: 15px; line-height: 1.5; }
     .band-paper .sec-sub { color: var(--muted-light); }
     .band-obsidian .sec-sub { color: var(--muted-dark); }
 
-    /* Shared UI Controls & Badges */
-    .seg-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
+    .pill-cta {
+      display: inline-flex;
       align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--line-dark);
+      background: var(--carbon);
+      color: var(--ink-dark);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease-out), border-color 0.2s ease;
+    }
+    .pill-cta:hover { transform: translateY(-2px); border-color: var(--crimson-bright); }
+    .pill-cta.primary { background: var(--crimson); border-color: transparent; color: #FFFFFF; }
+
+    .disc-badge {
+      width: 58px;
+      height: 58px;
+      border-radius: 999px;
+      background: var(--crimson);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-family: var(--display);
+      font-size: 19px;
+      line-height: 1;
+      text-decoration: none;
+      box-shadow: 0 12px 26px rgba(184, 29, 45, 0.42);
     }
 
+    .seg-pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .seg-btn {
       padding: 8px 13px;
       border-radius: 6px;
@@ -841,876 +926,179 @@
       text-decoration: none;
       transition: all 0.2s ease;
     }
+    .band-obsidian .seg-btn { border-color: var(--line-dark); background: var(--carbon); color: var(--ink-dark); }
+    .seg-btn.active { background: var(--crimson) !important; border-color: var(--crimson) !important; color: #FFFFFF !important; }
 
-    .band-obsidian .seg-btn {
-      border-color: var(--line-dark);
-      background: var(--carbon);
-      color: var(--ink-dark);
-    }
-
-    .seg-btn.active {
-      background: var(--crimson) !important;
-      border-color: var(--crimson) !important;
-      color: #FFFFFF !important;
-    }
-
-    .chip-tag {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-    }
-
+    .chip-tag { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; }
     .chip-crimson { background: rgba(184, 29, 45, 0.14); color: var(--crimson); }
-    .band-obsidian .chip-crimson { background: rgba(240, 68, 84, 0.16); color: #FF7B87; }
+    .band-obsidian .chip-crimson, .dark-chrome-box .chip-crimson { background: rgba(240, 68, 84, 0.18); color: #FF7B87; }
     .chip-emerald { background: rgba(16, 185, 129, 0.14); color: #047857; }
-    .band-obsidian .chip-emerald { background: rgba(16, 185, 129, 0.18); color: #6EE7B7; }
+    .band-obsidian .chip-emerald, .dark-chrome-box .chip-emerald { background: rgba(16, 185, 129, 0.18); color: #6EE7B7; }
     .chip-neutral { background: var(--paper-alt); color: var(--muted-light); }
     .band-obsidian .chip-neutral { background: var(--elevated); color: var(--muted-dark); }
 
-    /* Grids & Cards */
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
-
     .showcase-block { margin-bottom: 36px; }
     .showcase-block:last-child { margin-bottom: 0; }
-
-    .showcase-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-
-    .showcase-head h3 {
-      margin: 6px 0 4px;
-      font-size: 20px;
-      font-weight: 700;
-    }
-
-    .showcase-head p {
-      margin: 0;
-      font-size: 14px;
-      line-height: 1.5;
-      max-width: 72ch;
-    }
-
+    .showcase-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
+    .showcase-head h3 { margin: 6px 0 4px; font-size: 20px; font-weight: 700; }
+    .showcase-head p { margin: 0; font-size: 14px; line-height: 1.5; max-width: 72ch; }
     .band-paper .showcase-head p { color: var(--muted-light); }
     .band-obsidian .showcase-head p { color: var(--muted-dark); }
 
-    .shot-card {
-      margin: 0;
-      border-radius: 12px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.28s var(--ease-out), border-color 0.2s ease;
-    }
-
-    .band-paper .shot-card {
-      background: var(--paper-alt);
-      border: 1px solid var(--line-light);
-    }
-
-    .band-obsidian .shot-card {
-      background: var(--carbon);
-      border: 1px solid var(--line-dark);
-    }
-
-    .shot-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--crimson);
-    }
-
-    .shot-trigger {
-      padding: 0;
-      border: none;
-      background: var(--obsidian);
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      overflow: hidden;
-      cursor: zoom-in;
-      display: block;
-    }
-
+    .shot-card { margin: 0; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.28s var(--ease-out), border-color 0.2s ease; }
+    .band-paper .shot-card { background: var(--paper-alt); border: 1px solid var(--line-light); }
+    .band-obsidian .shot-card { background: var(--carbon); border: 1px solid var(--line-dark); }
+    .shot-card:hover { transform: translateY(-4px); border-color: var(--crimson); }
+    .shot-trigger { padding: 0; border: none; background: var(--obsidian); width: 100%; aspect-ratio: 4 / 3; overflow: hidden; cursor: zoom-in; display: block; }
     .shot-trigger.square { aspect-ratio: 1 / 1; }
     .shot-trigger.tall { aspect-ratio: 4 / 4.8; }
-
-    .shot-trigger img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
-      transition: transform 0.35s var(--ease-out);
-    }
-
+    .shot-trigger img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform 0.35s var(--ease-out); }
     .shot-card:hover .shot-trigger img { transform: scale(1.03); }
-
-    .shot-cap {
-      padding: 14px 16px;
-      font-size: 13px;
-      line-height: 1.45;
-    }
-
-    .shot-cap strong {
-      display: block;
-      font-size: 14.5px;
-      margin-bottom: 3px;
-    }
-
+    .shot-cap { padding: 14px 16px; font-size: 13px; line-height: 1.45; }
+    .shot-cap strong { display: block; font-size: 14.5px; margin-bottom: 3px; }
     .band-paper .shot-cap { color: var(--muted-light); }
     .band-paper .shot-cap strong { color: var(--ink-light); }
     .band-obsidian .shot-cap { color: var(--muted-dark); }
     .band-obsidian .shot-cap strong { color: var(--ink-dark); }
 
     /* Interactive Email Architecture Lab */
-    .email-workbench {
-      display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
-      gap: 24px;
-      align-items: start;
-    }
-
-    .dark-chrome-box {
-      background: var(--obsidian);
-      color: var(--ink-dark);
-      border: 1px solid var(--line-dark);
-      border-radius: 14px;
-      padding: 18px;
-      box-shadow: 0 20px 44px rgba(13, 14, 18, 0.16);
-    }
-
-    .dark-chrome-box .seg-btn {
-      background: var(--carbon);
-      border-color: var(--line-dark);
-      color: var(--ink-dark);
-    }
-
-    .inbox-preview-bar {
-      background: var(--carbon);
-      border: 1px solid var(--line-dark);
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin: 12px 0;
-    }
-
-    .inbox-row {
-      display: flex;
-      gap: 12px;
-      align-items: center;
-      margin-top: 8px;
-    }
-
-    .inbox-avatar {
-      width: 36px;
-      height: 36px;
-      border-radius: 999px;
-      background: var(--crimson);
-      color: #FFFFFF;
-      font-size: 12px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .iframe-stage {
-      background: #E7E4DA;
-      border-radius: 10px;
-      padding: 14px;
-      min-height: 520px;
-      transition: background 0.25s ease;
-    }
-
+    .email-workbench { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr); gap: 24px; align-items: start; }
+    .dark-chrome-box { background: var(--obsidian); color: var(--ink-dark); border: 1px solid var(--line-dark); border-radius: 14px; padding: 18px; }
+    .dark-chrome-box .seg-btn { background: var(--carbon); border-color: var(--line-dark); color: var(--ink-dark); }
+    .inbox-preview-bar { background: var(--carbon); border: 1px solid var(--line-dark); border-radius: 10px; padding: 12px 14px; margin: 12px 0; }
+    .inbox-row { display: flex; gap: 12px; align-items: center; margin-top: 8px; }
+    .inbox-avatar { width: 36px; height: 36px; border-radius: 999px; background: var(--crimson); color: #fff; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .iframe-stage { background: #E7E4DA; border-radius: 10px; padding: 14px; min-height: 520px; transition: background 0.25s ease; }
     .iframe-stage.dark-sim { background: #0B0D14; }
-
-    .device-bezel {
-      display: flex;
-      justify-content: center;
-      width: 100%;
-    }
-
-    #email-preview {
-      width: 100%;
-      max-width: 620px;
-      height: 510px;
-      border: 0;
-      border-radius: 8px;
-      background: #FFFFFF;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
-      transition: max-width 0.3s var(--ease-out);
-    }
-
-    #email-preview.mobile {
-      max-width: 375px;
-      border: 8px solid #16181F;
-      border-radius: 26px;
-    }
-
+    .device-bezel { display: flex; justify-content: center; width: 100%; }
+    #email-preview { width: 100%; max-width: 620px; height: 510px; border: 0; border-radius: 8px; background: #FFFFFF; transition: max-width 0.3s var(--ease-out); }
+    #email-preview.mobile { max-width: 375px; border: 8px solid #16181F; border-radius: 26px; }
     .anatomy-panel, .code-panel { display: none; }
-    .anatomy-panel.active {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
+    .anatomy-panel.active { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .anatomy-card { background: var(--carbon); border: 1px solid var(--line-dark); border-radius: 10px; padding: 14px; color: var(--ink-dark); }
+    .anatomy-num { display: block; font-family: var(--mono); font-size: 11px; font-weight: 600; color: var(--crimson-bright); margin-bottom: 4px; }
+    .code-panel.active { display: block; background: #0B0C10; color: #E2E8F0; padding: 16px; border-radius: 8px; font-family: var(--mono); font-size: 12px; line-height: 1.55; white-space: pre-wrap; overflow-x: auto; min-height: 360px; }
+    .qa-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .qa-chip { padding: 5px 10px; border-radius: 999px; background: var(--carbon); border: 1px solid var(--line-dark); font-size: 11px; font-weight: 600; color: #A7F3D0; }
 
-    .anatomy-card {
-      background: var(--carbon);
-      border: 1px solid var(--line-dark);
-      border-radius: 10px;
-      padding: 14px;
-      color: var(--ink-dark);
-    }
+    .paper-panel { background: var(--paper-alt); border: 1px solid var(--line-light); border-radius: 14px; padding: 18px; }
+    .ab-compare-box { position: relative; height: 188px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line-light); background: var(--obsidian); color: #FFFFFF; }
+    .ab-layer { position: absolute; inset: 0; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; }
+    .ab-before { background: #EAE6DC; color: var(--ink-light); clip-path: inset(0 calc(100% - var(--split, 50%)) 0 0); }
+    .ab-after { background: linear-gradient(135deg, #16181F, #4A1019); color: #FFFFFF; }
+    .ab-slider-line { position: absolute; top: 0; bottom: 0; left: var(--split, 50%); width: 2px; background: #FFFFFF; }
+    .ab-knob { position: absolute; top: 50%; left: var(--split, 50%); transform: translate(-50%, -50%); width: 30px; height: 30px; border-radius: 999px; background: var(--crimson); color: #fff; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+    .ab-range { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
+    .ab-test-row { width: 100%; text-align: left; padding: 10px 12px; margin-top: 8px; border-radius: 8px; border: 1px solid var(--line-light); background: var(--paper); cursor: pointer; color: var(--ink-light); }
+    .ab-test-row.active { border-color: var(--crimson); background: #FFFFFF; }
+    .swatch-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .swatch-btn { display: inline-flex; align-items: center; gap: 7px; padding: 7px 11px; border-radius: 8px; border: 1px solid var(--line-light); background: var(--paper); color: var(--ink-light); font-family: var(--mono); font-size: 11.5px; font-weight: 600; cursor: pointer; }
+    .swatch-dot { width: 14px; height: 14px; border-radius: 4px; border: 1px solid rgba(0,0,0,0.2); }
 
-    .anatomy-num {
-      display: block;
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--crimson-bright);
-      margin-bottom: 4px;
-    }
-
-    .code-panel.active {
-      display: block;
-      background: #0B0C10;
-      color: #E2E8F0;
-      padding: 16px;
-      border-radius: 8px;
-      font-family: var(--mono);
-      font-size: 12px;
-      line-height: 1.55;
-      white-space: pre-wrap;
-      overflow-x: auto;
-      min-height: 360px;
-    }
-
-    .qa-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .qa-chip {
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: var(--carbon);
-      border: 1px solid var(--line-dark);
-      font-size: 11px;
-      font-weight: 600;
-      color: #A7F3D0;
-    }
-
-    /* A/B Slider + Matrix */
-    .paper-panel {
-      background: var(--paper-alt);
-      border: 1px solid var(--line-light);
-      border-radius: 14px;
-      padding: 18px;
-    }
-
-    .ab-compare-box {
-      position: relative;
-      height: 188px;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid var(--line-light);
-      background: var(--obsidian);
-      color: #FFFFFF;
-    }
-
-    .ab-layer {
-      position: absolute;
-      inset: 0;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .ab-before {
-      background: #EAE6DC;
-      color: var(--ink-light);
-      clip-path: inset(0 calc(100% - var(--split, 50%)) 0 0);
-    }
-
-    .ab-after {
-      background: linear-gradient(135deg, #16181F, #4A1019);
-      color: #FFFFFF;
-    }
-
-    .ab-slider-line {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: var(--split, 50%);
-      width: 2px;
-      background: #FFFFFF;
-      box-shadow: 0 0 12px rgba(0, 0, 0, 0.5);
-    }
-
-    .ab-knob {
-      position: absolute;
-      top: 50%;
-      left: var(--split, 50%);
-      transform: translate(-50%, -50%);
-      width: 30px;
-      height: 30px;
-      border-radius: 999px;
-      background: var(--crimson);
-      color: #FFFFFF;
-      font-size: 12px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      pointer-events: none;
-    }
-
-    .ab-range {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      opacity: 0;
-      cursor: ew-resize;
-      margin: 0;
-    }
-
-    .ab-test-row {
-      width: 100%;
-      text-align: left;
-      padding: 10px 12px;
-      margin-top: 8px;
-      border-radius: 8px;
-      border: 1px solid var(--line-light);
-      background: var(--paper);
-      cursor: pointer;
-      color: var(--ink-light);
-    }
-
-    .ab-test-row.active {
-      border-color: var(--crimson);
-      background: #FFFFFF;
-    }
-
-    .swatch-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .swatch-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 7px 11px;
-      border-radius: 8px;
-      border: 1px solid var(--line-light);
-      background: var(--paper);
-      color: var(--ink-light);
-      font-family: var(--mono);
-      font-size: 11.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .swatch-dot {
-      width: 14px;
-      height: 14px;
-      border-radius: 4px;
-      border: 1px solid rgba(0, 0, 0, 0.2);
-    }
-
-    /* Cross-Channel Kit & Production Ops Console */
-    .campaign-lab-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
-      margin-top: 28px;
-    }
-
-    .channel-mockup-grid {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 12px;
-      margin-top: 12px;
-    }
-
-    .channel-card {
-      background: var(--obsidian);
-      border: 1px solid var(--line-dark);
-      border-radius: 10px;
-      padding: 12px;
-      color: var(--ink-dark);
-    }
-
-    .channel-card img {
-      width: 100%;
-      height: 140px;
-      object-fit: cover;
-      border-radius: 6px;
-    }
-
-    .social-poster {
-      height: 196px;
-      border-radius: 8px;
-      padding: 14px;
-      background-size: cover;
-      background-position: center;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      color: #FFFFFF;
-    }
-
+    /* Cross-Channel & Ops Console */
+    .campaign-lab-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 28px; }
+    .channel-mockup-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 12px; margin-top: 12px; }
+    .channel-card { background: var(--obsidian); border: 1px solid var(--line-dark); border-radius: 10px; padding: 12px; color: var(--ink-dark); }
+    .channel-card img { width: 100%; height: 140px; object-fit: cover; border-radius: 6px; }
+    .social-poster { height: 196px; border-radius: 8px; padding: 14px; background-size: cover; background-position: center; display: flex; flex-direction: column; justify-content: space-between; color: #FFFFFF; }
     .ops-panel { display: none; margin-top: 12px; }
     .ops-panel.active { display: block; }
-
-    .ops-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 8px;
-      background: var(--obsidian);
-      border: 1px solid var(--line-dark);
-      margin-bottom: 8px;
-      font-size: 13px;
-    }
-
-    .subject-tester input {
-      width: 100%;
-      margin-top: 6px;
-      padding: 8px 10px;
-      border-radius: 6px;
-      border: 1px solid var(--line-dark);
-      background: var(--carbon);
-      color: var(--ink-dark);
-      font-size: 12.5px;
-    }
-
-    .qa-check-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 0;
-      font-size: 12.5px;
-      border-bottom: 1px solid var(--line-dark);
-    }
-
-    .pipeline-steps {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .pipe-btn {
-      padding: 10px;
-      border-radius: 8px;
-      border: 1px solid var(--line-dark);
-      background: var(--obsidian);
-      color: var(--ink-dark);
-      text-align: left;
-      cursor: pointer;
-    }
-
+    .ops-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px; background: var(--obsidian); border: 1px solid var(--line-dark); margin-bottom: 8px; font-size: 13px; }
+    .subject-tester input { width: 100%; margin-top: 6px; padding: 8px 10px; border-radius: 6px; border: 1px solid var(--line-dark); background: var(--carbon); color: var(--ink-dark); font-size: 12.5px; }
+    .qa-check-item { display: flex; align-items: center; gap: 8px; padding: 7px 0; font-size: 12.5px; border-bottom: 1px solid var(--line-dark); }
+    .pipeline-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+    .pipe-btn { padding: 10px; border-radius: 8px; border: 1px solid var(--line-dark); background: var(--obsidian); color: var(--ink-dark); text-align: left; cursor: pointer; }
     .pipe-btn.active { border-color: var(--crimson-bright); background: #261217; }
+    .pipe-code { background: #090A0D; border: 1px solid var(--line-dark); border-radius: 8px; padding: 12px; font-family: var(--mono); font-size: 11.5px; line-height: 1.5; color: #D1FAE5; white-space: pre-wrap; }
 
-    .pipe-code {
-      background: #090A0D;
-      border: 1px solid var(--line-dark);
-      border-radius: 8px;
-      padding: 12px;
-      font-family: var(--mono);
-      font-size: 11.5px;
-      line-height: 1.5;
-      color: #D1FAE5;
-      white-space: pre-wrap;
-    }
-
-    /* Notion Table & Excel Simulator */
-    .notion-layout, .excel-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
-      gap: 20px;
-      align-items: start;
-    }
-
-    .table-scroll {
-      overflow-x: auto;
-      border: 1px solid var(--line-light);
-      border-radius: 12px;
-      background: #FFFFFF;
-    }
-
-    .notion-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13.5px;
-      color: var(--ink-light);
-    }
-
-    .notion-table th {
-      text-align: left;
-      padding: 12px 14px;
-      background: var(--paper-alt);
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted-light);
-      border-bottom: 1px solid var(--line-light);
-    }
-
-    .notion-table td {
-      padding: 12px 14px;
-      border-bottom: 1px solid var(--line-light);
-    }
-
-    .notion-table code {
-      font-family: var(--mono);
-      font-size: 11.5px;
-      background: var(--paper-alt);
-      padding: 3px 6px;
-      border-radius: 4px;
-    }
-
-    .gumroad-pill {
-      display: inline-block;
-      padding: 5px 10px;
-      border-radius: 6px;
-      background: var(--obsidian);
-      color: #FFFFFF;
-      font-size: 11.5px;
-      font-weight: 700;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-
+    /* Notion & Excel */
+    .notion-layout, .excel-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr); gap: 20px; align-items: start; }
+    .table-scroll { overflow-x: auto; border: 1px solid var(--line-light); border-radius: 12px; background: #FFFFFF; }
+    .notion-table { width: 100%; border-collapse: collapse; font-size: 13.5px; color: var(--ink-light); }
+    .notion-table th { text-align: left; padding: 12px 14px; background: var(--paper-alt); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-light); border-bottom: 1px solid var(--line-light); }
+    .notion-table td { padding: 12px 14px; border-bottom: 1px solid var(--line-light); }
+    .notion-table code { font-family: var(--mono); font-size: 11.5px; background: var(--paper-alt); padding: 3px 6px; border-radius: 4px; }
+    .gumroad-pill { display: inline-block; padding: 5px 10px; border-radius: 6px; background: var(--obsidian); color: #FFFFFF; font-size: 11.5px; font-weight: 700; text-decoration: none; white-space: nowrap; }
     .gumroad-pill:hover { background: var(--crimson); }
-
-    .notion-calc, .sim-box {
-      background: var(--obsidian);
-      color: var(--ink-dark);
-      border: 1px solid var(--line-dark);
-      border-radius: 14px;
-      padding: 20px;
-    }
-
-    .calc-input-row {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin: 14px 0;
-    }
-
-    .calc-field label {
-      display: block;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--muted-dark);
-      margin-bottom: 4px;
-    }
-
-    .calc-field input {
-      width: 100%;
-      padding: 8px 10px;
-      border-radius: 6px;
-      border: 1px solid var(--line-dark);
-      background: var(--carbon);
-      color: var(--ink-dark);
-      font-weight: 600;
-    }
-
-    .bento-card {
-      background: var(--carbon);
-      border: 1px solid var(--line-dark);
-      border-radius: 12px;
-      padding: 18px;
-      margin-bottom: 12px;
-    }
-
-    .band-paper .bento-card {
-      background: #FFFFFF;
-      border-color: var(--line-light);
-      color: var(--ink-light);
-    }
-
+    .notion-calc, .sim-box { background: var(--obsidian); color: var(--ink-dark); border: 1px solid var(--line-dark); border-radius: 14px; padding: 20px; }
+    .calc-input-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 14px 0; }
+    .calc-field label { display: block; font-size: 11px; font-weight: 600; color: var(--muted-dark); margin-bottom: 4px; }
+    .calc-field input { width: 100%; padding: 8px 10px; border-radius: 6px; border: 1px solid var(--line-dark); background: var(--carbon); color: var(--ink-dark); font-weight: 600; }
+    .bento-card { background: var(--carbon); border: 1px solid var(--line-dark); border-radius: 12px; padding: 18px; margin-bottom: 12px; }
+    .band-paper .bento-card { background: #FFFFFF; border-color: var(--line-light); color: var(--ink-light); }
     .sim-bar-row { margin-top: 12px; }
-    .sim-track {
-      width: 100%;
-      height: 10px;
-      border-radius: 999px;
-      background: var(--carbon);
-      margin-top: 5px;
-      overflow: hidden;
-    }
-    .sim-fill {
-      height: 100%;
-      width: 100%;
-      transform-origin: left center;
-      transition: transform 0.25s var(--ease-out);
-    }
+    .sim-track { width: 100%; height: 10px; border-radius: 999px; background: var(--carbon); margin-top: 5px; overflow: hidden; }
+    .sim-fill { height: 100%; width: 100%; transform-origin: left center; transition: transform 0.25s var(--ease-out); }
 
-    /* Blender 3D Tilt & Offline Apps */
-    .tilt-card {
-      background: var(--carbon);
-      border: 1px solid var(--line-dark);
-      border-radius: 12px;
-      padding: 14px;
-      cursor: pointer;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
+    .tilt-card { background: var(--carbon); border: 1px solid var(--line-dark); border-radius: 12px; padding: 14px; cursor: pointer; transition: transform 0.2s ease, border-color 0.2s ease; }
     .tilt-card:hover { border-color: var(--crimson-bright); }
-    .tilt-card img {
-      width: 100%;
-      height: 184px;
-      object-fit: cover;
-      border-radius: 8px;
-      margin-bottom: 10px;
-    }
+    .tilt-card img { width: 100%; height: 184px; object-fit: cover; border-radius: 8px; margin-bottom: 10px; }
 
-    /* BAND 06 — LIGHT EDITORIAL ENCORE & DARK FOOTER */
-    .encore-band {
-      position: relative;
-      padding: 84px 48px 0;
-      background: var(--paper);
-      color: var(--ink-light);
-      overflow: hidden;
-      text-align: center;
-    }
-
-    .encore-ring {
-      position: absolute;
-      left: 50%;
-      top: 56px;
-      transform: translateX(-50%);
-      width: 520px;
-      height: 520px;
-      border-radius: 999px;
-      border: 1px solid var(--line-light);
-      pointer-events: none;
-    }
-
-    .encore-eyebrow {
-      position: relative;
-      z-index: 2;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      color: var(--crimson);
-      text-transform: uppercase;
-    }
-
-    .encore-display {
-      position: relative;
-      z-index: 2;
-      margin: 8px 0 0;
-      font-family: var(--display);
-      font-size: clamp(64px, 12vw, 176px);
-      line-height: 0.9;
-      color: var(--ink-light);
-    }
-
-    .encore-stage {
-      position: relative;
-      z-index: 3;
-      max-width: 1220px;
-      margin: -24px auto 0;
-      display: grid;
-      grid-template-columns: 1fr 320px 1fr;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .encore-stat {
-      font-family: var(--display);
-      font-size: 24px;
-      letter-spacing: 0.05em;
-      color: var(--ink-light);
-    }
-
-    .encore-cutout {
-      width: 320px;
-      margin: 0 auto -8px;
-    }
-
-    .dark-footer {
-      position: relative;
-      z-index: 5;
-      background: var(--obsidian);
-      color: var(--ink-dark);
-      padding: 28px 48px;
-      border-top: 1px solid var(--line-dark);
-    }
-
-    .dark-footer-inner {
-      max-width: 1320px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      font-size: 12px;
-      font-weight: 600;
-    }
-
+    /* Footer */
+    .dark-footer { background: var(--obsidian); color: var(--ink-dark); padding: 36px 44px; border-top: 1px solid var(--line-dark); }
+    .dark-footer-inner { max-width: 1320px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; font-size: 12px; font-weight: 600; }
     .footer-links a { text-decoration: none; color: var(--ink-dark); }
     .footer-links a:hover { color: var(--crimson-bright); }
 
     /* Lightbox & Toast */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 120;
-      background: rgba(9, 10, 13, 0.88);
-      backdrop-filter: blur(8px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-    }
-
+    .lightbox { position: fixed; inset: 0; z-index: 120; background: rgba(9, 10, 13, 0.88); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 24px; }
     .lightbox.open { display: flex; }
-
-    .lightbox-panel {
-      max-width: 1080px;
-      width: 100%;
-      max-height: 92vh;
-      background: var(--carbon);
-      border: 1px solid var(--line-dark);
-      border-radius: 14px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .lightbox-panel img {
-      max-height: 76vh;
-      width: 100%;
-      object-fit: contain;
-      border-radius: 8px;
-      background: var(--obsidian);
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      z-index: 130;
-      background: var(--crimson);
-      color: #FFFFFF;
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 700;
-      opacity: 0;
-      transform: translateY(12px);
-      transition: opacity 0.25s ease, transform 0.25s ease;
-      pointer-events: none;
-    }
-
+    .lightbox-panel { max-width: 1080px; width: 100%; max-height: 92vh; background: var(--carbon); border: 1px solid var(--line-dark); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+    .lightbox-panel img { max-height: 76vh; width: 100%; object-fit: contain; border-radius: 8px; background: var(--obsidian); }
+    .toast { position: fixed; bottom: 24px; right: 24px; z-index: 130; background: var(--crimson); color: #fff; padding: 10px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 700; opacity: 0; transform: translateY(12px); transition: opacity 0.25s ease, transform 0.25s ease; pointer-events: none; }
     .toast.show { opacity: 1; transform: translateY(0); }
 
-    /* Animations & Reveal */
-    .js-ready .reveal {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out);
-    }
-
-    .js-ready .reveal.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @keyframes sunPop {
-      from { opacity: 0; transform: translate(-50%, -52%) scale(0.55); }
-      to { opacity: 1; transform: translate(-50%, -52%) scale(1); }
-    }
-
-    @keyframes heroFadeUp {
-      from { opacity: 0; transform: translateY(-10px); }
-      to { opacity: 1; transform: translateY(-38px); }
-    }
-
-    @keyframes cutoutRise {
-      from { opacity: 0; transform: translate(-50%, 64px); }
-      to { opacity: 1; transform: translate(-50%, 0); }
-    }
+    .js-ready .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out); }
+    .js-ready .reveal.is-visible { opacity: 1; transform: translateY(0); }
 
     @keyframes tickerLoop {
       from { transform: translateX(0); }
       to { transform: translateX(-50%); }
     }
 
-    /* Responsive Breakpoints (Tablet & Mobile 390px) */
+    /* Responsive Breakpoints */
     @media (max-width: 1040px) {
       .nav-center { display: none; }
-      .deck-top-grid, .email-workbench, .campaign-lab-grid, .notion-layout, .excel-grid {
-        grid-template-columns: 1fr;
-      }
-      .deck-quote { text-align: left; }
+      .email-workbench, .campaign-lab-grid, .notion-layout, .excel-grid { grid-template-columns: 1fr; }
       .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .fan-card[data-pos="left"] { transform: translateX(-110px) translateY(14px) rotate(-8deg) scale(0.84); }
-      .fan-card[data-pos="right"] { transform: translateX(110px) translateY(14px) rotate(8deg) scale(0.84); }
-      .encore-stage { grid-template-columns: 1fr; }
+      .c-act2-meta-left, .c-act2-meta-right, .c-act4-side { display: none; }
     }
 
     @media (max-width: 640px) {
-      .topbar { padding: 0 18px; }
-      .poster-hero, .deck-band, .scrub-band, .band-paper, .band-obsidian, .encore-band, .dark-footer, .archive-nav-wrap {
-        padding-left: 18px;
-        padding-right: 18px;
-      }
-      .poster-hero { min-height: 600px; padding-top: 84px; padding-bottom: 56px; }
-      .hero-billing { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 14px; }
-      .hero-billing span { font-size: 15px; }
-      .hero-center-stage { min-height: 310px; margin-top: 22px; }
-      .hero-crest-num { top: -8px; font-size: 32px; }
-      .crimson-sun { width: 204px; height: 204px; }
-      .hero-wordmark-bg { font-size: 62px; transform: translateY(-68px); }
-      .hero-cutout-wrap { width: 244px; bottom: -44px; }
-      .bracket-tag, .hero-story { display: none; }
-      .hero-bottom-meta { justify-content: center; margin-top: 12px; }
-      .metric-dial { width: 106px; height: 106px; }
-      .metric-dial.crimson { width: 124px; height: 124px; }
-      .metric-dial .d-val { font-size: 40px; }
-      .fanned-stage { height: 270px; }
-      .fan-card img { height: 170px; }
-      .fan-card[data-pos="left"] { transform: translateX(-46px) translateY(12px) rotate(-7deg) scale(0.82); }
-      .fan-card[data-pos="right"] { transform: translateX(46px) translateY(12px) rotate(7deg) scale(0.82); }
-      .grid-2, .grid-3, .grid-4, .channel-mockup-grid, .anatomy-panel.active, .pipeline-steps {
-        grid-template-columns: 1fr;
-      }
-      .encore-cutout { width: 240px; }
+      .topbar { padding: 0 16px; }
+      .cinema-reel { height: 340vh; }
+      .c-hero-header { left: 16px; right: 16px; top: 72px; gap: 6px; }
+      .micro-pill { font-size: 9.5px; padding: 4px 9px; }
+      .c-billing-row { left: 16px; right: 16px; top: 156px; grid-template-columns: repeat(2, 1fr); gap: 4px; }
+      .c-billing-row span { font-size: 13.5px; }
+      .c-crest { top: 204px; font-size: 26px; }
+      .c-crimson-sun { width: 204px; height: 204px; margin-left: -102px; margin-top: -112px; }
+      .c-wordmark { font-size: 62px; top: 44%; }
+      .c-portrait { width: 230px; margin-left: -115px; bottom: 86px; }
+      .c-hero-bottom { left: 16px; right: 16px; bottom: 82px; justify-content: center; }
+      .c-hero-story { display: none; }
+      .metric-dial { width: 102px; height: 102px; }
+      .metric-dial.crimson { width: 118px; height: 118px; }
+      .metric-dial .d-val { font-size: 38px; }
+      .c-deck-stage { top: 274px; height: 250px; }
+      .fan-card img { height: 165px; }
+      .seam-arrow.left { left: 16px; }
+      .seam-arrow.right { right: 16px; }
+      .c-act3-layer { padding: 76px 18px 24px; }
+      .c-split-word { font-size: 58px; }
+      .c-ticks-row { font-size: 10px; flex-wrap: wrap; gap: 6px; }
+      .c-flank-card { display: none; }
+      .act-rail { display: none; }
+      .archive-nav-wrap, .band-paper, .band-obsidian, .dark-footer { padding-left: 16px; padding-right: 16px; }
+      .grid-2, .grid-3, .grid-4, .channel-mockup-grid, .anatomy-panel.active, .pipeline-steps { grid-template-columns: 1fr; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
       html { scroll-behavior: auto; }
     }
   </style>
@@ -1719,18 +1107,19 @@
   <div class="scroll-bar" id="scroll-bar"></div>
 
   <!-- STICKY NAVIGATION BAR -->
-  <header class="topbar">
+  <header class="topbar" id="topbar">
     <a class="brand-lockup" href="#top" aria-label="Imam Padilah Home">
       <span>IMAM+</span><span class="brand-sq" aria-hidden="true"></span><span>PADILAH</span>
     </a>
 
     <nav class="nav-center" aria-label="Primary sections">
-      <a class="nav-link active" href="#deck-showcase">Selected Work</a>
-      <a class="nav-link" href="#email-work">Email Lab</a>
+      <a class="nav-link active" href="#top">Showcase Reel</a>
+      <a class="nav-link" href="#email-work">Email Lab (6)</a>
       <a class="nav-link" href="#dtc-work">DTC &amp; Shopify</a>
       <a class="nav-link" href="#brand-ui-work">STRATA &amp; KOVA</a>
-      <a class="nav-link" href="#social-work">Social &amp; Ads</a>
-      <a class="nav-link" href="#notion-work">Systems &amp; Apps</a>
+      <a class="nav-link" href="#social-work">Ads &amp; YouTube</a>
+      <a class="nav-link" href="#notion-work">Notion &amp; Excel</a>
+      <a class="nav-link" href="#icon-work">3D &amp; Apps</a>
     </nav>
 
     <div class="nav-actions">
@@ -1740,139 +1129,204 @@
     </div>
   </header>
 
-  <!-- BAND 01: DARK POSTER HERO -->
-  <section class="poster-hero" id="top">
-    <div class="orbit-ring outer" data-orbit="1"></div>
-    <div class="orbit-ring inner" data-orbit="-1"></div>
-
-    <div class="hero-top-meta">
-      <div class="micro-pills">
-        <span class="micro-pill">KLAVIYO &amp; HTML EMAIL</span>
-        <span class="micro-pill">BRAND &amp; ILLUSTRATION</span>
-        <span class="micro-pill">SHOPIFY PDP &amp; ADS</span>
-      </div>
-      <div class="hero-stamp">MATARAM &middot; UTC+7 INDONESIA</div>
-    </div>
-
-    <div class="hero-billing" aria-label="Core Disciplines">
-      <span>KLAVIYO 6-FLOWS</span>
-      <span>HTML EMAIL CODE</span>
-      <span>STRATA&reg; &amp; KOVA UI</span>
-      <span>META &amp; PDP ADS</span>
-    </div>
-
-    <div class="hero-center-stage">
-      <div class="hero-crest-num">III</div>
-      <div class="crimson-sun" aria-hidden="true"></div>
-      <h1 class="hero-wordmark-bg">IMAM PADILAH</h1>
-      <div class="bracket-tag">[2026]</div>
-      <div class="hero-cutout-wrap">
-        <img src="assets/imam-portrait-cutout.png" alt="Imam Padilah Studio Cutout Portrait" />
-      </div>
-    </div>
-
-    <div class="hero-bottom-meta">
-      <div class="hero-story">
-        <div class="eyebrow">EMAIL &amp; BRAND ARCHITECTURE</div>
-        <p>Klaviyo retention flows, responsive HTML emails, Shopify PDP creative, and complete multi-phase visual systems.</p>
-      </div>
-      <div class="hero-cta-cluster">
-        <a class="pill-cta" href="#archive-filter">EXPLORE ALL PROJECTS &nearr;</a>
-        <a class="disc-badge" href="#email-work" title="Jump to Live Email Lab">06<br>LAB</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- KINETIC DIAGONAL TICKER RIBBON -->
-  <div class="ticker-outer" aria-hidden="true">
-    <div class="ticker-band">
-      <div class="ticker-track">
-        <span class="ticker-item">&#9670; KLAVIYO FLOWS &#9670; CODED HTML EMAIL &#9670; STRATA&reg; IDENTITY &#9670; KOVA HARDWARE &#9670; PAWKIN DTC &#9670; PUREWELL PDP &#9670; YOUTUBE THUMBNAILS &#9670; NOTION OS &#9670; EXCEL BI &#9670; BLENDER 3D &#9670; OFFLINE APPS</span>
-        <span class="ticker-item">&#9670; KLAVIYO FLOWS &#9670; CODED HTML EMAIL &#9670; STRATA&reg; IDENTITY &#9670; KOVA HARDWARE &#9670; PAWKIN DTC &#9670; PUREWELL PDP &#9670; YOUTUBE THUMBNAILS &#9670; NOTION OS &#9670; EXCEL BI &#9670; BLENDER 3D &#9670; OFFLINE APPS</span>
-      </div>
-    </div>
+  <!-- RIGHT FLOATING SCENE RAIL (DESKTOP) -->
+  <div class="act-rail" id="act-rail" aria-label="Scroll animation scenes">
+    <button class="act-dot active" data-act="0" onclick="jumpToAct(0.0)" title="Act 01 — Dark Poster Hero">01</button>
+    <button class="act-dot" data-act="1" onclick="jumpToAct(0.24)" title="Act 02 — Dials & Flagship Deck">02</button>
+    <button class="act-dot" data-act="2" onclick="jumpToAct(0.50)" title="Act 03 — White Curtain Split">03</button>
+    <button class="act-dot" data-act="3" onclick="jumpToAct(0.75)" title="Act 04 — Email Phone & Parallax">04</button>
+    <button class="act-dot" data-act="4" onclick="jumpToAct(0.96)" title="Act 05 — Light Encore Reveal">05</button>
+    <button class="act-dot" onclick="document.getElementById('archive-filter').scrollIntoView()" title="Skip to Full Project Archive">&darr;</button>
   </div>
 
-  <!-- BAND 02: METRIC DIAL TRIO & FANNED FLAGSHIP DECK -->
-  <section class="deck-band" id="deck-showcase">
-    <div class="orbit-ring outer" data-orbit="0.6"></div>
-    <div class="orbit-ring inner" data-orbit="-0.8"></div>
+  <!-- =====================================================================
+       5-ACT PINNED SCROLL CINEMA STAGE (60FPS RAF LERP ENGINE)
+       ===================================================================== -->
+  <section class="cinema-reel" id="top">
+    <div class="cinema-viewport" id="cinema-viewport">
+      <div class="cinema-crosshair-h"></div>
+      <div class="cinema-crosshair-v"></div>
+      <div class="orbit-ring outer" data-orbit="1"></div>
+      <div class="orbit-ring inner" data-orbit="-1"></div>
 
-    <div class="deck-top-grid reveal">
-      <div>
-        <div class="deck-meta-eyebrow">PRODUCTION ARCHITECTURE</div>
-        <div class="deck-meta-title">STRATA&reg; &middot; PAWKIN &middot; KOVA</div>
-        <span class="chip-tag chip-crimson">600PX / 375PX DARK-MODE QA PASS</span>
+      <!-- ACT 01: DARK POSTER HERO -->
+      <div class="c-hero-header" id="c-hero-header">
+        <div class="micro-pills">
+          <span class="micro-pill">KLAVIYO &amp; HTML EMAIL</span>
+          <span class="micro-pill">BRAND &amp; ILLUSTRATION</span>
+          <span class="micro-pill">SHOPIFY PDP &amp; ADS</span>
+        </div>
+        <span style="font-size:11px; font-weight:700; letter-spacing:0.08em; color:var(--muted-dark);">MATARAM &middot; UTC+7 INDONESIA</span>
       </div>
 
-      <div class="dials-cluster">
-        <div class="metric-dial paper">
+      <div class="c-billing-row" id="c-billing">
+        <span>KLAVIYO 6-FLOWS</span>
+        <span>HTML EMAIL CODE</span>
+        <span>STRATA&reg; &amp; KOVA UI</span>
+        <span>META &amp; PDP ADS</span>
+      </div>
+
+      <div class="c-crest" id="c-crest">III</div>
+      <div class="c-crimson-sun" id="c-sun"></div>
+      <h1 class="c-wordmark" id="c-wordmark">IMAM PADILAH</h1>
+
+      <div class="c-portrait" id="c-portrait">
+        <img src="assets/imam-portrait-cutout.png" alt="Imam Padilah Cutout Portrait" />
+      </div>
+
+      <div class="c-hero-bottom" id="c-hero-bottom">
+        <div class="c-hero-story">
+          <div class="eyebrow">EMAIL &amp; BRAND ARCHITECTURE</div>
+          <p>Scroll down to watch the full cinema reel — then explore every built project in HTML Email, Shopify DTC, STRATA&reg;, KOVA, Notion, Excel &amp; 3D.</p>
+        </div>
+        <div style="display:flex; align-items:center; gap:12px;">
+          <a class="pill-cta" href="#archive-filter">EXPLORE ALL PROJECTS &nearr;</a>
+          <a class="disc-badge" href="#email-work" title="Live Email Lab">06<br>LAB</a>
+        </div>
+      </div>
+
+      <!-- KINETIC FILMSTRIP RIBBON (SWEEPS UP ACROSS FRAME IN ACT 1 -> ACT 2) -->
+      <div class="c-filmstrip" id="c-filmstrip" aria-hidden="true">
+        <div class="ticker-track">
+          <span class="ticker-item">&#9670; KLAVIYO FLOWS &#9670; CODED HTML EMAIL &#9670; STRATA&reg; IDENTITY &#9670; KOVA HARDWARE &#9670; PAWKIN DTC &#9670; PUREWELL PDP &#9670; YOUTUBE THUMBNAILS &#9670; NOTION OS &#9670; EXCEL BI &#9670; BLENDER 3D &#9670; OFFLINE APPS</span>
+          <span class="ticker-item">&#9670; KLAVIYO FLOWS &#9670; CODED HTML EMAIL &#9670; STRATA&reg; IDENTITY &#9670; KOVA HARDWARE &#9670; PAWKIN DTC &#9670; PUREWELL PDP &#9670; YOUTUBE THUMBNAILS &#9670; NOTION OS &#9670; EXCEL BI &#9670; BLENDER 3D &#9670; OFFLINE APPS</span>
+        </div>
+      </div>
+
+      <!-- ACT 02: METRIC DIALS & DEALT FANNED DECK -->
+      <div class="c-act2-meta-left" id="c-act2-left">
+        <div style="font-size:11px; font-weight:700; letter-spacing:0.09em; color:var(--muted-dark);">PRODUCTION ARCHITECTURE</div>
+        <div style="font-family:var(--display); font-size:28px; color:var(--ink-dark); margin:4px 0;">STRATA&reg; &middot; PAWKIN &middot; KOVA</div>
+        <span class="chip-tag chip-crimson">600PX / 375PX DARK-MODE QA</span>
+      </div>
+
+      <div class="c-dials-stage" id="c-dials">
+        <div class="metric-dial paper" id="dial-1">
           <span class="d-lbl">EMAIL LAB</span>
           <span class="d-val">06</span>
         </div>
-        <div class="metric-dial crimson">
+        <div class="metric-dial crimson" id="dial-2">
           <span class="d-lbl">EXPERIENCE</span>
           <span class="d-val">2+ YRS</span>
         </div>
-        <div class="metric-dial carbon">
+        <div class="metric-dial carbon" id="dial-3">
           <span class="d-lbl">ILLUS KIT</span>
           <span class="d-val">23</span>
         </div>
       </div>
 
-      <p class="deck-quote">"Every system engineered from FigCraft &amp; VectorCraft directly into production HTML emails, interactive UI prototypes, and high-ROAS creative."</p>
-    </div>
+      <div class="c-act2-meta-right" id="c-act2-right">
+        <p style="margin:0; font-size:14.5px; line-height:1.5; color:var(--muted-dark);">"Every system crafted from VectorCraft &amp; FigCraft straight into coded HTML emails, live prototypes, and performance ads."</p>
+      </div>
 
-    <div class="fanned-stage reveal" id="fanned-stage">
-      <div class="fan-card" data-pos="left" onclick="focusFanCard(this, '#brand-ui-work')">
-        <img src="assets/strata/00-behance-cover.png" alt="STRATA 8-Phase Brand & 23 Illustration System" />
-        <div class="fan-card-cap">
-          <strong>STRATA&reg; 8-Phase Brand</strong>
-          <span>23 ILLUSTRATIONS &nearr;</span>
+      <div class="c-deck-stage" id="c-deck">
+        <div class="fan-card" id="fan-0" onclick="focusFanCard(0, '#brand-ui-work')">
+          <img src="assets/strata/00-behance-cover.png" alt="STRATA 8-Phase Brand System" />
+          <div class="fan-card-cap"><strong>STRATA&reg; 8-Phase Brand</strong><span>23 ILLUSTRATIONS &nearr;</span></div>
+        </div>
+        <div class="fan-card" id="fan-1" onclick="focusFanCard(1, '#dtc-work')">
+          <img src="assets/dtc/shot-01-overview-1600x1200.png" alt="PAWKIN Klaviyo Email System" />
+          <div class="fan-card-cap"><strong>PAWKIN Klaviyo Flows</strong><span>DTC RETENTION &nearr;</span></div>
+        </div>
+        <div class="fan-card" id="fan-2" onclick="focusFanCard(2, '#brand-ui-work')">
+          <img src="assets/kova/01-kova-brand-system.png" alt="KOVA Hardware Brand & UI" />
+          <div class="fan-card-cap"><strong>KOVA Hardware &amp; UI</strong><span>LIVE PROTOTYPE &nearr;</span></div>
         </div>
       </div>
 
-      <div class="fan-card" data-pos="center" onclick="focusFanCard(this, '#dtc-work')">
-        <img src="assets/dtc/shot-01-overview-1600x1200.png" alt="PAWKIN 6-Flow Klaviyo Email System" />
-        <div class="fan-card-cap">
-          <strong>PAWKIN Klaviyo Flows</strong>
-          <span>DTC EMAIL SYSTEM &nearr;</span>
+      <!-- RISING CURVED WHITE PAPER CURTAIN (ACT 3 -> ACT 4 -> ACT 5) -->
+      <div class="c-paper-curtain" id="c-curtain">
+        <button class="seam-arrow left" type="button" onclick="rotateFanDeck(-1)" title="Cycle Deck / Email Left">&larr;</button>
+        <button class="seam-arrow right" type="button" onclick="rotateFanDeck(1)" title="Cycle Deck / Email Right">&rarr;</button>
+
+        <div class="c-curtain-inner">
+          <div class="c-paper-crosshair-h"></div>
+          <div class="c-paper-crosshair-v"></div>
+          <div class="c-paper-orbit" id="c-paper-orbit"></div>
+
+          <!-- ACT 3: SPLIT TYPOGRAPHY SCRUB -->
+          <div class="c-act3-layer" id="c-act3">
+            <div class="c-split-row">
+              <div class="c-split-word" id="c-word-left">CRAFTED</div>
+              <div class="c-split-by">BY</div>
+              <div class="c-split-word" id="c-word-right">IMAM</div>
+            </div>
+            <div class="c-ticks-row" id="c-ticks">
+              <span>01 &middot; EMAIL LAB</span>
+              <span>02 &middot; DTC SHOPIFY</span>
+              <span style="color:var(--crimson);">STRATA&reg; &middot; KOVA &middot; PAWKIN &middot; PUREWELL</span>
+              <span>03 &middot; ADS</span>
+              <span>04 &middot; SYSTEMS</span>
+            </div>
+            <p class="c-act3-sub">Every system built across Email Architecture, Shopify PDP, Brand Illustration, Social Creative, Notion &amp; Offline Software.</p>
+            <div class="c-mini-badges-row">
+              <div class="mini-stack" id="c-mini-stack">
+                <div class="mini-dot">DL</div>
+                <div class="mini-dot red">PW</div>
+                <div class="mini-dot">ST</div>
+                <div class="mini-dot red">KV</div>
+              </div>
+              <div class="spin-seal" id="c-spin-seal">06<br>LAB</div>
+            </div>
+          </div>
+
+          <!-- ACT 4: PHONE EMAIL SWITCHER + 3D PARALLAX FLANKING PLATES -->
+          <div class="c-act4-layer" id="c-act4">
+            <div class="c-act4-side left" id="c-a4-left">
+              <div style="font-size:11px; font-weight:800; color:var(--crimson); letter-spacing:0.08em;">BRAND &amp; SHOPIFY PDP</div>
+              <p style="font-size:13.5px; color:var(--muted-light); margin:6px 0 0; line-height:1.45;">STRATA&reg; 23 axonometric scenes paired with PUREWELL &amp; PAWKIN high-conversion DTC suites.</p>
+            </div>
+
+            <div class="c-act4-side right" id="c-a4-right">
+              <div style="font-size:11px; font-weight:800; color:var(--crimson); letter-spacing:0.08em;">META ADS &amp; THUMBNAILS</div>
+              <p style="font-size:13.5px; color:var(--muted-light); margin:6px 0 0; line-height:1.45;">1080&times;1080 static A/B ad sets, YouTube relit thumbnails, and 12-slide IG decks.</p>
+            </div>
+
+            <!-- Left Flanking Parallax Plates -->
+            <div class="c-flank-card" id="flank-l1" style="width:230px; height:168px; left:6%; bottom:12%;" onclick="openLightbox('assets/strata/09M-01-full-collection-showcase.png', 'STRATA® 23 Axonometric Illustrations')">
+              <img src="assets/strata/09M-01-full-collection-showcase.png" alt="STRATA 23 Illustrations" />
+            </div>
+            <div class="c-flank-card" id="flank-l2" style="width:230px; height:168px; left:18%; bottom:6%;" onclick="openLightbox('assets/dtc/shot-06-purewell-cpg-ad-pdp-1600x1200.png', 'PUREWELL Shopify PDP & Ad')">
+              <img src="assets/dtc/shot-06-purewell-cpg-ad-pdp-1600x1200.png" alt="PUREWELL PDP" />
+            </div>
+
+            <!-- Center Interactive Email Phone Card -->
+            <div class="c-phone-card" id="c-phone">
+              <div class="c-phone-crest">IP</div>
+              <div style="text-align:center; font-size:10.5px; font-weight:700; letter-spacing:0.08em; color:var(--crimson-bright); margin-top:8px;">INTERACTIVE EMAIL LAB</div>
+              <div style="text-align:center; font-family:var(--display); font-size:38px; line-height:0.95;" id="c-phone-title">SOLA BOTANICALS</div>
+              <div class="c-phone-screen">
+                <img id="c-phone-img" src="assets/dtc/sola-wellness-email-design.png" alt="Live Email Lab Mobile Preview" />
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <button type="button" class="pill-cta" style="padding:8px 12px;" onclick="cyclePhonePreview()">Next Email &harr;</button>
+                <a class="pill-cta primary" style="padding:8px 14px;" href="#email-work">Open Full Lab &darr;</a>
+              </div>
+            </div>
+
+            <!-- Right Flanking Parallax Plates -->
+            <div class="c-flank-card" id="flank-r1" style="width:190px; height:190px; right:16%; bottom:12%;" onclick="openLightbox('assets/dtc/ad-01-hook-1080x1080.png', 'PAWKIN Meta Ad Variant A')">
+              <img src="assets/dtc/ad-01-hook-1080x1080.png" alt="PAWKIN Meta Ad" />
+            </div>
+            <div class="c-flank-card" id="flank-r2" style="width:238px; height:148px; right:5%; bottom:7%;" onclick="openLightbox('assets/social/youtube-thumbnail-dummy-preview.png', 'YouTube Thumbnail Composite')">
+              <img src="assets/social/youtube-thumbnail-dummy-preview.png" alt="YouTube Thumbnail" />
+            </div>
+          </div>
+
+          <!-- ACT 5: CLEAN MINIMAL SWISS CROSSHAIR & PORTRAIT ENCORE -->
+          <div class="c-act5-layer" id="c-act5">
+            <div style="font-size:11px; font-weight:700; letter-spacing:0.1em; color:var(--crimson); margin-bottom:18px;">AVAILABLE FOR ROLES &amp; RETAINERS &middot; ALL WORK BELOW &darr;</div>
+            <h2 class="c-encore-title" id="c-encore-title">IMAM PADILAH</h2>
+            <div class="c-encore-subrow">
+              <span>2+ YEARS EXP &middot; KLAVIYO &amp; BRAND</span>
+              <span>SHOPIFY PDP &middot; NOTION &middot; APPS</span>
+            </div>
+            <div class="c-encore-cutout" id="c-encore-cutout">
+              <img src="assets/imam-portrait-cutout.png" alt="Imam Padilah Encore Portrait" />
+            </div>
+          </div>
         </div>
       </div>
-
-      <div class="fan-card" data-pos="right" onclick="focusFanCard(this, '#brand-ui-work')">
-        <img src="assets/kova/01-kova-brand-system.png" alt="KOVA Hardware Brand & Prototype" />
-        <div class="fan-card-cap">
-          <strong>KOVA Hardware &amp; UI</strong>
-          <span>LIVE PROTOTYPE &nearr;</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="deck-controls">
-      <button class="round-arrow crimson" type="button" onclick="rotateFanDeck(-1)" aria-label="Previous flagship deck card">&larr;</button>
-      <span style="font-size:12px; font-weight:600; letter-spacing:0.08em; color:var(--muted-dark);">CLICK ARROWS TO CYCLE FLAGSHIP DECK</span>
-      <button class="round-arrow paper" type="button" onclick="rotateFanDeck(1)" aria-label="Next flagship deck card">&rarr;</button>
-    </div>
-  </section>
-
-  <!-- BAND 03: PAPER MORPH + HORIZONTAL SCROLL TYPOGRAPHY SCRUB -->
-  <section class="scrub-band" id="scrub-band">
-    <div class="scrub-inner">
-      <div class="scrub-top-tag">COMPLETE PORTFOLIO ARCHIVE &middot; ALL BUILT SYSTEMS</div>
-      <div class="scrub-words-row">
-        <div class="scrub-word" id="scrub-left">CRAFTED</div>
-        <div class="scrub-by">BY</div>
-        <div class="scrub-word" id="scrub-right">IMAM</div>
-      </div>
-      <div class="swiss-ticks">
-        <span>01 &middot; EMAIL LAB (6)</span>
-        <span>02 &middot; PAWKIN &amp; PUREWELL DTC</span>
-        <span class="mid">STRATA&reg; + KOVA + META ADS + THUMBNAILS</span>
-        <span>03 &middot; NOTION &amp; EXCEL</span>
-        <span>04 &middot; 3D &amp; APPS</span>
-      </div>
-      <p class="scrub-lead">Every single project built across Email Design, Shopify Conversion, Brand Systems, Motion/Social Creative, Notion, Excel BI, Blender 3D, and Offline Software.</p>
     </div>
   </section>
 
@@ -1947,31 +1401,11 @@
             </div>
 
             <div class="anatomy-panel" id="anatomy-panel">
-              <div class="anatomy-card">
-                <span class="anatomy-num">01 &middot; INBOX HOOK &amp; PREHEADER</span>
-                <strong>Subject &le; 50c &middot; Preheader &le; 90c</strong>
-                <p style="font-size:12px; color:var(--muted-dark); margin:6px 0 0;">Zero-width spacer prevents body nav text from leaking into Gmail/iOS preview snippets.</p>
-              </div>
-              <div class="anatomy-card">
-                <span class="anatomy-num">02 &middot; MASTHEAD &amp; BYLINE</span>
-                <strong>Editorial Identity + Authority</strong>
-                <p style="font-size:12px; color:var(--muted-dark); margin:6px 0 0;">Typographic header paired with circular avatar &amp; reading-time badge.</p>
-              </div>
-              <div class="anatomy-card">
-                <span class="anatomy-num">03 &middot; 600PX / 375PX FLUID STACK</span>
-                <strong>Table Grid &middot; Georgia / Inter</strong>
-                <p style="font-size:12px; color:var(--muted-dark); margin:6px 0 0;">Dual columns collapse cleanly to 375px full-width single stack without horizontal scroll.</p>
-              </div>
-              <div class="anatomy-card">
-                <span class="anatomy-num">04 &middot; BULLETPROOF 48PX VML CTA</span>
-                <strong>Outlook MSO + WCAG AA Contrast</strong>
-                <p style="font-size:12px; color:var(--muted-dark); margin:6px 0 0;"><code>v:rect</code> guarantees 48px solid pill CTA height across Windows Outlook.</p>
-              </div>
-              <div class="anatomy-card" style="grid-column: span 2;">
-                <span class="anatomy-num">05 &middot; DARK MODE [data-ogsc] &amp; DELIVERABILITY</span>
-                <strong>Under 102 KB &middot; Zero Gmail Clipping</strong>
-                <p style="font-size:12px; color:var(--muted-dark); margin:6px 0 0;">Explicit dark card inversion preserves legibility across Apple Mail &amp; Gmail Dark Mode.</p>
-              </div>
+              <div class="anatomy-card"><span class="anatomy-num">01 &middot; INBOX HOOK</span><strong>Subject &le; 50c &middot; Preheader &le; 90c</strong><p style="font-size:12px; color:var(--muted-dark); margin:6px 0 0;">Zero-width spacer prevents body text leaking into preview snippets.</p></div>
+              <div class="anatomy-card"><span class="anatomy-num">02 &middot; MASTHEAD</span><strong>Editorial Identity + Authority</strong><p style="font-size:12px; color:var(--muted-dark); margin:6px 0 0;">Typographic header paired with circular avatar &amp; reading-time tag.</p></div>
+              <div class="anatomy-card"><span class="anatomy-num">03 &middot; 600PX / 375PX FLUID STACK</span><strong>Table Grid &middot; Georgia / Inter</strong><p style="font-size:12px; color:var(--muted-dark); margin:6px 0 0;">Dual columns collapse cleanly to 375px full-width single stack.</p></div>
+              <div class="anatomy-card"><span class="anatomy-num">04 &middot; BULLETPROOF 48PX VML CTA</span><strong>Outlook MSO + WCAG AA Contrast</strong><p style="font-size:12px; color:var(--muted-dark); margin:6px 0 0;"><code>v:rect</code> guarantees 48px solid pill CTA height in Windows Outlook.</p></div>
+              <div class="anatomy-card" style="grid-column: span 2;"><span class="anatomy-num">05 &middot; DARK MODE [data-ogsc]</span><strong>Under 102 KB &middot; Zero Gmail Clipping</strong><p style="font-size:12px; color:var(--muted-dark); margin:6px 0 0;">Explicit dark card inversion preserves legibility across Apple Mail &amp; Gmail Dark Mode.</p></div>
             </div>
 
             <div class="code-panel" id="code-panel"></div>
@@ -2021,24 +1455,15 @@
               <span class="chip-tag chip-emerald">Iterable 10/10/80</span>
             </div>
             <button class="ab-test-row active" onclick="selectAbRow(0, this)">
-              <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:700;">
-                <span>Test #1 &middot; Daily News Digest</span>
-                <span style="color:#047857;">+24% Open Lift</span>
-              </div>
+              <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:700;"><span>Test #1 &middot; Daily News Digest</span><span style="color:#047857;">+24% Open Lift</span></div>
               <div style="font-size:11.5px; color:var(--muted-light); margin-top:3px;">Winner: "3 Stories Reshaping Civic Culture Today"</div>
             </button>
             <button class="ab-test-row" onclick="selectAbRow(1, this)">
-              <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:700;">
-                <span>Test #2 &middot; Table &amp; Culture</span>
-                <span style="color:#047857;">+31% CTR Lift</span>
-              </div>
+              <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:700;"><span>Test #2 &middot; Table &amp; Culture</span><span style="color:#047857;">+31% CTR Lift</span></div>
               <div style="font-size:11.5px; color:var(--muted-light); margin-top:3px;">Sensory ingredients in preheader outperformed generic intro.</div>
             </button>
             <button class="ab-test-row" onclick="selectAbRow(2, this)">
-              <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:700;">
-                <span>Test #3 &middot; Fundraising &amp; Gala RSVP</span>
-                <span style="color:#047857;">+41% Conversion</span>
-              </div>
+              <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:700;"><span>Test #3 &middot; Fundraising &amp; Gala RSVP</span><span style="color:#047857;">+41% Conversion</span></div>
               <div style="font-size:11.5px; color:var(--muted-light); margin-top:3px;">Dynamic <code>{{firstName}}</code> + 48px CTA above fold.</div>
             </button>
             <div id="ab-detail-note" style="margin-top:10px; font-size:12px; background:#FFFFFF; padding:10px; border-radius:8px; border:1px solid var(--line-light);">
@@ -2081,30 +1506,12 @@
           </div>
         </div>
         <div class="grid-3">
-          <figure class="shot-card">
-            <button class="shot-trigger" onclick="openLightbox('assets/dtc/shot-01-overview-1600x1200.png', 'PAWKIN — Full 6-Flow Klaviyo System Overview')"><img src="assets/dtc/shot-01-overview-1600x1200.png" loading="lazy" alt="PAWKIN 6-Flow System Overview" /></button>
-            <figcaption class="shot-cap"><strong>01. 6-Flow System Overview</strong>Complete lifecycle architecture built for mobile scannability.</figcaption>
-          </figure>
-          <figure class="shot-card">
-            <button class="shot-trigger" onclick="openLightbox('assets/dtc/shot-02-welcome-hero-1600x1200.png', 'PAWKIN — Welcome Offer &amp; Hero Product Story')"><img src="assets/dtc/shot-02-welcome-hero-1600x1200.png" loading="lazy" alt="PAWKIN Welcome Hero Flow" /></button>
-            <figcaption class="shot-cap"><strong>02. Welcome &amp; Product Story</strong>Pain-point hook paired with dynamic Klaviyo discount tags.</figcaption>
-          </figure>
-          <figure class="shot-card">
-            <button class="shot-trigger" onclick="openLightbox('assets/dtc/shot-03-gifts-comparison-1600x1200.png', 'PAWKIN — 3-Gift Bundle &amp; Comparison Matrix')"><img src="assets/dtc/shot-03-gifts-comparison-1600x1200.png" loading="lazy" alt="PAWKIN Free Gifts and Comparison Matrix" /></button>
-            <figcaption class="shot-cap"><strong>03. Bundle Stack &amp; Us vs. Them</strong>Three-tier free gift stack and scannable comparison chart.</figcaption>
-          </figure>
-          <figure class="shot-card">
-            <button class="shot-trigger" onclick="openLightbox('assets/dtc/shot-04-social-winback-html-1600x1200.png', 'PAWKIN — Social Proof, 48h Winback &amp; HTML Code')"><img src="assets/dtc/shot-04-social-winback-html-1600x1200.png" loading="lazy" alt="PAWKIN Social Proof Winback and HTML Code" /></button>
-            <figcaption class="shot-cap"><strong>04. Retention + Coded HTML</strong>Review proof, urgency winback, and production HTML table snippet.</figcaption>
-          </figure>
-          <figure class="shot-card">
-            <button class="shot-trigger" onclick="openLightbox('assets/dtc/shot-05-paid-social-ads-1600x1200.png', 'PAWKIN — Meta Paid Social A/B Showcase')"><img src="assets/dtc/shot-05-paid-social-ads-1600x1200.png" loading="lazy" alt="PAWKIN Meta A/B Static Ads" /></button>
-            <figcaption class="shot-cap"><strong>05. Paid Social A/B Matrix</strong>Unified ad-to-email message scent across static Meta ads.</figcaption>
-          </figure>
-          <figure class="shot-card">
-            <button class="shot-trigger" onclick="openLightbox('assets/dtc/shot-00-portfolio-cover-1600x1200.png', 'IP Creative E-Commerce Case Study Index')"><img src="assets/dtc/shot-00-portfolio-cover-1600x1200.png" loading="lazy" alt="E-Commerce Portfolio Cover" /></button>
-            <figcaption class="shot-cap"><strong>06. 8-Page E-Commerce Deck</strong>Full downloadable PDF covering Klaviyo &amp; Shopify deliverables.</figcaption>
-          </figure>
+          <figure class="shot-card"><button class="shot-trigger" onclick="openLightbox('assets/dtc/shot-01-overview-1600x1200.png', 'PAWKIN — Full 6-Flow Klaviyo System Overview')"><img src="assets/dtc/shot-01-overview-1600x1200.png" loading="lazy" alt="PAWKIN Overview" /></button><figcaption class="shot-cap"><strong>01. 6-Flow System Overview</strong>Complete lifecycle architecture built for mobile scannability.</figcaption></figure>
+          <figure class="shot-card"><button class="shot-trigger" onclick="openLightbox('assets/dtc/shot-02-welcome-hero-1600x1200.png', 'PAWKIN — Welcome Offer &amp; Hero Product Story')"><img src="assets/dtc/shot-02-welcome-hero-1600x1200.png" loading="lazy" alt="PAWKIN Welcome" /></button><figcaption class="shot-cap"><strong>02. Welcome &amp; Product Story</strong>Pain-point hook paired with dynamic Klaviyo discount tags.</figcaption></figure>
+          <figure class="shot-card"><button class="shot-trigger" onclick="openLightbox('assets/dtc/shot-03-gifts-comparison-1600x1200.png', 'PAWKIN — 3-Gift Bundle &amp; Comparison Matrix')"><img src="assets/dtc/shot-03-gifts-comparison-1600x1200.png" loading="lazy" alt="PAWKIN Comparison" /></button><figcaption class="shot-cap"><strong>03. Bundle Stack &amp; Us vs. Them</strong>Three-tier free gift stack and scannable comparison chart.</figcaption></figure>
+          <figure class="shot-card"><button class="shot-trigger" onclick="openLightbox('assets/dtc/shot-04-social-winback-html-1600x1200.png', 'PAWKIN — Social Proof, 48h Winback &amp; HTML Code')"><img src="assets/dtc/shot-04-social-winback-html-1600x1200.png" loading="lazy" alt="PAWKIN HTML Code" /></button><figcaption class="shot-cap"><strong>04. Retention + Coded HTML</strong>Review proof, urgency winback, and production HTML table snippet.</figcaption></figure>
+          <figure class="shot-card"><button class="shot-trigger" onclick="openLightbox('assets/dtc/shot-05-paid-social-ads-1600x1200.png', 'PAWKIN — Meta Paid Social A/B Showcase')"><img src="assets/dtc/shot-05-paid-social-ads-1600x1200.png" loading="lazy" alt="PAWKIN Paid Social" /></button><figcaption class="shot-cap"><strong>05. Paid Social A/B Matrix</strong>Unified ad-to-email message scent across static Meta ads.</figcaption></figure>
+          <figure class="shot-card"><button class="shot-trigger" onclick="openLightbox('assets/dtc/shot-00-portfolio-cover-1600x1200.png', 'IP Creative E-Commerce Case Study Index')"><img src="assets/dtc/shot-00-portfolio-cover-1600x1200.png" loading="lazy" alt="E-Commerce Deck Cover" /></button><figcaption class="shot-cap"><strong>06. 8-Page E-Commerce Deck</strong>Full downloadable PDF covering Klaviyo &amp; Shopify deliverables.</figcaption></figure>
         </div>
       </div>
 
@@ -2117,28 +1524,13 @@
           </div>
         </div>
         <div class="grid-3">
-          <figure class="shot-card">
-            <button class="shot-trigger" onclick="openLightbox('assets/dtc/shot-06-purewell-cpg-ad-pdp-1600x1200.png', 'PUREWELL — Paid Social Ad &amp; Shopify PDP Infographic')"><img src="assets/dtc/shot-06-purewell-cpg-ad-pdp-1600x1200.png" loading="lazy" alt="PUREWELL Paid Ad and Shopify PDP" /></button>
-            <figcaption class="shot-cap"><strong>PUREWELL Ad + Shopify PDP</strong>Macro callouts, clean ingredient pills &amp; 4-card athlete grid.</figcaption>
-          </figure>
-          <figure class="shot-card">
-            <button class="shot-trigger" onclick="openLightbox('assets/dtc/shot-07-purewell-label-email-1600x1200.png', 'PUREWELL — Supplement Facts Update &amp; Launch Email')"><img src="assets/dtc/shot-07-purewell-label-email-1600x1200.png" loading="lazy" alt="PUREWELL Supplement Label and Email" /></button>
-            <figcaption class="shot-cap"><strong>Supplement Label + Email</strong>Nutrition Facts formatting synced with mobile launch campaign.</figcaption>
-          </figure>
-          <figure class="shot-card">
-            <button class="shot-trigger" onclick="openLightbox('assets/dtc/behance-newsletter-cover.png', 'Multi-Brand Email &amp; Newsletter Series Cover')"><img src="assets/dtc/behance-newsletter-cover.png" loading="lazy" alt="Multi-Brand Newsletter Cover" /></button>
-            <figcaption class="shot-cap"><strong>Multi-Brand Series Cover</strong>Skincare, beverage, wellness, culinary &amp; hardware campaigns.</figcaption>
-          </figure>
+          <figure class="shot-card"><button class="shot-trigger" onclick="openLightbox('assets/dtc/shot-06-purewell-cpg-ad-pdp-1600x1200.png', 'PUREWELL — Paid Social Ad &amp; Shopify PDP Infographic')"><img src="assets/dtc/shot-06-purewell-cpg-ad-pdp-1600x1200.png" loading="lazy" alt="PUREWELL PDP" /></button><figcaption class="shot-cap"><strong>PUREWELL Ad + Shopify PDP</strong>Macro callouts, clean ingredient pills &amp; 4-card athlete grid.</figcaption></figure>
+          <figure class="shot-card"><button class="shot-trigger" onclick="openLightbox('assets/dtc/shot-07-purewell-label-email-1600x1200.png', 'PUREWELL — Supplement Facts Update &amp; Launch Email')"><img src="assets/dtc/shot-07-purewell-label-email-1600x1200.png" loading="lazy" alt="PUREWELL Label" /></button><figcaption class="shot-cap"><strong>Supplement Label + Email</strong>Nutrition Facts formatting synced with mobile launch campaign.</figcaption></figure>
+          <figure class="shot-card"><button class="shot-trigger" onclick="openLightbox('assets/dtc/behance-newsletter-cover.png', 'Multi-Brand Email &amp; Newsletter Series Cover')"><img src="assets/dtc/behance-newsletter-cover.png" loading="lazy" alt="Newsletter Cover" /></button><figcaption class="shot-cap"><strong>Multi-Brand Series Cover</strong>Skincare, beverage, wellness, culinary &amp; hardware campaigns.</figcaption></figure>
         </div>
         <div class="grid-2" style="margin-top:20px;">
-          <figure class="shot-card">
-            <button class="shot-trigger tall" onclick="openLightbox('assets/dtc/sola-wellness-email-design.png', 'SOLA Botanicals — DTC Beverage Email Campaign')"><img src="assets/dtc/sola-wellness-email-design.png" loading="lazy" alt="SOLA Botanicals Email Design" /></button>
-            <figcaption class="shot-cap"><strong>SOLA Botanicals Vertical Campaign</strong>Comparison pillar, flavor cards &amp; best-seller blocks.</figcaption>
-          </figure>
-          <figure class="shot-card">
-            <button class="shot-trigger tall" onclick="openLightbox('assets/dtc/behance-newsletter-showcase.png', '8 Full-Length Multi-Brand Email Campaigns')"><img src="assets/dtc/behance-newsletter-showcase.png" loading="lazy" alt="8 Multi-Brand Email Showcase" /></button>
-            <figcaption class="shot-cap"><strong>8 Full-Length Multi-Brand Campaigns (Zoom)</strong>Click to inspect full vertical typography, CTA rhythm &amp; modules.</figcaption>
-          </figure>
+          <figure class="shot-card"><button class="shot-trigger tall" onclick="openLightbox('assets/dtc/sola-wellness-email-design.png', 'SOLA Botanicals — DTC Beverage Email Campaign')"><img src="assets/dtc/sola-wellness-email-design.png" loading="lazy" alt="SOLA Campaign" /></button><figcaption class="shot-cap"><strong>SOLA Botanicals Vertical Campaign</strong>Comparison pillar, flavor cards &amp; best-seller blocks.</figcaption></figure>
+          <figure class="shot-card"><button class="shot-trigger tall" onclick="openLightbox('assets/dtc/behance-newsletter-showcase.png', '8 Full-Length Multi-Brand Email Campaigns')"><img src="assets/dtc/behance-newsletter-showcase.png" loading="lazy" alt="8 Multi-Brand Campaigns" /></button><figcaption class="shot-cap"><strong>8 Full-Length Multi-Brand Campaigns (Zoom)</strong>Click to inspect full vertical typography, CTA rhythm &amp; modules.</figcaption></figure>
         </div>
       </div>
     </div>
@@ -2161,74 +1553,30 @@
 
       <div class="showcase-block">
         <div class="showcase-head">
-          <div>
-            <span class="chip-tag chip-crimson">STRATA&reg; &middot; Phases 01–13 Complete &middot; 23 Illustrations</span>
-            <h3>STRATA&reg; Swiss Precision Identity, Illustrations &amp; Email System</h3>
-            <p>Logo construction rules, 16 custom UI icons, 23 architectural axonometric scenes, flagship digital UI, and Phase 10 dark-mode QA emails.</p>
-          </div>
+          <div><span class="chip-tag chip-crimson">STRATA&reg; &middot; Phases 01–13 Complete &middot; 23 Illustrations</span><h3>STRATA&reg; Swiss Precision Identity, Illustrations &amp; Email System</h3><p>Logo construction rules, 16 custom UI icons, 23 architectural axonometric scenes, flagship digital UI, and Phase 10 dark-mode QA emails.</p></div>
         </div>
         <div class="grid-3">
-          <figure class="shot-card">
-            <button class="shot-trigger" onclick="openLightbox('assets/strata/00-behance-cover.png', 'STRATA® — Behance Flagship Presentation Cover')"><img src="assets/strata/00-behance-cover.png" loading="lazy" alt="STRATA Behance Cover" /></button>
-            <figcaption class="shot-cap"><strong>01. Brand Flagship Cover</strong>Swiss precision positioning &amp; architectural system.</figcaption>
-          </figure>
-          <figure class="shot-card">
-            <button class="shot-trigger" onclick="openLightbox('assets/strata/03-logo-anatomy.png', 'STRATA® — Logo Construction, Clearspace &amp; 45° Chamfer')"><img src="assets/strata/03-logo-anatomy.png" loading="lazy" alt="STRATA Logo Anatomy" /></button>
-            <figcaption class="shot-cap"><strong>02. Logo Geometry &amp; Clearspace</strong>Grid-locked proportions, optical kerning &amp; monochrome specs.</figcaption>
-          </figure>
-          <figure class="shot-card">
-            <button class="shot-trigger" onclick="openLightbox('assets/strata/04-visual-identity.png', 'STRATA® — Color Scales, Typography &amp; 16 Custom Icons')"><img src="assets/strata/04-visual-identity.png" loading="lazy" alt="STRATA Visual Identity System" /></button>
-            <figcaption class="shot-cap"><strong>03. Type, Colors &amp; 16 Icons</strong>100–900 HSB palette, Bebas/Inter pairing &amp; vector icon pack.</figcaption>
-          </figure>
-          <figure class="shot-card">
-            <button class="shot-trigger" onclick="openLightbox('assets/strata/09M-01-full-collection-showcase.png', 'STRATA® Phase 09 — 23 Axonometric Illustration System')"><img src="assets/strata/09M-01-full-collection-showcase.png" loading="lazy" alt="STRATA 23 Illustrations" /></button>
-            <figcaption class="shot-cap"><strong>04. 23 Axonometric Illustrations</strong>Unified Hero, Spot, Process, Editorial &amp; Decorative scenes.</figcaption>
-          </figure>
-          <figure class="shot-card">
-            <button class="shot-trigger" onclick="openLightbox('assets/strata/06-digital-flagship.png', 'STRATA® — Digital Flagship Website &amp; Product UI')"><img src="assets/strata/06-digital-flagship.png" loading="lazy" alt="STRATA Digital Flagship UI" /></button>
-            <figcaption class="shot-cap"><strong>05. Digital Flagship Website UI</strong>Tokenized dashboard &amp; landing system built in FigCraft.</figcaption>
-          </figure>
-          <figure class="shot-card">
-            <button class="shot-trigger" onclick="openLightbox('assets/strata/09-email-system-01.png', 'STRATA® Phase 10 — Lifecycle Email System &amp; Dark QA')"><img src="assets/strata/09-email-system-01.png" loading="lazy" alt="STRATA Email Design System" /></button>
-            <figcaption class="shot-cap"><strong>06. STRATA Email System &amp; QA</strong>Onboarding &amp; trial-recovery HTML templates verified in Lab.</figcaption>
-          </figure>
+          <figure class="shot-card"><button class="shot-trigger" onclick="openLightbox('assets/strata/00-behance-cover.png', 'STRATA® — Behance Flagship Presentation Cover')"><img src="assets/strata/00-behance-cover.png" loading="lazy" alt="STRATA Cover" /></button><figcaption class="shot-cap"><strong>01. Brand Flagship Cover</strong>Swiss precision positioning &amp; architectural system.</figcaption></figure>
+          <figure class="shot-card"><button class="shot-trigger" onclick="openLightbox('assets/strata/03-logo-anatomy.png', 'STRATA® — Logo Construction, Clearspace &amp; 45° Chamfer')"><img src="assets/strata/03-logo-anatomy.png" loading="lazy" alt="STRATA Logo" /></button><figcaption class="shot-cap"><strong>02. Logo Geometry &amp; Clearspace</strong>Grid-locked proportions, optical kerning &amp; monochrome specs.</figcaption></figure>
+          <figure class="shot-card"><button class="shot-trigger" onclick="openLightbox('assets/strata/04-visual-identity.png', 'STRATA® — Color Scales, Typography &amp; 16 Custom Icons')"><img src="assets/strata/04-visual-identity.png" loading="lazy" alt="STRATA Visual Identity" /></button><figcaption class="shot-cap"><strong>03. Type, Colors &amp; 16 Icons</strong>100–900 HSB palette, Bebas/Inter pairing &amp; vector icon pack.</figcaption></figure>
+          <figure class="shot-card"><button class="shot-trigger" onclick="openLightbox('assets/strata/09M-01-full-collection-showcase.png', 'STRATA® Phase 09 — 23 Axonometric Illustration System')"><img src="assets/strata/09M-01-full-collection-showcase.png" loading="lazy" alt="STRATA 23 Illustrations" /></button><figcaption class="shot-cap"><strong>04. 23 Axonometric Illustrations</strong>Unified Hero, Spot, Process, Editorial &amp; Decorative scenes.</figcaption></figure>
+          <figure class="shot-card"><button class="shot-trigger" onclick="openLightbox('assets/strata/06-digital-flagship.png', 'STRATA® — Digital Flagship Website &amp; Product UI')"><img src="assets/strata/06-digital-flagship.png" loading="lazy" alt="STRATA Website UI" /></button><figcaption class="shot-cap"><strong>05. Digital Flagship Website UI</strong>Tokenized dashboard &amp; landing system built in FigCraft.</figcaption></figure>
+          <figure class="shot-card"><button class="shot-trigger" onclick="openLightbox('assets/strata/09-email-system-01.png', 'STRATA® Phase 10 — Lifecycle Email System &amp; Dark QA')"><img src="assets/strata/09-email-system-01.png" loading="lazy" alt="STRATA Email System" /></button><figcaption class="shot-cap"><strong>06. STRATA Email System &amp; QA</strong>Onboarding &amp; trial-recovery HTML templates verified in Lab.</figcaption></figure>
         </div>
       </div>
 
       <div class="showcase-block">
         <div class="showcase-head">
-          <div>
-            <span class="chip-tag chip-emerald">KOVA Hardware &amp; Software &middot; Interactive Prototype Live</span>
-            <h3>KOVA Carbon-Zero Identity, 12 Duotone Icons &amp; Light/Dark Dashboards</h3>
-            <p>End-to-end hardware &amp; companion software kit: geometric logomark, 12 custom icons, Light/Dark variables, Auto Layout library, and live HTML prototype.</p>
-          </div>
+          <div><span class="chip-tag chip-emerald">KOVA Hardware &amp; Software &middot; Interactive Prototype Live</span><h3>KOVA Carbon-Zero Identity, 12 Duotone Icons &amp; Light/Dark Dashboards</h3><p>End-to-end hardware &amp; companion software kit: geometric logomark, 12 custom icons, Light/Dark variables, Auto Layout library, and live HTML prototype.</p></div>
           <a class="seg-btn active" href="kova-prototype/" target="_blank">Open Interactive Prototype &rarr;</a>
         </div>
         <div class="grid-3">
-          <figure class="shot-card">
-            <button class="shot-trigger" onclick="openLightbox('assets/kova/04-kova-ui-light-dashboard.png', 'KOVA — Smart Dashboard UI (Light Token Theme)')"><img src="assets/kova/04-kova-ui-light-dashboard.png" loading="lazy" alt="KOVA Light Dashboard UI" /></button>
-            <figcaption class="shot-cap"><strong>Light Mode Dashboard UI</strong>Balance hero, telemetry cards &amp; semantic surface tokens.</figcaption>
-          </figure>
-          <figure class="shot-card">
-            <button class="shot-trigger" onclick="openLightbox('assets/kova/05-kova-ui-dark-dashboard.png', 'KOVA — Smart Dashboard UI (Dark Token Theme)')"><img src="assets/kova/05-kova-ui-dark-dashboard.png" loading="lazy" alt="KOVA Dark Dashboard UI" /></button>
-            <figcaption class="shot-cap"><strong>Dark Mode Dashboard UI</strong>1:1 semantic dark theme token parity with verified contrast.</figcaption>
-          </figure>
-          <figure class="shot-card">
-            <button class="shot-trigger" onclick="openLightbox('assets/kova/01-kova-brand-system.png', 'KOVA — Brand Identity, Grid &amp; Color Tokens')"><img src="assets/kova/01-kova-brand-system.png" loading="lazy" alt="KOVA Brand Identity System" /></button>
-            <figcaption class="shot-cap"><strong>Brand Identity &amp; Grid</strong>Modular geometric wordmark, clearspace &amp; emerald tokens.</figcaption>
-          </figure>
-          <figure class="shot-card">
-            <button class="shot-trigger" onclick="openLightbox('assets/kova/02-kova-vector-icon-set.png', 'KOVA — 12 Custom Duotone Vector Icons')"><img src="assets/kova/02-kova-vector-icon-set.png" loading="lazy" alt="KOVA 12 Vector Icons" /></button>
-            <figcaption class="shot-cap"><strong>12 Custom Vector Icons</strong>24px SVG duotone icon pack ready for web &amp; product UI.</figcaption>
-          </figure>
-          <figure class="shot-card">
-            <button class="shot-trigger" onclick="openLightbox('assets/kova/06-kova-design-foundations.png', 'KOVA — Design Foundations &amp; Type Scale')"><img src="assets/kova/06-kova-design-foundations.png" loading="lazy" alt="KOVA Design Foundations" /></button>
-            <figcaption class="shot-cap"><strong>Design Foundations</strong>Variable tokens, 8-step typography scale &amp; spacing grid.</figcaption>
-          </figure>
-          <figure class="shot-card">
-            <button class="shot-trigger" onclick="openLightbox('assets/kova/07-kova-component-library.png', 'KOVA — Auto Layout Component Library')"><img src="assets/kova/07-kova-component-library.png" loading="lazy" alt="KOVA Component Library" /></button>
-            <figcaption class="shot-cap"><strong>Component Library</strong>Button, input, badge &amp; ledger row variant component sets.</figcaption>
-          </figure>
+          <figure class="shot-card"><button class="shot-trigger" onclick="openLightbox('assets/kova/04-kova-ui-light-dashboard.png', 'KOVA — Smart Dashboard UI (Light Token Theme)')"><img src="assets/kova/04-kova-ui-light-dashboard.png" loading="lazy" alt="KOVA Light Dashboard" /></button><figcaption class="shot-cap"><strong>Light Mode Dashboard UI</strong>Balance hero, telemetry cards &amp; semantic surface tokens.</figcaption></figure>
+          <figure class="shot-card"><button class="shot-trigger" onclick="openLightbox('assets/kova/05-kova-ui-dark-dashboard.png', 'KOVA — Smart Dashboard UI (Dark Token Theme)')"><img src="assets/kova/05-kova-ui-dark-dashboard.png" loading="lazy" alt="KOVA Dark Dashboard" /></button><figcaption class="shot-cap"><strong>Dark Mode Dashboard UI</strong>1:1 semantic dark theme token parity with verified contrast.</figcaption></figure>
+          <figure class="shot-card"><button class="shot-trigger" onclick="openLightbox('assets/kova/01-kova-brand-system.png', 'KOVA — Brand Identity, Grid &amp; Color Tokens')"><img src="assets/kova/01-kova-brand-system.png" loading="lazy" alt="KOVA Brand" /></button><figcaption class="shot-cap"><strong>Brand Identity &amp; Grid</strong>Modular geometric wordmark, clearspace &amp; emerald tokens.</figcaption></figure>
+          <figure class="shot-card"><button class="shot-trigger" onclick="openLightbox('assets/kova/02-kova-vector-icon-set.png', 'KOVA — 12 Custom Duotone Vector Icons')"><img src="assets/kova/02-kova-vector-icon-set.png" loading="lazy" alt="KOVA Icons" /></button><figcaption class="shot-cap"><strong>12 Custom Vector Icons</strong>24px SVG duotone icon pack ready for web &amp; product UI.</figcaption></figure>
+          <figure class="shot-card"><button class="shot-trigger" onclick="openLightbox('assets/kova/06-kova-design-foundations.png', 'KOVA — Design Foundations &amp; Type Scale')"><img src="assets/kova/06-kova-design-foundations.png" loading="lazy" alt="KOVA Foundations" /></button><figcaption class="shot-cap"><strong>Design Foundations</strong>Variable tokens, 8-step typography scale &amp; spacing grid.</figcaption></figure>
+          <figure class="shot-card"><button class="shot-trigger" onclick="openLightbox('assets/kova/07-kova-component-library.png', 'KOVA — Auto Layout Component Library')"><img src="assets/kova/07-kova-component-library.png" loading="lazy" alt="KOVA Component Library" /></button><figcaption class="shot-cap"><strong>Component Library</strong>Button, input, badge &amp; ledger row variant component sets.</figcaption></figure>
         </div>
       </div>
     </div>
@@ -2247,66 +1595,26 @@
 
       <div class="showcase-block">
         <div class="grid-3">
-          <figure class="shot-card">
-            <button class="shot-trigger square" onclick="openLightbox('assets/dtc/ad-01-hook-1080x1080.png', 'Meta Ad Variant A — Pain-Point Hook (1080x1080)')"><img src="assets/dtc/ad-01-hook-1080x1080.png" loading="lazy" alt="Meta Ad Variant A" /></button>
-            <figcaption class="shot-cap"><strong>PAWKIN Ad Variant A</strong>High-contrast scrim gradient, benefit chips &amp; thumb-stop CTA.</figcaption>
-          </figure>
-          <figure class="shot-card">
-            <button class="shot-trigger square" onclick="openLightbox('assets/dtc/ad-02-social-offer-1080x1080.png', 'Meta Ad Variant B — Social Proof + Offer Sticker (1080x1080)')"><img src="assets/dtc/ad-02-social-offer-1080x1080.png" loading="lazy" alt="Meta Ad Variant B" /></button>
-            <figcaption class="shot-cap"><strong>PAWKIN Ad Variant B</strong>Social proof lead paired with bundle offer anchor for retargeting.</figcaption>
-          </figure>
-          <figure class="shot-card">
-            <button class="shot-trigger square" onclick="openLightbox('assets/dtc/ad-03-comparison-1080x1080.png', 'Meta Ad Variant C — Us vs. Them Comparison (1080x1080)')"><img src="assets/dtc/ad-03-comparison-1080x1080.png" loading="lazy" alt="Meta Ad Variant C" /></button>
-            <figcaption class="shot-cap"><strong>PAWKIN Ad Variant C</strong>Split product framing + clear 3-row differentiator breakdown.</figcaption>
-          </figure>
-          <figure class="shot-card">
-            <button class="shot-trigger" onclick="openLightbox('assets/social/youtube-thumbnail-dummy-preview.png', 'YouTube Thumbnail — Composite Photomanipulation')"><img src="assets/social/youtube-thumbnail-dummy-preview.png" loading="lazy" alt="YouTube Thumbnail Design Preview" /></button>
-            <figcaption class="shot-cap"><strong>YouTube Thumbnail Composite</strong>Lighting match, separation rim light &amp; crisp curiosity hook.</figcaption>
-          </figure>
-          <figure class="shot-card">
-            <button class="shot-trigger tall" onclick="openLightbox('assets/dtc/graphic-design-portfolio-showcase.png', 'IP Creative — 12-Panel Social Carousel System')"><img src="assets/dtc/graphic-design-portfolio-showcase.png" loading="lazy" alt="12-Panel Social Carousel Grid" /></button>
-            <figcaption class="shot-cap"><strong>12-Panel Editorial Carousels</strong>Swipe-first slogan hooks &amp; bold yellow-black brand hierarchy.</figcaption>
-          </figure>
-          <figure class="shot-card">
-            <button class="shot-trigger tall" onclick="openLightbox('assets/social/karya-visual-atm-portfolio.png', 'Karya Visual — Social Creative Direction Board')"><img src="assets/social/karya-visual-atm-portfolio.png" loading="lazy" alt="Karya Visual Portfolio Board" /></button>
-            <figcaption class="shot-cap"><strong>Karya Visual Direction Board</strong>Typography-led promotional posters &amp; social visual series.</figcaption>
-          </figure>
+          <figure class="shot-card"><button class="shot-trigger square" onclick="openLightbox('assets/dtc/ad-01-hook-1080x1080.png', 'Meta Ad Variant A — Pain-Point Hook (1080x1080)')"><img src="assets/dtc/ad-01-hook-1080x1080.png" loading="lazy" alt="Meta Ad A" /></button><figcaption class="shot-cap"><strong>PAWKIN Ad Variant A</strong>High-contrast scrim gradient, benefit chips &amp; thumb-stop CTA.</figcaption></figure>
+          <figure class="shot-card"><button class="shot-trigger square" onclick="openLightbox('assets/dtc/ad-02-social-offer-1080x1080.png', 'Meta Ad Variant B — Social Proof + Offer Sticker (1080x1080)')"><img src="assets/dtc/ad-02-social-offer-1080x1080.png" loading="lazy" alt="Meta Ad B" /></button><figcaption class="shot-cap"><strong>PAWKIN Ad Variant B</strong>Social proof lead paired with bundle offer anchor for retargeting.</figcaption></figure>
+          <figure class="shot-card"><button class="shot-trigger square" onclick="openLightbox('assets/dtc/ad-03-comparison-1080x1080.png', 'Meta Ad Variant C — Us vs. Them Comparison (1080x1080)')"><img src="assets/dtc/ad-03-comparison-1080x1080.png" loading="lazy" alt="Meta Ad C" /></button><figcaption class="shot-cap"><strong>PAWKIN Ad Variant C</strong>Split product framing + clear 3-row differentiator breakdown.</figcaption></figure>
+          <figure class="shot-card"><button class="shot-trigger" onclick="openLightbox('assets/social/youtube-thumbnail-dummy-preview.png', 'YouTube Thumbnail — Composite Photomanipulation')"><img src="assets/social/youtube-thumbnail-dummy-preview.png" loading="lazy" alt="YouTube Thumbnail" /></button><figcaption class="shot-cap"><strong>YouTube Thumbnail Composite</strong>Lighting match, separation rim light &amp; crisp curiosity hook.</figcaption></figure>
+          <figure class="shot-card"><button class="shot-trigger tall" onclick="openLightbox('assets/dtc/graphic-design-portfolio-showcase.png', 'IP Creative — 12-Panel Social Carousel System')"><img src="assets/dtc/graphic-design-portfolio-showcase.png" loading="lazy" alt="12-Panel Carousels" /></button><figcaption class="shot-cap"><strong>12-Panel Editorial Carousels</strong>Swipe-first slogan hooks &amp; bold yellow-black brand hierarchy.</figcaption></figure>
+          <figure class="shot-card"><button class="shot-trigger tall" onclick="openLightbox('assets/social/karya-visual-atm-portfolio.png', 'Karya Visual — Social Creative Direction Board')"><img src="assets/social/karya-visual-atm-portfolio.png" loading="lazy" alt="Karya Visual" /></button><figcaption class="shot-cap"><strong>Karya Visual Direction Board</strong>Typography-led promotional posters &amp; social visual series.</figcaption></figure>
         </div>
       </div>
 
       <div class="showcase-block">
         <div class="showcase-head">
-          <div>
-            <span class="chip-tag chip-crimson">FigCraft Boards &amp; Multi-Channel Ops</span>
-            <h3>6 Email Case Boards, Cross-Channel Switcher &amp; Automation Pipeline</h3>
-            <p>Click any board to zoom or switch channels and test copy lengths live.</p>
-          </div>
+          <div><span class="chip-tag chip-crimson">FigCraft Boards &amp; Multi-Channel Ops</span><h3>6 Email Case Boards, Cross-Channel Switcher &amp; Automation Pipeline</h3><p>Click any board to zoom or switch channels and test copy lengths live.</p></div>
         </div>
         <div class="grid-3">
-          <figure class="shot-card">
-            <button class="shot-trigger" onclick="openLightbox('assets/project-01-editorial.png?v=2', 'Case Study 01: Editorial Newsletters & Dark Mode QA')"><img src="assets/project-01-editorial.png?v=2" loading="lazy" alt="Case Study 01 Editorial" /></button>
-            <figcaption class="shot-cap"><strong>01. Editorial &amp; Dark QA</strong>600px/375px specs + WCAG AA audit.</figcaption>
-          </figure>
-          <figure class="shot-card">
-            <button class="shot-trigger" onclick="openLightbox('assets/project-02-ab-testing.png?v=2', 'Case Study 02: A/B Testing & Conversion Lift')"><img src="assets/project-02-ab-testing.png?v=2" loading="lazy" alt="Case Study 02 AB Testing" /></button>
-            <figcaption class="shot-cap"><strong>02. A/B Testing &amp; Lift</strong>Control vs. Variant B driving +41% RSVPs.</figcaption>
-          </figure>
-          <figure class="shot-card">
-            <button class="shot-trigger" onclick="openLightbox('assets/project-03-cross-channel.png?v=2', 'Case Study 03: Cross-Channel Campaign Kit')"><img src="assets/project-03-cross-channel.png?v=2" loading="lazy" alt="Case Study 03 Cross Channel" /></button>
-            <figcaption class="shot-cap"><strong>03. Cross-Channel Brand Kit</strong>Unified Email, IG 1080&times;1350 &amp; Web Hero.</figcaption>
-          </figure>
-          <figure class="shot-card">
-            <button class="shot-trigger" onclick="openLightbox('assets/project-04-workflow.png?v=2', 'Case Study 04: WordPress RSS to Zapier & Iterable')"><img src="assets/project-04-workflow.png?v=2" loading="lazy" alt="Case Study 04 Workflow" /></button>
-            <figcaption class="shot-cap"><strong>04. AI &amp; Zapier Pipeline</strong>WordPress RSS &rarr; Handlebars &rarr; Iterable QA.</figcaption>
-          </figure>
-          <figure class="shot-card">
-            <button class="shot-trigger" onclick="openLightbox('assets/project-05-wellness-dtc.png?v=3', 'Case Study 05: Sola Wellness 3-Column DTC Email')"><img src="assets/project-05-wellness-dtc.png?v=3" loading="lazy" alt="Case Study 05 Sola Wellness" /></button>
-            <figcaption class="shot-cap"><strong>05. Wellness DTC Board</strong>3-column beverage showcase &amp; VS pillar.</figcaption>
-          </figure>
-          <figure class="shot-card">
-            <button class="shot-trigger" onclick="openLightbox('assets/project-06-behance-collage.png?v=4', 'Case Study 06: Behance 8-Brand Email Collage')"><img src="assets/project-06-behance-collage.png?v=4" loading="lazy" alt="Case Study 06 Behance Collage" /></button>
-            <figcaption class="shot-cap"><strong>06. Behance 8-Brand Collage</strong>1400px 4-column presentation board.</figcaption>
-          </figure>
+          <figure class="shot-card"><button class="shot-trigger" onclick="openLightbox('assets/project-01-editorial.png?v=2', 'Case Study 01: Editorial Newsletters & Dark Mode QA')"><img src="assets/project-01-editorial.png?v=2" loading="lazy" alt="Editorial Case" /></button><figcaption class="shot-cap"><strong>01. Editorial &amp; Dark QA</strong>600px/375px specs + WCAG AA audit.</figcaption></figure>
+          <figure class="shot-card"><button class="shot-trigger" onclick="openLightbox('assets/project-02-ab-testing.png?v=2', 'Case Study 02: A/B Testing & Conversion Lift')"><img src="assets/project-02-ab-testing.png?v=2" loading="lazy" alt="AB Testing Case" /></button><figcaption class="shot-cap"><strong>02. A/B Testing &amp; Lift</strong>Control vs. Variant B driving +41% RSVPs.</figcaption></figure>
+          <figure class="shot-card"><button class="shot-trigger" onclick="openLightbox('assets/project-03-cross-channel.png?v=2', 'Case Study 03: Cross-Channel Campaign Kit')"><img src="assets/project-03-cross-channel.png?v=2" loading="lazy" alt="Cross Channel Case" /></button><figcaption class="shot-cap"><strong>03. Cross-Channel Brand Kit</strong>Unified Email, IG 1080&times;1350 &amp; Web Hero.</figcaption></figure>
+          <figure class="shot-card"><button class="shot-trigger" onclick="openLightbox('assets/project-04-workflow.png?v=2', 'Case Study 04: WordPress RSS to Zapier & Iterable')"><img src="assets/project-04-workflow.png?v=2" loading="lazy" alt="Workflow Case" /></button><figcaption class="shot-cap"><strong>04. AI &amp; Zapier Pipeline</strong>WordPress RSS &rarr; Handlebars &rarr; Iterable QA.</figcaption></figure>
+          <figure class="shot-card"><button class="shot-trigger" onclick="openLightbox('assets/project-05-wellness-dtc.png?v=3', 'Case Study 05: Sola Wellness 3-Column DTC Email')"><img src="assets/project-05-wellness-dtc.png?v=3" loading="lazy" alt="Wellness DTC Case" /></button><figcaption class="shot-cap"><strong>05. Wellness DTC Board</strong>3-column beverage showcase &amp; VS pillar.</figcaption></figure>
+          <figure class="shot-card"><button class="shot-trigger" onclick="openLightbox('assets/project-06-behance-collage.png?v=4', 'Case Study 06: Behance 8-Brand Email Collage')"><img src="assets/project-06-behance-collage.png?v=4" loading="lazy" alt="Behance Collage" /></button><figcaption class="shot-cap"><strong>06. Behance 8-Brand Collage</strong>1400px 4-column presentation board.</figcaption></figure>
         </div>
 
         <div class="campaign-lab-grid">
@@ -2355,24 +1663,12 @@
             </div>
 
             <div id="ops-metrics" class="ops-panel active">
-              <div class="ops-row">
-                <div><strong>Daily Ledger Digest</strong><br><span style="color:var(--muted-dark); font-size:11px;">Mon–Fri Send</span></div>
-                <div style="text-align:right;"><strong style="color:#6EE7B7;">34.2% Open &middot; 4.8% CTR</strong><br><span style="font-size:11px; color:var(--muted-dark);">+24% lift</span></div>
-              </div>
-              <div class="ops-row">
-                <div><strong>Table &amp; Culture Weekly</strong><br><span style="color:var(--muted-dark); font-size:11px;">Thursday Culinary Send</span></div>
-                <div style="text-align:right;"><strong style="color:#6EE7B7;">31.6% Open &middot; 5.4% CTR</strong><br><span style="font-size:11px; color:var(--muted-dark);">+31% CTR</span></div>
-              </div>
+              <div class="ops-row"><div><strong>Daily Ledger Digest</strong><br><span style="color:var(--muted-dark); font-size:11px;">Mon–Fri Send</span></div><div style="text-align:right;"><strong style="color:#6EE7B7;">34.2% Open &middot; 4.8% CTR</strong><br><span style="font-size:11px; color:var(--muted-dark);">+24% lift</span></div></div>
+              <div class="ops-row"><div><strong>Table &amp; Culture Weekly</strong><br><span style="color:var(--muted-dark); font-size:11px;">Thursday Culinary Send</span></div><div style="text-align:right;"><strong style="color:#6EE7B7;">31.6% Open &middot; 5.4% CTR</strong><br><span style="font-size:11px; color:var(--muted-dark);">+31% CTR</span></div></div>
               <div class="channel-card subject-tester" style="margin-top:8px;">
-                <div style="display:flex; justify-content:space-between; font-size:11px; font-weight:700;">
-                  <span>Subject Line QA Counter</span>
-                  <span id="subj-count" style="color:#6EE7B7;">40 / 50 chars (Ideal)</span>
-                </div>
+                <div style="display:flex; justify-content:space-between; font-size:11px; font-weight:700;"><span>Subject Line QA Counter</span><span id="subj-count" style="color:#6EE7B7;">40 / 50 chars (Ideal)</span></div>
                 <input type="text" value="3 Stories Reshaping Civic Culture Today" oninput="updateCopyCounter(this.value, 'preheader-input')" />
-                <div style="display:flex; justify-content:space-between; font-size:11px; font-weight:700; margin-top:8px;">
-                  <span>Preview Text QA Counter</span>
-                  <span id="pre-count" style="color:#6EE7B7;">74 / 90 chars (Ideal)</span>
-                </div>
+                <div style="display:flex; justify-content:space-between; font-size:11px; font-weight:700; margin-top:8px;"><span>Preview Text QA Counter</span><span id="pre-count" style="color:#6EE7B7;">74 / 90 chars (Ideal)</span></div>
                 <input id="preheader-input" type="text" value="Inside the digital newsrooms reshaping briefings + Waiting for 61 podcast." oninput="updateCopyCounter(document.querySelector('.subject-tester input').value, 'preheader-input')" />
               </div>
             </div>
@@ -2384,10 +1680,7 @@
             </div>
 
             <div id="ops-qa" class="ops-panel">
-              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; font-size:12px;">
-                <strong>Pre-Flight Checklist</strong>
-                <span id="qa-score-pill" class="chip-tag chip-emerald">6 / 6 Verified</span>
-              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; font-size:12px;"><strong>Pre-Flight Checklist</strong><span id="qa-score-pill" class="chip-tag chip-emerald">6 / 6 Verified</span></div>
               <label class="qa-check-item"><input type="checkbox" checked onchange="updateQaScore()" /> Copywriting proofed (0 typos)</label>
               <label class="qa-check-item"><input type="checkbox" checked onchange="updateQaScore()" /> Dynamic fallback: <code>{{firstName | default: "Reader"}}</code></label>
               <label class="qa-check-item"><input type="checkbox" checked onchange="updateQaScore()" /> Responsive 600px / 375px stacking check</label>
@@ -2433,46 +1726,14 @@ GET https://brand.media/feed/?category=daily-digest
       <div class="notion-layout" style="margin-bottom:36px;">
         <div class="table-scroll">
           <table class="notion-table">
-            <thead>
-              <tr><th>Template</th><th>Databases &amp; Systems</th><th>ID</th><th>Gumroad</th></tr>
-            </thead>
+            <thead><tr><th>Template</th><th>Databases &amp; Systems</th><th>ID</th><th>Gumroad</th></tr></thead>
             <tbody id="notion-tbody">
-              <tr data-kind="core">
-                <td><strong>Freelance OS Hub</strong></td>
-                <td>Client CRM, Projects, Time Log, Proposals &amp; Cashflow</td>
-                <td><code>INV-001</code></td>
-                <td><a class="gumroad-pill" href="https://hellomockiva.gumroad.com/l/freelance-os-notion" target="_blank" rel="noopener noreferrer">Get ($0+) &rarr;</a></td>
-              </tr>
-              <tr data-kind="core">
-                <td><strong>Solo Builder Brain OS</strong></td>
-                <td>PARA + GTD, Finance Tracker &amp; AI Workflow Hub</td>
-                <td><code>SBB-OS</code></td>
-                <td><a class="gumroad-pill" href="https://hellomockiva.gumroad.com/l/solo-builder-brain-os" target="_blank" rel="noopener noreferrer">Get ($39) &rarr;</a></td>
-              </tr>
-              <tr data-kind="core">
-                <td><strong>SubVault Notion Tracker</strong></td>
-                <td>SaaS Subscriptions, Trials &amp; License Renewal Alerts</td>
-                <td><code>SUB-NTN</code></td>
-                <td><a class="gumroad-pill" href="https://hellomockiva.gumroad.com/l/subvault-notion" target="_blank" rel="noopener noreferrer">Get ($0+) &rarr;</a></td>
-              </tr>
-              <tr data-kind="sb">
-                <td><strong>Second Brain OS (Pro)</strong></td>
-                <td>9 Relational DBs: Auto Progress Bars, Content &amp; Habits</td>
-                <td><code>SB-PRO</code></td>
-                <td><a class="gumroad-pill" href="https://hellomockiva.gumroad.com/l/second-brain-os" target="_blank" rel="noopener noreferrer">$15 / Starter &rarr;</a></td>
-              </tr>
-              <tr data-kind="sb">
-                <td><strong>Solo Builder Brain Lite</strong></td>
-                <td>Free PARA + GTD Task &amp; Project Starter Edition</td>
-                <td><code>SBB-LT</code></td>
-                <td><a class="gumroad-pill" href="https://hellomockiva.gumroad.com/l/solo-builder-brain-lite" target="_blank" rel="noopener noreferrer">Free ($0+) &rarr;</a></td>
-              </tr>
-              <tr data-kind="sb">
-                <td><strong>Executive &amp; VA OS</strong></td>
-                <td>Executive Calendar, Delegation Queue &amp; VA SOPs</td>
-                <td><code>EVA-OS</code></td>
-                <td><a class="gumroad-pill" href="https://hellomockiva.gumroad.com/l/notion-executive-va-os" target="_blank" rel="noopener noreferrer">Free ($0) &rarr;</a></td>
-              </tr>
+              <tr data-kind="core"><td><strong>Freelance OS Hub</strong></td><td>Client CRM, Projects, Time Log, Proposals &amp; Cashflow</td><td><code>INV-001</code></td><td><a class="gumroad-pill" href="https://hellomockiva.gumroad.com/l/freelance-os-notion" target="_blank" rel="noopener noreferrer">Get ($0+) &rarr;</a></td></tr>
+              <tr data-kind="core"><td><strong>Solo Builder Brain OS</strong></td><td>PARA + GTD, Finance Tracker &amp; AI Workflow Hub</td><td><code>SBB-OS</code></td><td><a class="gumroad-pill" href="https://hellomockiva.gumroad.com/l/solo-builder-brain-os" target="_blank" rel="noopener noreferrer">Get ($39) &rarr;</a></td></tr>
+              <tr data-kind="core"><td><strong>SubVault Notion Tracker</strong></td><td>SaaS Subscriptions, Trials &amp; License Renewal Alerts</td><td><code>SUB-NTN</code></td><td><a class="gumroad-pill" href="https://hellomockiva.gumroad.com/l/subvault-notion" target="_blank" rel="noopener noreferrer">Get ($0+) &rarr;</a></td></tr>
+              <tr data-kind="sb"><td><strong>Second Brain OS (Pro)</strong></td><td>9 Relational DBs: Auto Progress Bars, Content &amp; Habits</td><td><code>SB-PRO</code></td><td><a class="gumroad-pill" href="https://hellomockiva.gumroad.com/l/second-brain-os" target="_blank" rel="noopener noreferrer">$15 / Starter &rarr;</a></td></tr>
+              <tr data-kind="sb"><td><strong>Solo Builder Brain Lite</strong></td><td>Free PARA + GTD Task &amp; Project Starter Edition</td><td><code>SBB-LT</code></td><td><a class="gumroad-pill" href="https://hellomockiva.gumroad.com/l/solo-builder-brain-lite" target="_blank" rel="noopener noreferrer">Free ($0+) &rarr;</a></td></tr>
+              <tr data-kind="sb"><td><strong>Executive &amp; VA OS</strong></td><td>Executive Calendar, Delegation Queue &amp; VA SOPs</td><td><code>EVA-OS</code></td><td><a class="gumroad-pill" href="https://hellomockiva.gumroad.com/l/notion-executive-va-os" target="_blank" rel="noopener noreferrer">Free ($0) &rarr;</a></td></tr>
             </tbody>
           </table>
         </div>
@@ -2494,41 +1755,18 @@ GET https://brand.media/feed/?category=daily-digest
 
       <div class="excel-grid">
         <div>
-          <div class="bento-card">
-            <strong style="font-size:15.5px;">Ultimate Annual Budget &amp; Life Planner (24 Excel Sheets)</strong>
-            <p style="font-size:13.5px; color:var(--muted-light); margin:6px 0 0;">Built programmatically in Python OpenPyXL spanning <em>Setup</em>, <em>JAN–DEC</em>, <em>Debt Payoff</em>, <em>Net Worth</em> &amp; <em>50-30-20 Rule</em>.</p>
-          </div>
-          <div class="bento-card">
-            <strong style="font-size:15.5px;">HR Super System 7-in-1 Automatic Workbook</strong>
-            <p style="font-size:13.5px; color:var(--muted-light); margin:6px 0 0;">Connected Excel dashboard buttons linking directly to <em>DATABASE</em>, <em>PAYROLL</em>, <em>SLIP</em>, <em>KPI</em>, <em>STRUKTUR GAJI</em> &amp; <em>KONTRAK</em>.</p>
-          </div>
-          <div class="bento-card" style="margin-bottom:0;">
-            <strong style="font-size:15.5px;">ADHD Life Planner Pastel &amp; Smart Money Tracker</strong>
-            <p style="font-size:13.5px; color:var(--muted-light); margin:6px 0 0;">Low-friction daily budgeting and recurring bill tracking templates.</p>
-          </div>
+          <div class="bento-card"><strong style="font-size:15.5px;">Ultimate Annual Budget &amp; Life Planner (24 Excel Sheets)</strong><p style="font-size:13.5px; color:var(--muted-light); margin:6px 0 0;">Built programmatically in Python OpenPyXL spanning <em>Setup</em>, <em>JAN–DEC</em>, <em>Debt Payoff</em>, <em>Net Worth</em> &amp; <em>50-30-20 Rule</em>.</p></div>
+          <div class="bento-card"><strong style="font-size:15.5px;">HR Super System 7-in-1 Automatic Workbook</strong><p style="font-size:13.5px; color:var(--muted-light); margin:6px 0 0;">Connected Excel dashboard buttons linking directly to <em>DATABASE</em>, <em>PAYROLL</em>, <em>SLIP</em>, <em>KPI</em>, <em>STRUKTUR GAJI</em> &amp; <em>KONTRAK</em>.</p></div>
+          <div class="bento-card" style="margin-bottom:0;"><strong style="font-size:15.5px;">ADHD Life Planner Pastel &amp; Smart Money Tracker</strong><p style="font-size:13.5px; color:var(--muted-light); margin:6px 0 0;">Low-friction daily budgeting and recurring bill tracking templates.</p></div>
         </div>
 
         <div class="sim-box">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <strong style="font-size:15px;">Excel 50-30-20 Budget Simulator</strong>
-            <span class="chip-tag chip-emerald" id="sim-income-lbl">$4,000 / mo</span>
-          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center;"><strong style="font-size:15px;">Excel 50-30-20 Budget Simulator</strong><span class="chip-tag chip-emerald" id="sim-income-lbl">$4,000 / mo</span></div>
           <input type="range" min="1000" max="12000" step="250" value="4000" style="width:100%; margin:14px 0; accent-color:var(--crimson);" oninput="updateBudgetSim(this.value)" />
-          <div class="sim-bar-row">
-            <div style="display:flex; justify-content:space-between; font-size:12.5px; font-weight:700;"><span>50% Needs</span><span id="b-needs">$2,000</span></div>
-            <div class="sim-track"><div class="sim-fill" id="bar-needs" style="background:var(--paper); transform:scaleX(0.5);"></div></div>
-          </div>
-          <div class="sim-bar-row">
-            <div style="display:flex; justify-content:space-between; font-size:12.5px; font-weight:700;"><span>30% Wants</span><span id="b-wants">$1,200</span></div>
-            <div class="sim-track"><div class="sim-fill" id="bar-wants" style="background:var(--crimson-bright); transform:scaleX(0.3);"></div></div>
-          </div>
-          <div class="sim-bar-row">
-            <div style="display:flex; justify-content:space-between; font-size:12.5px; font-weight:700;"><span>20% Savings</span><span id="b-save">$800</span></div>
-            <div class="sim-track"><div class="sim-fill" id="bar-save" style="background:var(--emerald); transform:scaleX(0.2);"></div></div>
-          </div>
-          <div style="font-family:var(--mono); margin-top:14px; font-size:11px; color:var(--muted-dark); background:var(--carbon); padding:10px; border-radius:8px;">
-            =SUMIFS('Variable Transactions'!$E:$E, ...)
-          </div>
+          <div class="sim-bar-row"><div style="display:flex; justify-content:space-between; font-size:12.5px; font-weight:700;"><span>50% Needs</span><span id="b-needs">$2,000</span></div><div class="sim-track"><div class="sim-fill" style="background:var(--paper); transform:scaleX(0.5);"></div></div></div>
+          <div class="sim-bar-row"><div style="display:flex; justify-content:space-between; font-size:12.5px; font-weight:700;"><span>30% Wants</span><span id="b-wants">$1,200</span></div><div class="sim-track"><div class="sim-fill" style="background:var(--crimson-bright); transform:scaleX(0.3);"></div></div></div>
+          <div class="sim-bar-row"><div style="display:flex; justify-content:space-between; font-size:12.5px; font-weight:700;"><span>20% Savings</span><span id="b-save">$800</span></div><div class="sim-track"><div class="sim-fill" style="background:var(--emerald); transform:scaleX(0.2);"></div></div></div>
+          <div style="font-family:var(--mono); margin-top:14px; font-size:11px; color:var(--muted-dark); background:var(--carbon); padding:10px; border-radius:8px;">=SUMIFS('Variable Transactions'!$E:$E, ...)</div>
         </div>
       </div>
     </div>
@@ -2547,72 +1785,25 @@ GET https://brand.media/feed/?category=daily-digest
       </div>
 
       <div class="grid-4" style="margin-bottom:28px;">
-        <div class="tilt-card" onmousemove="tiltCard(event, this)" onmouseleave="resetTilt(this)" onclick="openLightbox('assets/3d-icon-digital-marketing.png?v=2', 'Digital Marketing 3D Icon Collection')">
-          <img src="assets/3d-icon-digital-marketing.png?v=2" alt="Digital Marketing 3D Icons" style="object-fit:contain; background:#FFFFFF;" />
-          <strong style="font-size:15px;">Digital Marketing 3D</strong>
-          <p style="font-size:12.5px; color:var(--muted-dark); margin:4px 0 0;">Campaign megaphones, analytics &amp; badges.</p>
-        </div>
-        <div class="tilt-card" onmousemove="tiltCard(event, this)" onmouseleave="resetTilt(this)" onclick="openLightbox('assets/3d-icon-chatbot.png?v=2', '3D Chatbot Icon Collection')">
-          <img src="assets/3d-icon-chatbot.png?v=2" alt="Chatbot 3D Icons" style="object-fit:contain; background:#EEF4FF;" />
-          <strong style="font-size:15px;">3D Chatbot Pack</strong>
-          <p style="font-size:12.5px; color:var(--muted-dark); margin:4px 0 0;">Conversational AI UI bots &amp; bubbles.</p>
-        </div>
-        <div class="tilt-card" onmousemove="tiltCard(event, this)" onmouseleave="resetTilt(this)" onclick="openLightbox('assets/3d-icon-autumn.png?v=2', 'Autumn 3D Icon Collection')">
-          <img src="assets/3d-icon-autumn.png?v=2" alt="Autumn 3D Icons" style="object-fit:contain; background:#EEF4FF;" />
-          <strong style="font-size:15px;">Autumn 3D Set</strong>
-          <p style="font-size:12.5px; color:var(--muted-dark); margin:4px 0 0;">Warm seasonal foliage &amp; editorial props.</p>
-        </div>
-        <div class="tilt-card" onmousemove="tiltCard(event, this)" onmouseleave="resetTilt(this)" onclick="openLightbox('assets/3d-icon-galaxy-space.png?v=2', '3D Galaxy & Space Icon Collection')">
-          <img src="assets/3d-icon-galaxy-space.png?v=2" alt="Galaxy Space 3D Icons" style="object-fit:contain; background:#EEF4FF;" />
-          <strong style="font-size:15px;">3D Galaxy &amp; Space</strong>
-          <p style="font-size:12.5px; color:var(--muted-dark); margin:4px 0 0;">Planets, rockets &amp; stylized shaders.</p>
-        </div>
+        <div class="tilt-card" onmousemove="tiltCard(event, this)" onmouseleave="resetTilt(this)" onclick="openLightbox('assets/3d-icon-digital-marketing.png?v=2', 'Digital Marketing 3D Icon Collection')"><img src="assets/3d-icon-digital-marketing.png?v=2" alt="Digital Marketing 3D" style="object-fit:contain; background:#FFFFFF;" /><strong style="font-size:15px;">Digital Marketing 3D</strong><p style="font-size:12.5px; color:var(--muted-dark); margin:4px 0 0;">Campaign megaphones, analytics &amp; badges.</p></div>
+        <div class="tilt-card" onmousemove="tiltCard(event, this)" onmouseleave="resetTilt(this)" onclick="openLightbox('assets/3d-icon-chatbot.png?v=2', '3D Chatbot Icon Collection')"><img src="assets/3d-icon-chatbot.png?v=2" alt="Chatbot 3D" style="object-fit:contain; background:#EEF4FF;" /><strong style="font-size:15px;">3D Chatbot Pack</strong><p style="font-size:12.5px; color:var(--muted-dark); margin:4px 0 0;">Conversational AI UI bots &amp; bubbles.</p></div>
+        <div class="tilt-card" onmousemove="tiltCard(event, this)" onmouseleave="resetTilt(this)" onclick="openLightbox('assets/3d-icon-autumn.png?v=2', 'Autumn 3D Icon Collection')"><img src="assets/3d-icon-autumn.png?v=2" alt="Autumn 3D" style="object-fit:contain; background:#EEF4FF;" /><strong style="font-size:15px;">Autumn 3D Set</strong><p style="font-size:12.5px; color:var(--muted-dark); margin:4px 0 0;">Warm seasonal foliage &amp; editorial props.</p></div>
+        <div class="tilt-card" onmousemove="tiltCard(event, this)" onmouseleave="resetTilt(this)" onclick="openLightbox('assets/3d-icon-galaxy-space.png?v=2', '3D Galaxy & Space Icon Collection')"><img src="assets/3d-icon-galaxy-space.png?v=2" alt="Galaxy Space 3D" style="object-fit:contain; background:#EEF4FF;" /><strong style="font-size:15px;">3D Galaxy &amp; Space</strong><p style="font-size:12.5px; color:var(--muted-dark); margin:4px 0 0;">Planets, rockets &amp; stylized shaders.</p></div>
       </div>
 
       <div class="grid-4">
-        <div class="bento-card" style="margin:0;">
-          <span class="chip-tag chip-emerald">$0+ &middot; Offline App</span>
-          <h4 style="margin:10px 0 4px; font-size:16px;">SubVault Desktop</h4>
-          <p style="font-size:13px; color:var(--muted-dark); margin:0 0 12px;">100% offline SaaS subscription, trial &amp; license tracker with SQLite storage.</p>
-          <a class="gumroad-pill" href="https://hellomockiva.gumroad.com/l/subvault" target="_blank" rel="noopener noreferrer">Get App &rarr;</a>
-        </div>
-        <div class="bento-card" style="margin:0;">
-          <span class="chip-tag chip-emerald">$0+ &middot; Offline App</span>
-          <h4 style="margin:10px 0 4px; font-size:16px;">RideKeep Alarm</h4>
-          <p style="font-size:13px; color:var(--muted-dark); margin:0 0 12px;">Vehicle maintenance &amp; service interval alarm utility with zero cloud lock-in.</p>
-          <a class="gumroad-pill" href="https://hellomockiva.gumroad.com/l/ridekeep" target="_blank" rel="noopener noreferrer">Get App &rarr;</a>
-        </div>
-        <div class="bento-card" style="margin:0;">
-          <span class="chip-tag chip-crimson">Windows AI</span>
-          <h4 style="margin:10px 0 4px; font-size:16px;">GrozzWhisper</h4>
-          <p style="font-size:13px; color:var(--muted-dark); margin:0 0 12px;">Offline Windows audio transcription tool with local Whisper inference.</p>
-          <a class="gumroad-pill" href="https://hellomockiva.gumroad.com/" target="_blank" rel="noopener noreferrer">Gumroad &rarr;</a>
-        </div>
-        <div class="bento-card" style="margin:0;">
-          <span class="chip-tag chip-crimson">macOS Utility</span>
-          <h4 style="margin:10px 0 4px; font-size:16px;">SceneShelf Mac</h4>
-          <p style="font-size:13px; color:var(--muted-dark); margin:0 0 12px;">Native macOS production asset &amp; scene organizer for video creators.</p>
-          <a class="gumroad-pill" href="https://hellomockiva.gumroad.com/" target="_blank" rel="noopener noreferrer">Gumroad &rarr;</a>
-        </div>
+        <div class="bento-card" style="margin:0;"><span class="chip-tag chip-emerald">$0+ &middot; Offline App</span><h4 style="margin:10px 0 4px; font-size:16px;">SubVault Desktop</h4><p style="font-size:13px; color:var(--muted-dark); margin:0 0 12px;">100% offline SaaS subscription, trial &amp; license tracker with SQLite storage.</p><a class="gumroad-pill" href="https://hellomockiva.gumroad.com/l/subvault" target="_blank" rel="noopener noreferrer">Get App &rarr;</a></div>
+        <div class="bento-card" style="margin:0;"><span class="chip-tag chip-emerald">$0+ &middot; Offline App</span><h4 style="margin:10px 0 4px; font-size:16px;">RideKeep Alarm</h4><p style="font-size:13px; color:var(--muted-dark); margin:0 0 12px;">Vehicle maintenance &amp; service interval alarm utility with zero cloud lock-in.</p><a class="gumroad-pill" href="https://hellomockiva.gumroad.com/l/ridekeep" target="_blank" rel="noopener noreferrer">Get App &rarr;</a></div>
+        <div class="bento-card" style="margin:0;"><span class="chip-tag chip-crimson">Windows AI</span><h4 style="margin:10px 0 4px; font-size:16px;">GrozzWhisper</h4><p style="font-size:13px; color:var(--muted-dark); margin:0 0 12px;">Offline Windows audio transcription tool with local Whisper inference.</p><a class="gumroad-pill" href="https://hellomockiva.gumroad.com/" target="_blank" rel="noopener noreferrer">Gumroad &rarr;</a></div>
+        <div class="bento-card" style="margin:0;"><span class="chip-tag chip-crimson">macOS Utility</span><h4 style="margin:10px 0 4px; font-size:16px;">SceneShelf Mac</h4><p style="font-size:13px; color:var(--muted-dark); margin:0 0 12px;">Native macOS production asset &amp; scene organizer for video creators.</p><a class="gumroad-pill" href="https://hellomockiva.gumroad.com/" target="_blank" rel="noopener noreferrer">Gumroad &rarr;</a></div>
       </div>
     </div>
   </section>
 
-  <!-- BAND 06: LIGHT EDITORIAL ENCORE & OBSIDIAN FOOTER -->
-  <section class="encore-band" id="contact">
-    <div class="encore-ring" aria-hidden="true"></div>
-    <div class="encore-eyebrow">AVAILABLE FOR JUNIOR &amp; MID ROLES · FREELANCE RETAINERS</div>
-    <h2 class="encore-display">IMAM PADILAH</h2>
-    <div class="encore-stage">
-      <div class="encore-stat">2+ YEARS EXP &middot; KLAVIYO &amp; BRAND SYSTEMS</div>
-      <img class="encore-cutout" src="assets/imam-portrait-cutout.png" alt="Imam Padilah Portrait Cutout Encore" />
-      <div class="encore-stat">SHOPIFY PDP &middot; NOTION &middot; OFFLINE APPS</div>
-    </div>
-  </section>
-
-  <footer class="dark-footer">
+  <!-- DARK FOOTER -->
+  <footer class="dark-footer" id="contact">
     <div class="dark-footer-inner">
-      <div class="hero-cta-cluster">
+      <div style="display:flex; flex-wrap:wrap; gap:12px;">
         <a class="pill-cta primary" href="mailto:imampadilah68@gmail.com">imampadilah68@gmail.com</a>
         <a class="pill-cta" href="cv-imam-padilah.pdf" target="_blank">Download CV PDF</a>
       </div>
@@ -2644,71 +1835,298 @@ GET https://brand.media/feed/?category=daily-digest
     document.documentElement.classList.add('js-ready');
     var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Scroll Progress + Horizontal Typographic Scrub (Band 03)
+    function clamp01(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
+    function seg(p, a, b) { return clamp01((p - a) / (b - a)); }
+    function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+    function easeInOut(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+    function lerp(a, b, t) { return a + (b - a) * t; }
+
+    var reelEl = document.getElementById('top');
+    var viewportEl = document.getElementById('cinema-viewport');
+    var topbarEl = document.getElementById('topbar');
+    var actRailEl = document.getElementById('act-rail');
+    var actDots = document.querySelectorAll('.act-dot[data-act]');
     var scrollBar = document.getElementById('scroll-bar');
-    var scrubBand = document.getElementById('scrub-band');
-    var scrubLeft = document.getElementById('scrub-left');
-    var scrubRight = document.getElementById('scrub-right');
 
-    function handleScrollEffects() {
-      var h = document.documentElement.scrollHeight - window.innerHeight;
-      scrollBar.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, window.scrollY / h) : 0) + ')';
+    // Cinema Layers
+    var elHeader = document.getElementById('c-hero-header');
+    var elBilling = document.getElementById('c-billing');
+    var elCrest = document.getElementById('c-crest');
+    var elSun = document.getElementById('c-sun');
+    var elWordmark = document.getElementById('c-wordmark');
+    var elPortrait = document.getElementById('c-portrait');
+    var elHeroBot = document.getElementById('c-hero-bottom');
+    var elFilm = document.getElementById('c-filmstrip');
 
-      if (!reducedMotion && scrubBand && scrubLeft && scrubRight) {
-        var r = scrubBand.getBoundingClientRect();
-        var progress = Math.max(-0.3, Math.min(1.2, (window.innerHeight - r.top) / (window.innerHeight + r.height)));
-        var shift = (progress - 0.5) * 80;
-        scrubLeft.style.transform = 'translateX(' + (-shift).toFixed(1) + 'px)';
-        scrubRight.style.transform = 'translateX(' + shift.toFixed(1) + 'px)';
-      }
+    var elA2L = document.getElementById('c-act2-left');
+    var elA2R = document.getElementById('c-act2-right');
+    var elDials = document.getElementById('c-dials');
+    var d1 = document.getElementById('dial-1');
+    var d2 = document.getElementById('dial-2');
+    var d3 = document.getElementById('dial-3');
+    var elDeck = document.getElementById('c-deck');
+    var fanEls = [document.getElementById('fan-0'), document.getElementById('fan-1'), document.getElementById('fan-2')];
+    var fanOrder = [0, 1, 2]; // index 0 = left, 1 = center, 2 = right
+
+    var elCurtain = document.getElementById('c-curtain');
+    var elAct3 = document.getElementById('c-act3');
+    var elWLeft = document.getElementById('c-word-left');
+    var elWRight = document.getElementById('c-word-right');
+    var elTicks = document.getElementById('c-ticks');
+    var elMiniStack = document.getElementById('c-mini-stack');
+    var elSpinSeal = document.getElementById('c-spin-seal');
+
+    var elAct4 = document.getElementById('c-act4');
+    var elA4Left = document.getElementById('c-a4-left');
+    var elA4Right = document.getElementById('c-a4-right');
+    var elPhone = document.getElementById('c-phone');
+    var flL1 = document.getElementById('flank-l1');
+    var flL2 = document.getElementById('flank-l2');
+    var flR1 = document.getElementById('flank-r1');
+    var flR2 = document.getElementById('flank-r2');
+
+    var elAct5 = document.getElementById('c-act5');
+    var elEncoreTitle = document.getElementById('c-encore-title');
+    var elEncoreCutout = document.getElementById('c-encore-cutout');
+
+    var targetP = 0;
+    var smoothP = 0;
+    var mouseX = 0, mouseY = 0;
+
+    function getTargetReelProgress() {
+      var rect = reelEl.getBoundingClientRect();
+      var total = reelEl.offsetHeight - window.innerHeight;
+      if (total <= 0) return 0;
+      return clamp01(-rect.top / total);
     }
-    window.addEventListener('scroll', handleScrollEffects, { passive: true });
-    handleScrollEffects();
 
-    // Subtle Mouse Parallax on Orbit Rings
+    function applyCinemaState(p) {
+      // Act phases
+      var p12 = easeInOut(seg(p, 0.03, 0.25));   // Hero -> Act 2 Dials & Deck
+      var p2 = easeOut(seg(p, 0.14, 0.30));      // Dials & Deck settle
+      var p23 = easeInOut(seg(p, 0.32, 0.50));   // White Paper Curtain Rise
+      var p3 = easeInOut(seg(p, 0.38, 0.62));    // Crafted / Imam Scrub across Paper
+      var p34 = easeInOut(seg(p, 0.54, 0.72));   // Switch Act 3 -> Act 4 Phone & Parallax
+      var p4 = easeInOut(seg(p, 0.60, 0.84));    // Parallax flank travel
+      var p45 = easeInOut(seg(p, 0.80, 0.94));   // Switch Act 4 -> Act 5 Light Encore
+
+      // ACT 1 HERO MORPH OUT
+      elHeader.style.opacity = (1 - p12).toFixed(3);
+      elHeader.style.transform = 'translate3d(0,' + (-36 * p12).toFixed(1) + 'px,0)';
+
+      elBilling.style.opacity = (1 - p12 * 1.15 < 0 ? 0 : 1 - p12 * 1.15).toFixed(3);
+      elBilling.style.transform = 'translate3d(0,' + (-42 * p12).toFixed(1) + 'px,0)';
+
+      elCrest.style.opacity = (1 - p12 * 1.2 < 0 ? 0 : 1 - p12 * 1.2).toFixed(3);
+      elCrest.style.transform = 'translateX(-50%) translate3d(0,' + (-60 * p12).toFixed(1) + 'px,0) scale(' + lerp(1, 0.6, p12).toFixed(3) + ')';
+
+      // Crimson Sun shrinks smoothly toward Dial 2 spot & fades as Dial 2 takes over
+      var sunScale = lerp(1, 0.44, p12);
+      var sunY = lerp(0, -180, p12);
+      var sunOp = p < 0.16 ? 1 : (1 - seg(p, 0.16, 0.24));
+      elSun.style.opacity = sunOp.toFixed(3);
+      elSun.style.transform = 'translate3d(0,' + sunY.toFixed(1) + 'px,0) scale(' + sunScale.toFixed(3) + ')';
+
+      // Huge Wordmark scales & drifts up
+      elWordmark.style.opacity = (1 - seg(p, 0.04, 0.20)).toFixed(3);
+      elWordmark.style.transform = 'translate(-50%, -62%) translate3d(0,' + (-140 * p12).toFixed(1) + 'px,0) scale(' + lerp(1, 0.88, p12).toFixed(3) + ')';
+
+      // Portrait Cutout glides down into card deck & morphs away
+      var portOp = 1 - seg(p, 0.14, 0.24);
+      elPortrait.style.opacity = portOp.toFixed(3);
+      elPortrait.style.transform = 'translate3d(0,' + (160 * p12).toFixed(1) + 'px,0) scale(' + lerp(1, 0.66, p12).toFixed(3) + ')';
+
+      elHeroBot.style.opacity = (1 - seg(p, 0.02, 0.14)).toFixed(3);
+      elHeroBot.style.transform = 'translate3d(0,' + (40 * p12).toFixed(1) + 'px,0)';
+
+      // Filmstrip sweeps diagonally upward across viewport between Act 1 and Act 2!
+      var filmY = lerp(0, -window.innerHeight * 0.82, easeInOut(seg(p, 0.02, 0.28)));
+      var filmOp = 1 - seg(p, 0.22, 0.30);
+      elFilm.style.opacity = filmOp.toFixed(3);
+      elFilm.style.transform = 'rotate(-2.2deg) translate3d(0,' + filmY.toFixed(1) + 'px,0)';
+
+      // ACT 2 METRIC DIALS & FANNED DECK
+      var act2Vis = seg(p, 0.14, 0.24) * (1 - seg(p, 0.38, 0.48));
+      elA2L.style.opacity = act2Vis.toFixed(3);
+      elA2L.style.transform = 'translate3d(' + lerp(-48, 0, p2).toFixed(1) + 'px,0,0)';
+      elA2R.style.opacity = act2Vis.toFixed(3);
+      elA2R.style.transform = 'translate3d(' + lerp(48, 0, p2).toFixed(1) + 'px,0,0)';
+
+      elDials.style.opacity = act2Vis.toFixed(3);
+      var dialFan = easeOut(seg(p, 0.14, 0.28));
+      d1.style.transform = 'translate3d(' + lerp(140, 0, dialFan).toFixed(1) + 'px,0,0) scale(' + lerp(0.55, 1, dialFan).toFixed(3) + ')';
+      d2.style.transform = 'scale(' + lerp(0.7, 1, dialFan).toFixed(3) + ')';
+      d3.style.transform = 'translate3d(' + lerp(-140, 0, dialFan).toFixed(1) + 'px,0,0) scale(' + lerp(0.55, 1, dialFan).toFixed(3) + ')';
+
+      elDeck.style.opacity = (seg(p, 0.16, 0.26) * (1 - seg(p, 0.42, 0.50))).toFixed(3);
+      var spread = easeOut(seg(p, 0.16, 0.32));
+      var spreadX = window.innerWidth < 640 ? 48 : (window.innerWidth < 1040 ? 115 : 235);
+
+      fanEls.forEach(function(card, i) {
+        var slot = fanOrder.indexOf(i); // 0=left, 1=center, 2=right
+        if (slot === 0) {
+          card.style.zIndex = 3;
+          card.style.opacity = lerp(0.4, 0.9, spread).toFixed(3);
+          card.style.transform = 'translate3d(' + (-spreadX * spread).toFixed(1) + 'px,' + (16 * spread).toFixed(1) + 'px,0) rotate(' + (-10 * spread).toFixed(2) + 'deg) scale(' + lerp(0.84, 0.92, spread).toFixed(3) + ')';
+          card.style.borderColor = 'rgba(245,244,239,0.14)';
+        } else if (slot === 1) {
+          card.style.zIndex = 5;
+          card.style.opacity = '1';
+          card.style.transform = 'translate3d(0,' + (-8 * spread).toFixed(1) + 'px,0) rotate(0deg) scale(' + lerp(0.82, 1.04, spread).toFixed(3) + ')';
+          card.style.borderColor = '#F04454';
+        } else {
+          card.style.zIndex = 3;
+          card.style.opacity = lerp(0.4, 0.9, spread).toFixed(3);
+          card.style.transform = 'translate3d(' + (spreadX * spread).toFixed(1) + 'px,' + (16 * spread).toFixed(1) + 'px,0) rotate(' + (10 * spread).toFixed(2) + 'deg) scale(' + lerp(0.84, 0.92, spread).toFixed(3) + ')';
+          card.style.borderColor = 'rgba(245,244,239,0.14)';
+        }
+      });
+
+      // RISING WHITE PAPER CURTAIN (ACT 3 -> 5)
+      var curtainY = lerp(104, 0, p23);
+      var curtainRadius = lerp(44, 0, seg(p, 0.48, 0.56));
+      elCurtain.style.transform = 'translate3d(0,' + curtainY.toFixed(2) + '%,0)';
+      elCurtain.style.borderTopLeftRadius = curtainRadius.toFixed(1) + 'px';
+      elCurtain.style.borderTopRightRadius = curtainRadius.toFixed(1) + 'px';
+      elCurtain.style.pointerEvents = p23 > 0.25 ? 'auto' : 'none';
+
+      // Light/Dark topbar sync
+      var isPaperHeader = (p > 0.48 && rectInsideReel());
+      topbarEl.classList.toggle('on-paper', isPaperHeader);
+
+      // ACT 3: SPLIT TYPOGRAPHY SCRUB
+      var act3Vis = seg(p, 0.36, 0.46) * (1 - p34);
+      elAct3.style.opacity = act3Vis.toFixed(3);
+      elAct3.style.pointerEvents = act3Vis > 0.2 ? 'auto' : 'none';
+      var wordShift = lerp(42, -16, p3);
+      elWLeft.style.transform = 'translate3d(' + (-wordShift).toFixed(1) + 'px,0,0)';
+      elWRight.style.transform = 'translate3d(' + wordShift.toFixed(1) + 'px,0,0)';
+      elTicks.style.transform = 'scaleX(' + lerp(0.75, 1, easeOut(seg(p, 0.38, 0.52))).toFixed(3) + ')';
+      elMiniStack.style.transform = 'translate3d(' + lerp(-48, 0, easeOut(seg(p, 0.40, 0.52))).toFixed(1) + 'px,0,0)';
+      elSpinSeal.style.transform = 'rotate(' + (p * 360).toFixed(1) + 'deg) scale(' + lerp(0.75, 1, easeOut(seg(p, 0.40, 0.52))).toFixed(3) + ')';
+
+      // ACT 4: PHONE SWITCHER + FLANKING PARALLAX PLATES
+      var act4Vis = p34 * (1 - p45);
+      elAct4.style.opacity = act4Vis.toFixed(3);
+      elAct4.style.pointerEvents = act4Vis > 0.2 ? 'auto' : 'none';
+      elPhone.style.transform = 'translate3d(0,' + lerp(48, 0, p34).toFixed(1) + 'px,0) scale(' + lerp(0.78, 1, p34).toFixed(3) + ')';
+
+      var flankSpread = 1 - p45;
+      flL1.style.transform = 'translate3d(' + lerp(-120, 0, p34 * flankSpread).toFixed(1) + 'px,' + lerp(60, -28 * p4, p34).toFixed(1) + 'px,0) rotate(-6deg)';
+      flL2.style.transform = 'translate3d(' + lerp(-90, 0, p34 * flankSpread).toFixed(1) + 'px,' + lerp(90, 18 * p4, p34).toFixed(1) + 'px,0) rotate(5deg)';
+      flR1.style.transform = 'translate3d(' + lerp(120, 0, p34 * flankSpread).toFixed(1) + 'px,' + lerp(60, -22 * p4, p34).toFixed(1) + 'px,0) rotate(6deg)';
+      flR2.style.transform = 'translate3d(' + lerp(100, 0, p34 * flankSpread).toFixed(1) + 'px,' + lerp(90, 24 * p4, p34).toFixed(1) + 'px,0) rotate(-4deg)';
+      elA4Left.style.transform = 'translate3d(' + lerp(-36, 0, p34).toFixed(1) + 'px,0,0)';
+      elA4Right.style.transform = 'translate3d(' + lerp(36, 0, p34).toFixed(1) + 'px,0,0)';
+
+      // ACT 5: LIGHT ENCORE & CUTOUT REVEAL
+      elAct5.style.opacity = p45.toFixed(3);
+      elAct5.style.pointerEvents = p45 > 0.2 ? 'auto' : 'none';
+      elEncoreTitle.style.transform = 'translate3d(0,' + lerp(28, 0, p45).toFixed(1) + 'px,0) scale(' + lerp(0.92, 1, p45).toFixed(3) + ')';
+      elEncoreCutout.style.transform = 'translate(-50%,' + lerp(90, 0, p45).toFixed(1) + 'px)';
+
+      // Highlight Act Rail Dot
+      var activeActIdx = p < 0.16 ? 0 : p < 0.36 ? 1 : p < 0.56 ? 2 : p < 0.80 ? 3 : 4;
+      actDots.forEach(function(dot) {
+        var idx = dot.getAttribute('data-act');
+        if (idx !== null) dot.classList.toggle('active', Number(idx) === activeActIdx);
+      });
+    }
+
+    function rectInsideReel() {
+      var r = reelEl.getBoundingClientRect();
+      return r.bottom > 100 && r.top <= 0;
+    }
+
+    function animationLoop() {
+      targetP = getTargetReelProgress();
+      smoothP = reducedMotion ? targetP : (smoothP + (targetP - smoothP) * 0.11);
+      if (Math.abs(targetP - smoothP) < 0.0004) smoothP = targetP;
+      applyCinemaState(smoothP);
+
+      // Update global scroll bar & topbar outside cinema reel
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      scrollBar.style.transform = 'scaleX(' + (h > 0 ? clamp01(window.scrollY / h) : 0) + ')';
+
+      var r = reelEl.getBoundingClientRect();
+      var inArchivePaper = false;
+      document.querySelectorAll('.band-paper').forEach(function(bp) {
+        var br = bp.getBoundingClientRect();
+        if (br.top < 66 && br.bottom > 66) inArchivePaper = true;
+      });
+      if (r.bottom <= 66) {
+        topbarEl.classList.toggle('on-paper', inArchivePaper);
+        actRailEl.classList.add('hide-rail');
+      } else {
+        actRailEl.classList.remove('hide-rail');
+      }
+
+      requestAnimationFrame(animationLoop);
+    }
+
+    if (!reducedMotion) {
+      requestAnimationFrame(animationLoop);
+    } else {
+      applyCinemaState(0);
+    }
+
+    function jumpToAct(pVal) {
+      var total = reelEl.offsetHeight - window.innerHeight;
+      var targetY = reelEl.offsetTop + total * pVal;
+      window.scrollTo({ top: targetY, behavior: reducedMotion ? 'auto' : 'smooth' });
+    }
+
+    // Mouse Parallax on Orbit Rings
     document.addEventListener('pointermove', function(e) {
       if (reducedMotion || window.innerWidth < 768) return;
-      var nx = (e.clientX / window.innerWidth - 0.5) * 18;
-      var ny = (e.clientY / window.innerHeight - 0.5) * 18;
+      mouseX = (e.clientX / window.innerWidth - 0.5) * 20;
+      mouseY = (e.clientY / window.innerHeight - 0.5) * 20;
       document.querySelectorAll('.orbit-ring').forEach(function(ring) {
         var dir = parseFloat(ring.getAttribute('data-orbit') || '1');
-        ring.style.transform = 'translate(calc(-50% + ' + (nx * dir).toFixed(1) + 'px), calc(-50% + ' + (ny * dir).toFixed(1) + 'px))';
+        ring.style.transform = 'translate(calc(-50% + ' + (mouseX * dir).toFixed(1) + 'px), calc(-50% + ' + (mouseY * dir).toFixed(1) + 'px))';
       });
     }, { passive: true });
 
-    // Scroll Reveal Observer
+    // Cycle Fanned Deck
+    function rotateFanDeck(dir) {
+      if (dir > 0) fanOrder.unshift(fanOrder.pop());
+      else fanOrder.push(fanOrder.shift());
+      applyCinemaState(smoothP);
+    }
+
+    function focusFanCard(cardIndex, targetHref) {
+      var slot = fanOrder.indexOf(cardIndex);
+      if (slot === 0) { rotateFanDeck(1); return; }
+      if (slot === 2) { rotateFanDeck(-1); return; }
+      var el = document.querySelector(targetHref);
+      if (el) el.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+    }
+
+    // Interactive Phone Preview Switcher in Act 4
+    var phoneSlides = [
+      { title: 'SOLA BOTANICALS', img: 'assets/dtc/sola-wellness-email-design.png' },
+      { title: 'PAWKIN KLAVIYO', img: 'assets/dtc/shot-01-overview-1600x1200.png' },
+      { title: 'STRATA® EMAIL QA', img: 'assets/strata/09-email-system-01.png' },
+      { title: 'DAILY LEDGER HTML', img: 'assets/project-01-editorial.png?v=2' }
+    ];
+    var phoneSlideIdx = 0;
+    function cyclePhonePreview() {
+      phoneSlideIdx = (phoneSlideIdx + 1) % phoneSlides.length;
+      document.getElementById('c-phone-title').textContent = phoneSlides[phoneSlideIdx].title;
+      document.getElementById('c-phone-img').src = phoneSlides[phoneSlideIdx].img;
+    }
+
+    // Scroll Reveal Observer for Archive Sections
     var revealEls = document.querySelectorAll('.reveal');
     if ('IntersectionObserver' in window) {
       var obs = new IntersectionObserver(function(entries) {
         entries.forEach(function(en) {
-          if (en.isIntersecting) {
-            en.target.classList.add('is-visible');
-            obs.unobserve(en.target);
-          }
+          if (en.isIntersecting) { en.target.classList.add('is-visible'); obs.unobserve(en.target); }
         });
       }, { threshold: 0.05 });
       revealEls.forEach(function(el) { obs.observe(el); });
     } else {
       revealEls.forEach(function(el) { el.classList.add('is-visible'); });
-    }
-
-    // Fanned Showcase Deck Rotation (Band 02)
-    function rotateFanDeck(dir) {
-      var cards = Array.from(document.querySelectorAll('#fanned-stage .fan-card'));
-      var order = ['left', 'center', 'right'];
-      cards.forEach(function(card) {
-        var idx = order.indexOf(card.getAttribute('data-pos'));
-        var next = (idx + dir + 3) % 3;
-        card.setAttribute('data-pos', order[next]);
-      });
-    }
-
-    function focusFanCard(card, targetHref) {
-      var pos = card.getAttribute('data-pos');
-      if (pos === 'left') { rotateFanDeck(1); return; }
-      if (pos === 'right') { rotateFanDeck(-1); return; }
-      var el = document.querySelector(targetHref);
-      if (el) el.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
     }
 
     // Category Archive Filter
