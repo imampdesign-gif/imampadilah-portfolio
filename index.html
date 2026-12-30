@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Imam Padilah, S.Kom. — Interactive Email, Systems &amp; 3D Design Portfolio</title>
+  <title>Imam Padilah, S.Kom. — Email, Brand Identity, UI/UX &amp; Digital Systems Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -1231,6 +1231,92 @@
       padding: 16px 0 6px;
     }
 
+    .tab-row { display: inline-flex; }
+    .showcase-block {
+      background: var(--surface-soft);
+      border: 1px solid var(--hairline);
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 22px;
+    }
+    .showcase-block:last-child { margin-bottom: 0; }
+    .showcase-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .showcase-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .shot-card {
+      margin: 0;
+      background: #FFFFFF;
+      border: 1px solid var(--hairline);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 14px rgba(45, 53, 89, 0.05);
+      transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
+    }
+    .shot-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 28px -8px rgba(74, 59, 153, 0.18);
+    }
+    .shot-trigger {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: none;
+      background: #EEF1F8;
+      cursor: zoom-in;
+      overflow: hidden;
+    }
+    .shot-trigger img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+    .shot-trigger.tall img {
+      height: 260px;
+      object-position: top center;
+    }
+    .shot-trigger.square img {
+      height: auto;
+      aspect-ratio: 1 / 1;
+      object-position: center;
+    }
+    .shot-cap {
+      padding: 12px 14px;
+      font-size: 12.5px;
+      line-height: 1.48;
+      color: var(--muted);
+    }
+    .shot-cap strong {
+      display: block;
+      color: var(--ink-strong);
+      font-size: 13.5px;
+      margin-bottom: 3px;
+    }
+
     @media (max-width: 980px) {
       .nav-wrap {
         position: static;
@@ -1251,7 +1337,7 @@
       .container {
         padding: 16px 12px 60px;
       }
-      .hero-grid, .email-lab-grid, .campaign-lab-grid, .channel-mockup-grid, .case-grid, .anatomy-panel.active, .notion-layout, .excel-grid, .icons-grid, .apps-grid {
+      .hero-grid, .email-lab-grid, .campaign-lab-grid, .channel-mockup-grid, .case-grid, .anatomy-panel.active, .notion-layout, .excel-grid, .icons-grid, .apps-grid, .grid-2, .grid-3 {
         grid-template-columns: 1fr;
       }
       .preview-frame-shell, .inbox-chrome, .soft-box, .sim-box, .ab-compare-box, .ab-rationale-bar, .ab-matrix {
@@ -1293,11 +1379,11 @@
       </a>
       <div class="nav-links">
         <a href="#email-work">Email Lab</a>
-        <a href="#campaign-work">Campaigns &amp; QA</a>
-        <a href="#notion-work">Notion Systems</a>
-        <a href="#excel-work">Excel Planners</a>
-        <a href="#icon-work">3D Icons</a>
-        <a href="#apps-work">Apps</a>
+        <a href="#dtc-work">DTC &amp; Shopify</a>
+        <a href="#brand-ui-work">Brand &amp; UI</a>
+        <a href="#social-work">Social &amp; Ads</a>
+        <a href="#notion-work">Systems</a>
+        <a href="#icon-work">3D &amp; Apps</a>
         <a class="nav-cta" href="cv-imam-padilah.pdf" target="_blank">Download CV (PDF)</a>
       </div>
     </nav>
@@ -1309,15 +1395,18 @@
     <section class="hero-grid">
       <div class="hero-card" id="hero-card">
         <div class="hero-inner">
-          <div class="hero-chip"><i></i> Available for Remote Roles &middot; Email, Systems &amp; 3D Design</div>
-          <h1>Designing interactive <span>editorial campaigns</span>, automated workspaces &amp; 3D icons.</h1>
+          <div class="hero-chip"><i></i> Available for Freelance &amp; Remote Roles &middot; UTC+7 (APAC / US / EU)</div>
+          <h1>Designing <span>Klaviyo email systems</span>, brand identities, Shopify PDPs &amp; product UI.</h1>
           <p>
-            Computer Systems Engineering graduate (GPA 3.91) and Spacepixel 3D Designer building responsive HTML5 newsletters, relational Notion Formula 2.0 workspaces, 24-sheet Excel systems, and Blender 3D icon packs.
+            Computer Systems Engineering graduate (GPA 3.91) &amp; multidisciplinary designer crafting responsive HTML5 emails, DTC Shopify creatives, end-to-end brand systems (STRATA &amp; KOVA), Notion/Excel automation, and 3D icons.
           </p>
           <div class="hero-btns">
             <a class="btn-white" href="cv-imam-padilah.pdf" target="_blank">Download Resume (PDF)</a>
-            <a class="btn-glass" href="https://hellomockiva.gumroad.com/" target="_blank" rel="noopener noreferrer">Gumroad Store</a>
-            <a class="btn-glass" href="https://www.behance.net/imampadilah" target="_blank" rel="noopener noreferrer">Behance 3D Work</a>
+            <a class="btn-glass" href="https://www.fiverr.com/imampadilah" target="_blank" rel="noopener noreferrer">Fiverr Profile</a>
+            <a class="btn-glass" href="https://www.behance.net/imampadilah" target="_blank" rel="noopener noreferrer">Behance</a>
+            <a class="btn-glass" href="https://dribbble.com/imampadilah" target="_blank" rel="noopener noreferrer">Dribbble</a>
+            <a class="btn-glass" href="https://contra.com/imampadilah68_p8xucz85" target="_blank" rel="noopener noreferrer">Contra</a>
+            <a class="btn-glass" href="https://hellomockiva.gumroad.com/" target="_blank" rel="noopener noreferrer">Gumroad</a>
           </div>
         </div>
       </div>
@@ -1328,21 +1417,21 @@
           <div class="coral-box">
             <svg class="coral-wave" viewBox="0 0 170 110"><path d="M0 75 Q 40 25 85 60 T 170 35 L 170 110 L 0 110 Z" fill="#FFFFFF"/></svg>
             <div style="display:flex; justify-content:space-between; align-items:center;">
-              <span style="font-size:12px; font-weight:700; opacity:0.9;">Interactive Portfolio Mode</span>
-              <span style="background:rgba(255,255,255,0.22); padding:4px 10px; border-radius:999px; font-size:11px; font-weight:700;">Live Labs Below</span>
+              <span style="font-size:12px; font-weight:700; opacity:0.9;">Unified Portfolio Hub</span>
+              <span style="background:rgba(255,255,255,0.22); padding:4px 10px; border-radius:999px; font-size:11px; font-weight:700;">All Projects</span>
             </div>
             <div style="margin:14px 0;">
-              <div style="font-size:28px; font-weight:800; line-height:1.15;">6 Disciplines</div>
-              <div style="font-size:13px; opacity:0.9; margin-top:4px;">Test 4 live HTML newsletters, inspect A/B kits, simulate Notion &amp; Excel, and tilt 3D icons.</div>
+              <div style="font-size:28px; font-weight:800; line-height:1.15;">9 Disciplines</div>
+              <div style="font-size:13px; opacity:0.9; margin-top:4px;">Test 6 live HTML emails, launch KOVA UI prototype, inspect STRATA brand systems, DTC PDPs, ads &amp; 3D kits.</div>
             </div>
-            <a href="#email-work" style="color:#FFFFFF; font-size:13px; font-weight:700; text-decoration:none; display:inline-flex; align-items:center; gap:6px;">Explore Interactive Labs &rarr;</a>
+            <a href="#dtc-work" style="color:#FFFFFF; font-size:13px; font-weight:700; text-decoration:none; display:inline-flex; align-items:center; gap:6px;">Explore All Case Studies &rarr;</a>
           </div>
         </div>
 
         <div class="hero-stats-card">
-          <div class="h-stat"><strong>3.91</strong><span>GPA &middot; S.Kom.</span></div>
-          <div class="h-stat"><strong>4 Live</strong><span>HTML Newsletters</span></div>
-          <div class="h-stat"><strong>4 Packs</strong><span>3D Blender Icons</span></div>
+          <div class="h-stat"><strong>6 Live</strong><span>HTML Emails</span></div>
+          <div class="h-stat"><strong>STRATA &amp; KOVA</strong><span>Brand &amp; UI Systems</span></div>
+          <div class="h-stat"><strong>PAWKIN &amp; SOLA</strong><span>Klaviyo &amp; DTC Ads</span></div>
         </div>
       </div>
     </section>
@@ -1350,15 +1439,15 @@
     <!-- FILTER DOCK -->
     <div class="filter-shell">
       <div class="filter-track" role="tablist">
-        <button class="filter-pill active" onclick="filterSection('all', this)">All Work (6)</button>
-        <button class="filter-pill" onclick="filterSection('email', this)">Email Lab</button>
-        <button class="filter-pill" onclick="filterSection('campaigns', this)">Campaigns &amp; QA</button>
-        <button class="filter-pill" onclick="filterSection('notion', this)">Notion Templates</button>
-        <button class="filter-pill" onclick="filterSection('excel', this)">Excel Planners</button>
-        <button class="filter-pill" onclick="filterSection('3d', this)">3D Icons</button>
-        <button class="filter-pill" onclick="filterSection('apps', this)">Desktop Apps</button>
+        <button class="filter-pill active" onclick="filterSection('all', this)">All Work (9)</button>
+        <button class="filter-pill" onclick="filterSection('email', this)">Email &amp; Klaviyo</button>
+        <button class="filter-pill" onclick="filterSection('brand', this)">Brand &amp; Illustration</button>
+        <button class="filter-pill" onclick="filterSection('uiux', this)">UI/UX &amp; Shopify PDP</button>
+        <button class="filter-pill" onclick="filterSection('social', this)">Social &amp; Paid Ads</button>
+        <button class="filter-pill" onclick="filterSection('systems', this)">Notion &amp; Excel</button>
+        <button class="filter-pill" onclick="filterSection('3d-apps', this)">3D &amp; Apps</button>
       </div>
-      <span id="filter-status" style="font-size:12.5px; font-weight:600; color:var(--muted);">Showing all 6 interactive sections</span>
+      <span id="filter-status" style="font-size:12.5px; font-weight:600; color:var(--muted);">Showing all 9 portfolio sections</span>
     </div>
 
     <!-- SECTION 1: INTERACTIVE EMAIL LAB + DRAGGABLE A/B SLIDER -->
@@ -1367,7 +1456,7 @@
         <div>
           <span class="sec-badge iris">Interactive Email Lab &middot; Multi-Brand Spec</span>
           <h2>Multi-Brand Responsive Newsletters &amp; A/B Optimization</h2>
-          <p class="sec-sub">Switch across 4 responsive HTML email brands (Daily News, Weekly Culinary, Event Gala &amp; DTC Wellness), toggle 600px/375px viewports &amp; Dark Mode, and compare A/B test lifts.</p>
+          <p class="sec-sub">Switch across 6 responsive HTML email brands (Daily News, Weekly Culinary, Event Gala, DTC Wellness, KOVA Hardware &amp; STRATA®), toggle 600px/375px viewports &amp; Dark Mode, and compare A/B test lifts.</p>
         </div>
         <div class="seg-pills">
           <button class="seg-btn active" onclick="setEmailView('visual', this)">Visual</button>
@@ -1388,6 +1477,8 @@
               <button class="seg-btn" onclick="setEmailEdition('culinary-weekly-newsletter.html?v=2', 'nosher', this)">Table &amp; Culture</button>
               <button class="seg-btn" onclick="setEmailEdition('event-fundraising-newsletter.html?v=2', 'kveller', this)">Forum Gala</button>
               <button class="seg-btn" onclick="setEmailEdition('sola-wellness-newsletter.html?v=2', 'sola', this)">DTC Wellness (Sola)</button>
+              <button class="seg-btn" onclick="setEmailEdition('kova-welcome-email.html', 'kova', this)">KOVA Hardware</button>
+              <button class="seg-btn" onclick="setEmailEdition('strata-trial-recovery-email.html', 'strata', this)">STRATA&reg; SaaS</button>
             </div>
             <span id="edition-badge" class="sec-badge iris" style="margin:0;">Daily Ledger Broadsheet</span>
           </div>
@@ -1555,8 +1646,253 @@
       </div>
     </section>
 
+    <!-- NEW SECTION A: DTC E-COMMERCE, KLAVIYO RETENTION & SHOPIFY PDP -->
+    <section id="dtc-work" class="section reveal" data-cat="email uiux">
+      <div class="sec-head">
+        <div>
+          <span class="sec-badge iris">DTC E-Commerce &middot; Klaviyo Flows &amp; Shopify PDP</span>
+          <h2>PAWKIN, PUREWELL &amp; Multi-Brand E-Commerce Email Systems</h2>
+          <p class="sec-sub">Conversion-focused lifecycle retention flows, Shopify/Amazon PDP infographics, Supplement Facts labels, and multi-brand newsletter campaigns built in Figma &amp; coded HTML/CSS.</p>
+        </div>
+        <a class="seg-btn active" href="assets/dtc/IP-Creative-Ecommerce-Portfolio.pdf" target="_blank" style="text-decoration:none; background:var(--iris-grad); color:#FFFFFF;">Download E-Commerce Deck (PDF) &rarr;</a>
+      </div>
+
+      <div class="showcase-block">
+        <div class="showcase-head">
+          <div>
+            <div class="showcase-tags">
+              <span class="sec-badge iris" style="margin:0;">Pet DTC Retention</span>
+              <span class="sec-badge green" style="margin:0;">6 Klaviyo Flows + HTML</span>
+            </div>
+            <h3 style="margin:6px 0 4px; font-size:19px; color:var(--ink-strong);">PAWKIN Harness Co. — 6-Flow Klaviyo Email System &amp; HTML Templates</h3>
+            <p style="margin:0; font-size:13.5px; color:var(--muted); max-width:74ch;">Modular lifecycle sequence covering Welcome Offer (<code>PAW20</code>), 3-Gift Bundle, Feature Comparison Matrix, 80,000+ Review Social Proof, and 48h Winback—with 600px table code &amp; mobile 375px hierarchy.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <figure class="shot-card">
+            <button class="shot-trigger" onclick="openLightbox('assets/dtc/shot-01-overview-1600x1200.png', 'PAWKIN — Full 6-Flow Klaviyo System Overview')"><img src="assets/dtc/shot-01-overview-1600x1200.png" loading="lazy" alt="PAWKIN Klaviyo Email System Overview"></button>
+            <figcaption class="shot-cap"><strong>6-Flow System Overview</strong>Complete lifecycle architecture designed for mobile scannability.</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <button class="shot-trigger" onclick="openLightbox('assets/dtc/shot-02-welcome-hero-1600x1200.png', 'PAWKIN — Welcome Offer &amp; Hero Product Story')"><img src="assets/dtc/shot-02-welcome-hero-1600x1200.png" loading="lazy" alt="PAWKIN Welcome Hero Flow"></button>
+            <figcaption class="shot-cap"><strong>Welcome &amp; Product Story</strong>Pain-point heat hook paired with dynamic Klaviyo merge tags.</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <button class="shot-trigger" onclick="openLightbox('assets/dtc/shot-03-gifts-comparison-1600x1200.png', 'PAWKIN — 3-Gift Bundle &amp; Comparison Matrix')"><img src="assets/dtc/shot-03-gifts-comparison-1600x1200.png" loading="lazy" alt="PAWKIN Free Gifts and Comparison Matrix"></button>
+            <figcaption class="shot-cap"><strong>Bundle Stack &amp; Us vs. Them</strong>Three-tier free gift stack and scannable comparison table.</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <button class="shot-trigger" onclick="openLightbox('assets/dtc/shot-04-social-winback-html-1600x1200.png', 'PAWKIN — Social Proof, 48h Winback &amp; HTML Code')"><img src="assets/dtc/shot-04-social-winback-html-1600x1200.png" loading="lazy" alt="PAWKIN Social Proof Winback and HTML Code"></button>
+            <figcaption class="shot-cap"><strong>Retention + Coded HTML</strong>Review proof, urgency winback, and production HTML table snippet.</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <button class="shot-trigger" onclick="openLightbox('assets/dtc/shot-05-paid-social-ads-1600x1200.png', 'PAWKIN — Meta Paid Social A/B Showcase')"><img src="assets/dtc/shot-05-paid-social-ads-1600x1200.png" loading="lazy" alt="PAWKIN Meta A/B Static Ads"></button>
+            <figcaption class="shot-cap"><strong>Paid Social A/B System</strong>Unified creative testing matrix pairing static ads with email flows.</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <button class="shot-trigger" onclick="openLightbox('assets/dtc/shot-00-portfolio-cover-1600x1200.png', 'IP Creative E-Commerce Case Study Index')"><img src="assets/dtc/shot-00-portfolio-cover-1600x1200.png" loading="lazy" alt="Ecommerce Portfolio Case Study Index"></button>
+            <figcaption class="shot-cap"><strong>8-Page Portfolio PDF</strong>Full downloadable deck detailing email &amp; CPG deliverables.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="showcase-block">
+        <div class="showcase-head">
+          <div>
+            <div class="showcase-tags">
+              <span class="sec-badge" style="margin:0;">CPG Supplements</span>
+              <span class="sec-badge iris" style="margin:0;">Shopify &amp; Amazon PDP</span>
+              <span class="sec-badge green" style="margin:0;">Supplement Facts</span>
+            </div>
+            <h3 style="margin:6px 0 4px; font-size:19px; color:var(--ink-strong);">PUREWELL Nutrition — CPG Ad, Shopify PDP Infographics, Label &amp; Launch Email</h3>
+            <p style="margin:0; font-size:13.5px; color:var(--muted); max-width:74ch;">End-to-end supplement launch assets: studio product compositing, dark-surface PDP benefit modules, FDA-style Supplement Facts panel formatting, and matching Klaviyo launch email.</p>
+          </div>
+        </div>
+        <div class="grid-2">
+          <figure class="shot-card">
+            <button class="shot-trigger" onclick="openLightbox('assets/dtc/shot-06-purewell-cpg-ad-pdp-1600x1200.png', 'PUREWELL — Paid Social Ad &amp; Shopify PDP Infographic')"><img src="assets/dtc/shot-06-purewell-cpg-ad-pdp-1600x1200.png" loading="lazy" alt="PUREWELL Paid Social Ad and Shopify PDP"></button>
+            <figcaption class="shot-cap"><strong>Paid Social Ad + Shopify PDP Graphic</strong>Macro callouts, clean ingredient pills, and 4-card athlete benefit grid.</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <button class="shot-trigger" onclick="openLightbox('assets/dtc/shot-07-purewell-label-email-1600x1200.png', 'PUREWELL — Supplement Facts Update &amp; Launch Email')"><img src="assets/dtc/shot-07-purewell-label-email-1600x1200.png" loading="lazy" alt="PUREWELL Supplement Facts Label and Launch Email"></button>
+            <figcaption class="shot-cap"><strong>Supplement Facts Label + Klaviyo Email</strong>Tabular nutrition layout formatting paired with mobile-first launch campaign.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="showcase-block">
+        <div class="showcase-head">
+          <div>
+            <div class="showcase-tags">
+              <span class="sec-badge" style="margin:0;">Beverage, Beauty &amp; Editorial</span>
+              <span class="sec-badge iris" style="margin:0;">8 Multi-Brand Campaigns</span>
+            </div>
+            <h3 style="margin:6px 0 4px; font-size:19px; color:var(--ink-strong);">SOLA Botanicals &amp; 8 Multi-Brand Email Showcase</h3>
+            <p style="margin:0; font-size:13.5px; color:var(--muted); max-width:74ch;">Long-form vertical email campaigns spanning <em>SOLA Zero Sugar Beverages</em>, <em>Amarey</em>, <em>Lumiere Paris</em>, culinary digests, and daily news.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <figure class="shot-card">
+            <button class="shot-trigger tall" onclick="openLightbox('assets/dtc/sola-wellness-email-design.png', 'SOLA Botanicals — DTC Beverage Email Campaign')"><img src="assets/dtc/sola-wellness-email-design.png" loading="lazy" alt="SOLA Botanicals Email Design"></button>
+            <figcaption class="shot-cap"><strong>SOLA Botanicals (Beverage CPG)</strong>Comparison pillar, flavor blocks &amp; best-seller grid.</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <button class="shot-trigger" onclick="openLightbox('assets/dtc/behance-newsletter-cover.png', 'Multi-Brand Email &amp; Newsletter Portfolio Cover')"><img src="assets/dtc/behance-newsletter-cover.png" loading="lazy" alt="Multi-Brand Email Cover"></button>
+            <figcaption class="shot-cap"><strong>Multi-Brand Series Cover</strong>Editorial, skincare, beverage &amp; hardware campaigns.</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <button class="shot-trigger tall" onclick="openLightbox('assets/dtc/behance-newsletter-showcase.png', '8 Full-Length Multi-Brand Email Campaigns')"><img src="assets/dtc/behance-newsletter-showcase.png" loading="lazy" alt="8 Multi-Brand Email Showcase"></button>
+            <figcaption class="shot-cap"><strong>8 Full-Length Campaigns (Click to Zoom)</strong>Inspect full vertical typography, CTA rhythm &amp; sections.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW SECTION B: BRAND IDENTITY, ILLUSTRATION & PRODUCT UI/UX (STRATA + KOVA) -->
+    <section id="brand-ui-work" class="section reveal" data-cat="brand uiux email">
+      <div class="sec-head">
+        <div>
+          <span class="sec-badge iris">Brand Architecture, Vector Systems &amp; Dual-Mode Product UI</span>
+          <h2>STRATA&reg; Swiss Brand System &amp; KOVA Hardware UI/UX</h2>
+          <p class="sec-sub">Full-cycle identity engineering created in VectorCraft &amp; FigCraft: logo geometry, 45&deg; chamfer tokens, 23 axonometric illustrations, custom SVG icon kits, Light/Dark dashboards, and live prototypes.</p>
+        </div>
+        <div class="seg-pills">
+          <a class="seg-btn active" href="kova-prototype/" target="_blank" style="text-decoration:none; background:var(--iris-grad); color:#FFFFFF;">Launch KOVA Prototype &rarr;</a>
+          <a class="seg-btn" href="https://www.behance.net/gallery/260618107/STRATA-Swiss-Brand-Digital-Design-System" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">STRATA on Behance &rarr;</a>
+        </div>
+      </div>
+
+      <div class="showcase-block">
+        <div class="showcase-head">
+          <div>
+            <div class="showcase-tags">
+              <span class="sec-badge iris" style="margin:0;">Phases 01–13 Complete</span>
+              <span class="sec-badge" style="margin:0;">23 Axonometric Illustrations</span>
+              <span class="sec-badge green" style="margin:0;">Email Design System</span>
+            </div>
+            <h3 style="margin:6px 0 4px; font-size:19px; color:var(--ink-strong);">STRATA&reg; — Swiss Brand Identity, Axonometric Illustration &amp; Email System</h3>
+            <p style="margin:0; font-size:13.5px; color:var(--muted); max-width:74ch;">Agency-grade visual system featuring custom chamfered typography &amp; modular logomark, 16 precision UI icons, 23 architectural axonometric illustrations (Hero, Spot, Process, Editorial), and Dark/Light HTML email templates.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <figure class="shot-card">
+            <button class="shot-trigger" onclick="openLightbox('assets/strata/00-behance-cover.png', 'STRATA® — Behance Flagship Presentation Cover')"><img src="assets/strata/00-behance-cover.png" loading="lazy" alt="STRATA Behance Cover"></button>
+            <figcaption class="shot-cap"><strong>Brand Flagship Cover</strong>Swiss precision positioning &amp; architectural identity system.</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <button class="shot-trigger" onclick="openLightbox('assets/strata/03-logo-anatomy.png', 'STRATA® — Logo Construction, Clearspace &amp; 45° Chamfer')"><img src="assets/strata/03-logo-anatomy.png" loading="lazy" alt="STRATA Logo Anatomy"></button>
+            <figcaption class="shot-cap"><strong>Logo Geometry &amp; Clearspace</strong>Grid-locked proportions, optical kerning &amp; monochrome rules.</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <button class="shot-trigger" onclick="openLightbox('assets/strata/04-visual-identity.png', 'STRATA® — Visual Identity: Color Scales, Type &amp; 16 Icons')"><img src="assets/strata/04-visual-identity.png" loading="lazy" alt="STRATA Visual Identity System"></button>
+            <figcaption class="shot-cap"><strong>Color Ratios, Type &amp; 16 Icons</strong>100–900 HSB palette, Bebas/Inter pairing &amp; custom SVG icons.</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <button class="shot-trigger" onclick="openLightbox('assets/strata/09M-01-full-collection-showcase.png', 'STRATA® Phase 09 — 23 Axonometric Illustration System')"><img src="assets/strata/09M-01-full-collection-showcase.png" loading="lazy" alt="STRATA 23 Axonometric Illustration System"></button>
+            <figcaption class="shot-cap"><strong>23 Axonometric Illustrations</strong>Cohesive technical bevelled-slab visual family across 6 categories.</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <button class="shot-trigger" onclick="openLightbox('assets/strata/06-digital-flagship.png', 'STRATA® — Digital Flagship Website &amp; Product UI')"><img src="assets/strata/06-digital-flagship.png" loading="lazy" alt="STRATA Digital Flagship UI"></button>
+            <figcaption class="shot-cap"><strong>Digital Flagship UI</strong>Web application design tokens, cards &amp; responsive grid behavior.</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <button class="shot-trigger" onclick="openLightbox('assets/strata/09-email-system-01.png', 'STRATA® Phase 10 — Lifecycle HTML Email System &amp; Dark QA')"><img src="assets/strata/09-email-system-01.png" loading="lazy" alt="STRATA Email Design System"></button>
+            <figcaption class="shot-cap"><strong>STRATA Email System &amp; QA</strong>Modular onboarding &amp; trial-recovery HTML templates (also live in Lab above).</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="showcase-block">
+        <div class="showcase-head">
+          <div>
+            <div class="showcase-tags">
+              <span class="sec-badge green" style="margin:0;">Interactive Prototype</span>
+              <span class="sec-badge iris" style="margin:0;">Light &amp; Dark Tokens</span>
+              <span class="sec-badge" style="margin:0;">12 Duotone Icons</span>
+            </div>
+            <h3 style="margin:6px 0 4px; font-size:19px; color:var(--ink-strong);">KOVA — Carbon-Zero Brand Identity, Vector Icons &amp; Dual-Mode UI/UX System</h3>
+            <p style="margin:0; font-size:13.5px; color:var(--muted); max-width:74ch;">End-to-end hardware &amp; companion software design: geometric identity grid, 12 pixel-snapped vector UI icons, Light &amp; Dark variable token dashboards, Auto Layout component library, and interactive HTML prototype.</p>
+          </div>
+          <a class="seg-btn active" href="kova-prototype/" target="_blank" style="text-decoration:none; background:var(--iris-grad); color:#FFFFFF;">Open Interactive Prototype &rarr;</a>
+        </div>
+        <div class="grid-3">
+          <figure class="shot-card">
+            <button class="shot-trigger" onclick="openLightbox('assets/kova/04-kova-ui-light-dashboard.png', 'KOVA — Smart Dashboard UI (Light Token Theme)')"><img src="assets/kova/04-kova-ui-light-dashboard.png" loading="lazy" alt="KOVA Light Dashboard UI"></button>
+            <figcaption class="shot-cap"><strong>Dashboard UI — Light Mode</strong>Balance hero, KPI cards &amp; semantic surface variables.</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <button class="shot-trigger" onclick="openLightbox('assets/kova/05-kova-ui-dark-dashboard.png', 'KOVA — Smart Dashboard UI (Dark Token Theme)')"><img src="assets/kova/05-kova-ui-dark-dashboard.png" loading="lazy" alt="KOVA Dark Dashboard UI"></button>
+            <figcaption class="shot-cap"><strong>Dashboard UI — Dark Mode</strong>1:1 semantic dark theme token parity with verified contrast.</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <button class="shot-trigger" onclick="openLightbox('assets/kova/01-kova-brand-system.png', 'KOVA — Brand Identity, Grid &amp; Color Tokens')"><img src="assets/kova/01-kova-brand-system.png" loading="lazy" alt="KOVA Brand Identity System"></button>
+            <figcaption class="shot-cap"><strong>Brand Identity &amp; Grid</strong>Modular geometric wordmark, clearspace &amp; emerald palette.</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <button class="shot-trigger" onclick="openLightbox('assets/kova/02-kova-vector-icon-set.png', 'KOVA — 12 Custom Duotone Vector Icons')"><img src="assets/kova/02-kova-vector-icon-set.png" loading="lazy" alt="KOVA 12 Vector Icons"></button>
+            <figcaption class="shot-cap"><strong>12 Custom Vector Icons</strong>24px SVG duotone icon pack ready for web &amp; product UI.</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <button class="shot-trigger" onclick="openLightbox('assets/kova/06-kova-design-foundations.png', 'KOVA — Design Foundations &amp; Type Scale')"><img src="assets/kova/06-kova-design-foundations.png" loading="lazy" alt="KOVA Design Foundations"></button>
+            <figcaption class="shot-cap"><strong>Design Foundations</strong>Variable tokens, 8-step typography scale &amp; spacing grid.</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <button class="shot-trigger" onclick="openLightbox('assets/kova/07-kova-component-library.png', 'KOVA — Auto Layout Component Library')"><img src="assets/kova/07-kova-component-library.png" loading="lazy" alt="KOVA Component Library"></button>
+            <figcaption class="shot-cap"><strong>Component Library</strong>Button, input, badge &amp; ledger row variant component sets.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW SECTION C: SOCIAL MEDIA CAROUSELS, META PAID ADS & YOUTUBE THUMBNAILS -->
+    <section id="social-work" class="section reveal" data-cat="social">
+      <div class="sec-head">
+        <div>
+          <span class="sec-badge">Performance Creative &middot; Meta Static Ads &amp; Thumbnails</span>
+          <h2>Meta A/B Static Ads, 12-Panel Carousels &amp; YouTube Thumbnails</h2>
+          <p class="sec-sub">High-contrast performance creatives engineered for 1.5s mobile thumb-stops: A/B test paid social variants, editorial brand carousels, and photorealistic composited thumbnails.</p>
+        </div>
+      </div>
+
+      <div class="showcase-block">
+        <h3 style="margin:0 0 12px; font-size:17.5px; color:var(--ink-strong);">1080&times;1080 Meta / Instagram Paid Social A/B Variations (PAWKIN)</h3>
+        <div class="grid-3">
+          <figure class="shot-card">
+            <button class="shot-trigger square" onclick="openLightbox('assets/dtc/ad-01-hook-1080x1080.png', 'Meta Ad Variant A — Pain-Point Hook (1080x1080)')"><img src="assets/dtc/ad-01-hook-1080x1080.png" loading="lazy" alt="Meta Static Ad Variant A"></button>
+            <figcaption class="shot-cap"><strong>Variant A — Pain-Point Hook</strong>High-contrast scrim gradient, benefit chips &amp; thumb-stop CTA.</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <button class="shot-trigger square" onclick="openLightbox('assets/dtc/ad-02-social-offer-1080x1080.png', 'Meta Ad Variant B — Social Proof + Offer Sticker (1080x1080)')"><img src="assets/dtc/ad-02-social-offer-1080x1080.png" loading="lazy" alt="Meta Static Ad Variant B"></button>
+            <figcaption class="shot-cap"><strong>Variant B — Quote + 15% Off Sticker</strong>Social proof lead paired with promo badge for retargeting.</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <button class="shot-trigger square" onclick="openLightbox('assets/dtc/ad-03-comparison-1080x1080.png', 'Meta Ad Variant C — Us vs. Them Comparison (1080x1080)')"><img src="assets/dtc/ad-03-comparison-1080x1080.png" loading="lazy" alt="Meta Static Ad Variant C"></button>
+            <figcaption class="shot-cap"><strong>Variant C — Us vs. Them Matrix</strong>Split product framing + clear 3-row differentiator breakdown.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="showcase-block">
+        <h3 style="margin:0 0 12px; font-size:17.5px; color:var(--ink-strong);">Social Carousels, Visual Storytelling &amp; YouTube Thumbnail Photomanipulation</h3>
+        <div class="grid-3">
+          <figure class="shot-card">
+            <button class="shot-trigger tall" onclick="openLightbox('assets/dtc/graphic-design-portfolio-showcase.png', 'IP Creative — 12-Panel Social Carousel System')"><img src="assets/dtc/graphic-design-portfolio-showcase.png" loading="lazy" alt="12-Panel Social Carousel Grid"></button>
+            <figcaption class="shot-cap"><strong>12-Panel Editorial Carousels</strong>Slogan hooks, retargeting clarity &amp; bold yellow-black hierarchy.</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <button class="shot-trigger" onclick="openLightbox('assets/social/youtube-thumbnail-dummy-preview.png', 'YouTube Thumbnail — Luxury Villa Photomanipulation')"><img src="assets/social/youtube-thumbnail-dummy-preview.png" loading="lazy" alt="YouTube Thumbnail Design Preview"></button>
+            <figcaption class="shot-cap"><strong>YouTube Thumbnail Composite</strong>Lighting match, depth separation, screen replacement &amp; bold hook text.</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <button class="shot-trigger tall" onclick="openLightbox('assets/social/karya-visual-atm-portfolio.png', 'Social Ad &amp; Motion Graphic Direction Board')"><img src="assets/social/karya-visual-atm-portfolio.png" loading="lazy" alt="Visual Social Direction Board"></button>
+            <figcaption class="shot-cap"><strong>Social Creative &amp; Ad Boards</strong>Typography-led promotional posters &amp; social visual treatments.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
     <!-- SECTION 2: MULTI-BRAND CASE STUDIES, CROSS-CHANNEL KIT & AUTOMATION WORKFLOW -->
-    <section id="campaign-work" class="section reveal" data-cat="campaigns">
+    <section id="campaign-work" class="section reveal" data-cat="email">
       <div class="sec-head">
         <div>
           <span class="sec-badge">Email &amp; Visual Systems &middot; FigCraft Boards + Zapier ESP</span>
@@ -1739,7 +2075,7 @@ GET https://brand.media/feed/?category=daily-digest
     </section>
 
     <!-- SECTION 2: INTERACTIVE NOTION SYSTEMS & LIVE FORMULA CALCULATOR -->
-    <section id="notion-work" class="section reveal" data-cat="notion">
+    <section id="notion-work" class="section reveal" data-cat="systems">
       <div class="sec-head">
         <div>
           <span class="sec-badge">Notion Architecture &middot; Formula 2.0</span>
@@ -1835,7 +2171,7 @@ GET https://brand.media/feed/?category=daily-digest
     </section>
 
     <!-- SECTION 3: INTERACTIVE EXCEL WORKBOOK SIMULATOR -->
-    <section id="excel-work" class="section reveal" data-cat="excel">
+    <section id="excel-work" class="section reveal" data-cat="systems">
       <div class="sec-head">
         <div>
           <span class="sec-badge green">Automated Excel &middot; Python OpenPyXL</span>
@@ -1891,7 +2227,7 @@ GET https://brand.media/feed/?category=daily-digest
     </section>
 
     <!-- SECTION 4: INTERACTIVE 3D TILT ICON COLLECTIONS -->
-    <section id="icon-work" class="section reveal" data-cat="3d">
+    <section id="icon-work" class="section reveal" data-cat="3d-apps">
       <div class="sec-head">
         <div>
           <span class="sec-badge">Blender 3D &middot; Spacepixel Creative Studio</span>
@@ -1926,7 +2262,7 @@ GET https://brand.media/feed/?category=daily-digest
     </section>
 
     <!-- SECTION 5: DESKTOP SOFTWARE & GUMROAD APPS -->
-    <section id="apps-work" class="section reveal" data-cat="apps">
+    <section id="apps-work" class="section reveal" data-cat="3d-apps">
       <div class="sec-head">
         <div>
           <span class="sec-badge iris">Offline Software Apps &amp; Utilities</span>
@@ -1982,10 +2318,14 @@ GET https://brand.media/feed/?category=daily-digest
 
     <footer class="footer">
       <strong>Imam Padilah, S.Kom.</strong> &middot;
-      <a href="cv-imam-padilah.pdf" target="_blank" style="color:var(--iris-2); font-weight:700; text-decoration:none;">Download CV (PDF)</a> &middot;
-      <a href="https://hellomockiva.gumroad.com/" target="_blank" rel="noopener noreferrer" style="color:var(--iris-2); font-weight:700; text-decoration:none;">Gumroad Store</a> &middot;
-      <a href="mailto:imampadilah68@gmail.com" style="color:var(--iris-2); font-weight:700; text-decoration:none;">imampadilah68@gmail.com</a> &middot;
-      <a href="https://www.behance.net/imampadilah" target="_blank" rel="noopener noreferrer" style="color:var(--iris-2); font-weight:700; text-decoration:none;">Behance</a>
+      <a href="cv-imam-padilah.pdf" target="_blank" style="color:var(--iris-2); font-weight:700; text-decoration:none;">CV (PDF)</a> &middot;
+      <a href="https://www.fiverr.com/imampadilah" target="_blank" rel="noopener noreferrer" style="color:var(--iris-2); font-weight:700; text-decoration:none;">Fiverr</a> &middot;
+      <a href="https://www.behance.net/imampadilah" target="_blank" rel="noopener noreferrer" style="color:var(--iris-2); font-weight:700; text-decoration:none;">Behance</a> &middot;
+      <a href="https://dribbble.com/imampadilah" target="_blank" rel="noopener noreferrer" style="color:var(--iris-2); font-weight:700; text-decoration:none;">Dribbble</a> &middot;
+      <a href="https://contra.com/imampadilah68_p8xucz85" target="_blank" rel="noopener noreferrer" style="color:var(--iris-2); font-weight:700; text-decoration:none;">Contra</a> &middot;
+      <a href="https://www.instagram.com/imam_padilah/" target="_blank" rel="noopener noreferrer" style="color:var(--iris-2); font-weight:700; text-decoration:none;">Instagram</a> &middot;
+      <a href="https://hellomockiva.gumroad.com/" target="_blank" rel="noopener noreferrer" style="color:var(--iris-2); font-weight:700; text-decoration:none;">Gumroad</a> &middot;
+      <a href="mailto:imampadilah68@gmail.com" style="color:var(--iris-2); font-weight:700; text-decoration:none;">imampadilah68@gmail.com</a>
     </footer>
   </main>
 
@@ -2043,13 +2383,18 @@ GET https://brand.media/feed/?category=daily-digest
     function filterSection(cat, btn) {
       document.querySelectorAll('.filter-pill').forEach(function(p) { p.classList.remove('active'); });
       btn.classList.add('active');
+      var shown = 0;
       document.querySelectorAll('.section[data-cat]').forEach(function(sec) {
-        var match = (cat === 'all' || sec.getAttribute('data-cat') === cat);
+        var cats = (sec.getAttribute('data-cat') || '').split(/\s+/);
+        var match = (cat === 'all' || cats.indexOf(cat) !== -1);
         sec.classList.toggle('hidden', !match);
-        if (match) sec.classList.add('is-visible');
+        if (match) {
+          sec.classList.add('is-visible');
+          shown++;
+        }
       });
       document.getElementById('filter-status').textContent =
-        cat === 'all' ? 'Showing all 6 interactive sections' : 'Filtered: ' + btn.textContent;
+        cat === 'all' ? 'Showing all ' + shown + ' portfolio sections' : 'Filtered (' + shown + '): ' + btn.textContent;
     }
 
     // Email Edition, View Mode (Visual / Anatomy / Code), Device Bezel & Dark Mode
@@ -2099,6 +2444,28 @@ GET https://brand.media/feed/?category=daily-digest
         pre: 'Cold-pressed botanicals & zero-sugar sparkling tonics — save 15% on best sellers today.',
         stack: 'Built with FigCraft \u00b7 DTC Promo \u00b7 VS Module',
         code: '<!-- Sola Botanicals DTC · Ochre Hero + Chartreuse VS Pillar + 2x2 Cards -->\n<td style="background:#E3C161;">\n  <a style="background:#124822; color:#FFFFFF; line-height:48px; border-radius:999px;">Shop Best Sellers -></a>\n</td>\n<table style="background:#C2DF23; border-radius:20px;">...OUR\'S VS THEIR\'S...</table>'
+      },
+      kova: {
+        badge: 'KOVA Hardware Welcome 01',
+        avatar: 'KV',
+        avatarBg: '#161719',
+        avatarColor: '#E8501A',
+        from: 'KOVA Workspace Systems <hello@kova.hardware>',
+        subj: 'Built for calm focus, not desk clutter.',
+        pre: 'Three tools. One cable on your desk — plus 10% off your first modular kit (FOCUS10).',
+        stack: 'Modular Desk Hardware · 600px HTML Table',
+        code: '<!-- KOVA Welcome 01 · Carbon Dark Ecosystem Card + FOCUS10 Perk -->\n<table role="presentation" width="600" style="max-width:600px; border:1px solid #DCDCD7;">\n  <a href="#bundle" style="background:#E8501A; color:#FFFFFF; padding:13px 22px; border-radius:8px;">\n    Explore the Studio Bundle\n  </a>\n</table>'
+      },
+      strata: {
+        badge: 'STRATA® Trial Recovery (+48h)',
+        avatar: 'ST',
+        avatarBg: '#2B4EFF',
+        avatarColor: '#D9F93D',
+        from: 'STRATA® Design Compiler <upgrade@strata.design>',
+        subj: "Don't ship inconsistent client handoffs (unlock .FIG + .AI)",
+        pre: 'Your Starter workspace lacks VectorCraft .AI/.EPS exports and Contrast AA gates.',
+        stack: 'Phase 10 Email System · MSO + Dark Mode',
+        code: '<!-- STRATA E-08 · Cobalt Masthead + Dark Carbon Audit Matrix -->\n<meta name="color-scheme" content="light dark">\n<td bgcolor="#2B4EFF" style="color:#FFFFFF;">TRIAL RECOVERY · +48H</td>\n<td bgcolor="#141512" style="color:#F7F7F4;">[PRO STUDIO · $49/MO] .FIG + .AI + HTML + Contrast AA Gate</td>'
       }
     };
 
