@@ -461,6 +461,40 @@
     .fan-card-cap strong { font-size: 13.5px; color: var(--ink-dark); }
     .fan-card-cap span { font-size: 11px; font-weight: 700; color: var(--crimson-bright); letter-spacing: 0.06em; }
 
+    .c-deck-nav {
+      position: absolute;
+      bottom: -34px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(22, 24, 31, 0.9);
+      border: 1px solid var(--line-dark);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--muted-dark);
+      z-index: 6;
+      white-space: nowrap;
+    }
+    .c-deck-nav button {
+      border: 1px solid var(--line-dark);
+      background: var(--obsidian);
+      color: var(--ink-dark);
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .c-deck-nav button:hover { background: var(--crimson); border-color: var(--crimson); color: #FFFFFF; }
+
     /* =====================================================================
        RISING CURVED WHITE PAPER CURTAIN (ACT 3 -> ACT 4 -> ACT 5)
        ===================================================================== */
@@ -853,27 +887,136 @@
     .filter-pill.active { background: var(--crimson); border-color: var(--crimson); color: #FFFFFF; }
     #filter-status { font-size: 12px; font-weight: 600; color: var(--muted-light); }
 
-    .band-paper { background: var(--paper); color: var(--ink-light); padding: 68px 44px; border-bottom: 1px solid var(--line-light); }
-    .band-obsidian { background: var(--obsidian); color: var(--ink-dark); padding: 72px 44px; border-bottom: 1px solid var(--line-dark); }
-    .band-inner { max-width: 1320px; margin: 0 auto; }
+    .band-paper {
+      position: relative;
+      background: var(--paper);
+      color: var(--ink-light);
+      padding: 68px 44px;
+      border-bottom: 1px solid var(--line-light);
+      overflow-x: clip;
+    }
+    .band-paper.curtain-rise {
+      border-top-left-radius: var(--curtain-r, 34px);
+      border-top-right-radius: var(--curtain-r, 34px);
+      box-shadow: 0 -22px 54px rgba(0, 0, 0, 0.42);
+      margin-top: -28px;
+      padding-top: 84px;
+      z-index: 3;
+    }
+    .band-obsidian {
+      position: relative;
+      background: var(--obsidian);
+      color: var(--ink-dark);
+      padding: 72px 44px 96px;
+      border-bottom: 1px solid var(--line-dark);
+      overflow-x: clip;
+    }
+    .band-inner { position: relative; z-index: 2; max-width: 1320px; margin: 0 auto; }
     .section-block.hidden { display: none; }
 
+    /* Blueprint Crosshair, Concentric Orbit & Rotating Seal (Matches Top Cinema Stage) */
+    .sec-stage-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .sec-stage-bg::before {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; top: 50%;
+      height: 1px;
+      background: var(--line-dark);
+      opacity: 0.45;
+    }
+    .sec-stage-bg::after {
+      content: "";
+      position: absolute;
+      left: 50%; top: 50%;
+      width: min(680px, 78vw);
+      height: min(680px, 78vw);
+      border-radius: 999px;
+      border: 1px dashed var(--line-dark);
+      opacity: 0.45;
+      transform: translate(-50%, -50%) rotate(calc(var(--sec-p, 0) * 90deg)) scale(calc(0.92 + var(--head-in, 1) * 0.08));
+      will-change: transform;
+    }
+    .band-paper .sec-stage-bg::before { background: var(--line-light); opacity: 0.5; }
+    .band-paper .sec-stage-bg::after { border-color: var(--line-light); opacity: 0.55; }
+
+    .sec-curtain-tag {
+      position: absolute;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) scale(calc(0.88 + var(--head-in, 1) * 0.12));
+      z-index: 6;
+      background: var(--crimson);
+      color: #FFFFFF;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      padding: 5px 14px;
+      border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(184, 29, 45, 0.34);
+      pointer-events: none;
+    }
+
     .sec-head {
+      position: relative;
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
       gap: 20px;
       flex-wrap: wrap;
-      padding-bottom: 18px;
+      padding-bottom: 20px;
       margin-bottom: 28px;
     }
-    .band-paper .sec-head { border-bottom: 1px solid var(--line-light); transform-origin: left center; }
-    .band-obsidian .sec-head { border-bottom: 1px solid var(--line-dark); transform-origin: left center; }
-    .js-ready .section-block:not(.is-visible) .sec-head { opacity: 0; transform: translateY(14px); }
-    .js-ready .section-block.is-visible .sec-head {
-      opacity: 1; transform: translateY(0);
-      transition: opacity 0.48s var(--ease-out), transform 0.48s var(--ease-out);
+    .sec-head::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 1px;
+      background: var(--line-dark);
+      transform-origin: center center;
+      transform: scaleX(var(--head-in, 1));
     }
+    .band-paper .sec-head::after { background: var(--line-light); }
+
+    .sec-head > div:first-child {
+      transform: translate3d(calc((1 - var(--head-in, 1)) * -32px), 0, 0);
+      opacity: calc(0.25 + var(--head-in, 1) * 0.75);
+      will-change: transform, opacity;
+    }
+    .sec-head-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      transform: translate3d(calc((1 - var(--head-in, 1)) * 32px), 0, 0);
+      opacity: calc(0.25 + var(--head-in, 1) * 0.75);
+      will-change: transform, opacity;
+    }
+    .sec-spin-seal {
+      width: 52px;
+      height: 52px;
+      border-radius: 999px;
+      border: 1.5px dashed var(--crimson);
+      color: var(--crimson);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--display);
+      font-size: 16px;
+      line-height: 0.92;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+      transform: rotate(calc(var(--sec-p, 0) * 240deg)) scale(calc(0.86 + var(--head-in, 1) * 0.14));
+      will-change: transform;
+    }
+    .band-obsidian .sec-spin-seal { color: var(--crimson-bright); border-color: var(--crimson-bright); }
 
     .sec-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--crimson); display: block; margin-bottom: 6px; }
     .band-obsidian .sec-eyebrow { color: var(--crimson-bright); }
@@ -963,7 +1106,12 @@
       flex-direction: column;
       --glint-x: 50%;
       --glint-y: 50%;
-      transition: transform 0.34s var(--ease-out), border-color 0.25s ease, box-shadow 0.34s var(--ease-out);
+      --p-y: 0px;
+      --p-rot: 0deg;
+      --p-scale: 1;
+      --h-y: 0px;
+      transform: translate3d(0, calc(var(--p-y) + var(--h-y)), 0) rotate(var(--p-rot)) scale(var(--p-scale));
+      transition: transform 0.28s var(--ease-out), border-color 0.25s ease, box-shadow 0.34s var(--ease-out);
     }
     .shot-card::after {
       content: "";
@@ -985,29 +1133,26 @@
       border: 1px solid var(--line-dark);
       box-shadow: 0 8px 24px rgba(0,0,0,0.32);
     }
-    .shot-card:hover { transform: translateY(-5px); border-color: var(--crimson); }
-    .band-paper .shot-card:hover { box-shadow: 0 8px 22px rgba(17,18,22,0.09); }
-    .band-obsidian .shot-card:hover { box-shadow: 0 16px 36px rgba(0,0,0,0.52); }
+    .shot-card:hover { --h-y: -6px; border-color: var(--crimson); z-index: 4; }
+    .band-paper .shot-card:hover { box-shadow: 0 12px 26px rgba(17,18,22,0.12); }
+    .band-obsidian .shot-card:hover { box-shadow: 0 18px 40px rgba(0,0,0,0.56); }
 
-    /* Showcase Stagger & Crisp Reveal */
+    /* Showcase Stagger & Fanned-Deck Scroll Scrub Reveal */
     .js-ready .section-block .shot-card,
     .js-ready .section-block .tilt-card,
     .js-ready .section-block .bento-card {
       opacity: 0;
-      transform: translate3d(0, 14px, 0) scale(0.985);
     }
     .js-ready .section-block.is-visible .shot-card,
     .js-ready .section-block.is-visible .tilt-card,
     .js-ready .section-block.is-visible .bento-card {
-      animation: showcaseEnter 0.44s var(--ease-out) both;
-      animation-delay: calc(var(--stagger, 0) * 42ms);
-    }
-    .js-ready #youtube-work .shot-card {
-      transform: translate3d(0, 10px, 0);
+      opacity: 1;
+      animation: showcaseEnter 0.42s var(--ease-out) both;
+      animation-delay: calc(var(--stagger, 0) * 38ms);
     }
     .js-ready #youtube-work.is-visible .shot-card {
       animation: showcaseEnterCrisp 0.34s var(--ease-out) both;
-      animation-delay: calc(var(--stagger, 0) * 28ms);
+      animation-delay: calc(var(--stagger, 0) * 26ms);
     }
     .js-ready #dtc-work .shot-card img {
       transform: scale(1.06);
@@ -1017,12 +1162,12 @@
     .js-ready #dtc-work .shot-card:hover img { transform: scale(1.04); }
 
     @keyframes showcaseEnter {
-      from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.985); }
-      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+      from { opacity: 0; translate: 0 18px; scale: 0.94; }
+      to { opacity: 1; translate: 0 0; scale: 1; }
     }
     @keyframes showcaseEnterCrisp {
-      from { opacity: 0; transform: translate3d(0, 10px, 0); }
-      to { opacity: 1; transform: translate3d(0, 0, 0); }
+      from { opacity: 0; translate: 0 10px; }
+      to { opacity: 1; translate: 0 0; }
     }
     @keyframes panelEnter {
       from { opacity: 0; transform: translate3d(0, 8px, 0); filter: blur(3px); }
@@ -1214,6 +1359,10 @@
       .c-ticks-row { font-size: 10px; flex-wrap: wrap; gap: 6px; }
       .c-flank-card { display: none; }
       .act-rail { display: none; }
+      .band-paper.curtain-rise { margin-top: 0; border-radius: 0; padding-top: 52px; }
+      .sec-curtain-tag, .sec-spin-seal { display: none; }
+      .sec-head > div:first-child, .sec-head-right { transform: none !important; opacity: 1 !important; }
+      .shot-card { --p-y: 0px !important; --p-rot: 0deg !important; --p-scale: 1 !important; }
       .archive-nav-wrap, .band-paper, .band-obsidian, .dark-footer { padding-left: 16px; padding-right: 16px; }
       .grid-2, .grid-3, .grid-4, .channel-mockup-grid, .anatomy-panel.active, .pipeline-steps { grid-template-columns: 1fr; }
     }
@@ -1223,7 +1372,12 @@
       .js-ready .section-block .shot-card,
       .js-ready .section-block .tilt-card,
       .js-ready .section-block .bento-card,
-      .js-ready .section-block .sec-head { opacity: 1 !important; transform: none !important; filter: none !important; }
+      .js-ready .section-block .sec-head,
+      .sec-head > div:first-child,
+      .sec-head-right,
+      .sec-spin-seal,
+      .sec-stage-bg::after { opacity: 1 !important; transform: none !important; translate: none !important; scale: 1 !important; filter: none !important; }
+      .shot-card { --p-y: 0px !important; --p-rot: 0deg !important; --p-scale: 1 !important; }
       html { scroll-behavior: auto; }
     }
   </style>
@@ -1356,6 +1510,11 @@
         <div class="fan-card" id="fan-2" onclick="focusFanCard(2, '#brand-ui-work')">
           <img src="assets/kova/01-kova-brand-system.png" alt="KOVA Hardware Brand & UI" />
           <div class="fan-card-cap"><strong>KOVA Hardware &amp; UI</strong><span>LIVE PROTOTYPE &nearr;</span></div>
+        </div>
+        <div class="c-deck-nav">
+          <button type="button" onclick="rotateFanDeck(-1)" aria-label="Previous project">&larr;</button>
+          <span id="c-deck-counter">DECK 2 / 7 &middot; ALL BUILT WORK</span>
+          <button type="button" onclick="rotateFanDeck(1)" aria-label="Next project">&rarr;</button>
         </div>
       </div>
 
@@ -1663,7 +1822,7 @@
   </section>
 
   <!-- SECTION 03: STRATA BRAND & 23 ILLUSTRATIONS + KOVA HARDWARE UI (PAPER) -->
-  <section id="brand-ui-work" class="band-paper section-block reveal" data-cat="brand">
+  <section id="brand-ui-work" class="band-paper curtain-rise section-block reveal" data-cat="brand">
     <div class="band-inner">
       <div class="sec-head">
         <div>
@@ -1883,7 +2042,7 @@ GET https://brand.media/feed/?category=daily-digest
   </section>
 
   <!-- SECTION 05: NOTION FORMULA 2.0 & EXCEL WORKBOOK SIMULATOR (PAPER) -->
-  <section id="notion-work" class="band-paper section-block reveal" data-cat="systems">
+  <section id="notion-work" class="band-paper curtain-rise section-block reveal" data-cat="systems">
     <div class="band-inner">
       <div class="sec-head">
         <div>
@@ -2226,12 +2385,170 @@ GET https://brand.media/feed/?category=daily-digest
       }
     }
 
+    var lastArchiveY = -9999;
+    var archiveStageRefs = [];
+    var sectionNavMap = [
+      { id: 'email-work', code: '01<br>LAB', tag: 'CURTAIN 01 · EMAIL LAB' },
+      { id: 'dtc-work', code: '02<br>DTC', tag: '' },
+      { id: 'brand-ui-work', code: '03<br>UI', tag: 'CURTAIN 03 · STRATA & KOVA' },
+      { id: 'youtube-work', code: '04<br>YT24', tag: '' },
+      { id: 'social-work', code: '05<br>ADS', tag: '' },
+      { id: 'notion-work', code: '06<br>OPS', tag: 'CURTAIN 06 · NOTION & EXCEL' },
+      { id: 'icon-work', code: '07<br>3D', tag: '' }
+    ];
+
+    function initArchiveCinemaStages() {
+      var navLinks = Array.from(document.querySelectorAll('.nav-center .nav-link'));
+      sectionNavMap.forEach(function(meta) {
+        var sec = document.getElementById(meta.id);
+        if (!sec) return;
+        // Crosshair & Orbital ring backdrop (matches top Cinema Stage)
+        var bg = document.createElement('div');
+        bg.className = 'sec-stage-bg';
+        bg.setAttribute('aria-hidden', 'true');
+        sec.insertBefore(bg, sec.firstChild);
+
+        // Curved curtain seam marker on paper transitions
+        if (meta.tag && sec.classList.contains('curtain-rise')) {
+          var cTag = document.createElement('div');
+          cTag.className = 'sec-curtain-tag';
+          cTag.setAttribute('aria-hidden', 'true');
+          cTag.textContent = meta.tag;
+          sec.insertBefore(cTag, sec.firstChild);
+        }
+
+        // Scroll-scrubbed spinning crimson section seal inside sec-head
+        var head = sec.querySelector('.sec-head');
+        if (head) {
+          var seal = document.createElement('div');
+          seal.className = 'sec-spin-seal';
+          seal.setAttribute('aria-hidden', 'true');
+          seal.innerHTML = meta.code;
+          var rightChildren = Array.from(head.children).slice(1);
+          var rightWrap = document.createElement('div');
+          rightWrap.className = 'sec-head-right';
+          rightChildren.forEach(function(ch) { rightWrap.appendChild(ch); });
+          rightWrap.appendChild(seal);
+          head.appendChild(rightWrap);
+        }
+
+        // Gather showcase grids & cards for fanned settle + multi-plane depth parallax
+        var cards = [];
+        sec.querySelectorAll('.grid-2, .grid-3, .grid-4').forEach(function(grid) {
+          var cols = grid.classList.contains('grid-4') ? 4 : (grid.classList.contains('grid-3') ? 3 : 2);
+          Array.from(grid.children).forEach(function(card, idx) {
+            if (card.classList.contains('shot-card')) {
+              cards.push({ el: card, col: idx % cols, cols: cols });
+            }
+          });
+        });
+
+        archiveStageRefs.push({
+          sec: sec,
+          id: meta.id,
+          navLink: navLinks.find(function(a) { return a.getAttribute('href') === '#' + meta.id; }) || null,
+          cards: cards
+        });
+      });
+    }
+    initArchiveCinemaStages();
+
+    function syncArchiveCinema(forceSync) {
+      var currY = window.scrollY;
+      if (!forceSync && Math.abs(currY - lastArchiveY) < 0.35) return;
+      lastArchiveY = currY;
+
+      var vh = window.innerHeight || 800;
+      var isMobile = window.innerWidth < 768;
+
+      if (reducedMotion || isMobile) {
+        archiveStageRefs.forEach(function(ref) {
+          ref.sec.style.setProperty('--sec-p', '0');
+          ref.sec.style.setProperty('--head-in', '1');
+          ref.sec.style.setProperty('--curtain-r', isMobile ? '0px' : '24px');
+          ref.cards.forEach(function(c) {
+            c.el.style.setProperty('--p-y', '0px');
+            c.el.style.setProperty('--p-rot', '0deg');
+            c.el.style.setProperty('--p-scale', '1');
+          });
+        });
+        return;
+      }
+
+      // 1) Batched READ phase (no interleaved writes -> zero layout thrash)
+      var readData = archiveStageRefs.map(function(ref) {
+        if (ref.sec.classList.contains('hidden')) return { ref: ref, active: false, rect: null, cardRects: [] };
+        var r = ref.sec.getBoundingClientRect();
+        var near = (r.bottom > -vh * 0.25 && r.top < vh * 1.25);
+        var cardRects = near ? ref.cards.map(function(c) { return c.el.getBoundingClientRect(); }) : [];
+        return { ref: ref, active: true, near: near, rect: r, cardRects: cardRects };
+      });
+
+      // Pick active nav highlight for visible section
+      var topNavCandidate = null;
+      var reelBottom = reelEl.getBoundingClientRect().bottom;
+      if (reelBottom <= 140) {
+        readData.forEach(function(d) {
+          if (d.active && d.rect && d.rect.top <= vh * 0.42 && d.rect.bottom > 120) {
+            topNavCandidate = d.ref.navLink;
+          }
+        });
+      }
+
+      // 2) Batched WRITE phase
+      if (reelBottom > 140) {
+        var reelLink = document.querySelector('.nav-center .nav-link[href="#top"]');
+        if (reelLink) {
+          document.querySelectorAll('.nav-center .nav-link').forEach(function(l) { l.classList.remove('active'); });
+          reelLink.classList.add('active');
+        }
+      } else if (topNavCandidate) {
+        document.querySelectorAll('.nav-center .nav-link').forEach(function(l) { l.classList.remove('active'); });
+        topNavCandidate.classList.add('active');
+      }
+
+      readData.forEach(function(d) {
+        if (!d.active || !d.near) return;
+        var r = d.rect;
+        var totalTravel = r.height + vh;
+        var secP = totalTravel > 0 ? clamp01((vh - r.top) / totalTravel) : 0;
+        var headIn = easeOut(clamp01((vh * 0.94 - r.top) / (vh * 0.56)));
+        var curtainR = lerp(38, 0, easeOut(clamp01((vh * 0.72 - r.top) / (vh * 0.62))));
+
+        d.ref.sec.style.setProperty('--sec-p', secP.toFixed(3));
+        d.ref.sec.style.setProperty('--head-in', headIn.toFixed(3));
+        if (d.ref.sec.classList.contains('curtain-rise')) {
+          d.ref.sec.style.setProperty('--curtain-r', curtainR.toFixed(1) + 'px');
+        }
+
+        d.ref.cards.forEach(function(c, idx) {
+          var cr = d.cardRects[idx];
+          if (!cr || cr.bottom < -120 || cr.top > vh + 120) return;
+          // Scroll-scrubbed Act-2 Fanned Settle + Act-4 Flanking Depth Parallax
+          var cardCenter = cr.top + cr.height * 0.5;
+          var enterP = easeOut(clamp01((vh * 1.05 - cr.top) / (vh * 0.58)));
+          var normY = clamp01(cardCenter / vh) - 0.5; // -0.5 top to +0.5 bottom
+          var colCenter = (c.cols - 1) * 0.5;
+          var colRel = c.col - colCenter; // negative = left, positive = right
+          var depthSign = (c.col % 2 === 0) ? -1 : 1;
+          var pY = normY * 22 * depthSign;
+          var pRot = (1 - enterP) * colRel * 2.4;
+          var pScale = lerp(0.955, 1, enterP);
+
+          c.el.style.setProperty('--p-y', pY.toFixed(1) + 'px');
+          c.el.style.setProperty('--p-rot', pRot.toFixed(2) + 'deg');
+          c.el.style.setProperty('--p-scale', pScale.toFixed(3));
+        });
+      });
+    }
+
     function animationLoop() {
       targetP = getTargetReelProgress();
       smoothP = reducedMotion ? targetP : (smoothP + (targetP - smoothP) * 0.11);
       if (Math.abs(targetP - smoothP) < 0.0004) smoothP = targetP;
       applyCinemaState(smoothP);
       syncTopbarSurface(smoothP);
+      syncArchiveCinema(false);
 
       // Update global scroll bar
       var h = document.documentElement.scrollHeight - window.innerHeight;
@@ -2241,10 +2558,12 @@ GET https://brand.media/feed/?category=daily-digest
     }
 
     if (!reducedMotion) {
+      syncArchiveCinema(true);
       requestAnimationFrame(animationLoop);
     } else {
       applyCinemaState(0);
       syncTopbarSurface(0);
+      syncArchiveCinema(true);
     }
 
     function jumpToAct(pVal) {
@@ -2264,27 +2583,62 @@ GET https://brand.media/feed/?category=daily-digest
       });
     }, { passive: true });
 
-    // Cycle Fanned Deck
+    // Cycle Fanned Deck Across All 7 Built Project Categories
+    var deckProjects = [
+      { img: 'assets/strata/00-behance-cover.png', title: 'STRATA\u00AE 8-Phase Brand', tag: '23 ILLUSTRATIONS \u2197', href: '#brand-ui-work' },
+      { img: 'assets/dtc/shot-01-overview-1600x1200.png', title: 'PAWKIN Klaviyo Flows', tag: 'DTC RETENTION \u2197', href: '#dtc-work' },
+      { img: 'assets/kova/01-kova-brand-system.png', title: 'KOVA Hardware & UI', tag: 'LIVE PROTOTYPE \u2197', href: '#brand-ui-work' },
+      { img: 'assets/social/youtube-4niche-showcase.png', title: 'YouTube Thumbnails (24+)', tag: 'PHOTOCRAFT CTR \u2197', href: '#youtube-work' },
+      { img: 'assets/dtc/shot-06-purewell-cpg-ad-pdp-1600x1200.png', title: 'PUREWELL Shopify PDP', tag: 'CPG + META ADS \u2197', href: '#dtc-work' },
+      { img: 'assets/project-01-editorial.png?v=2', title: 'Email Lab (6 Editions)', tag: 'HTML / VML QA \u2197', href: '#email-work' },
+      { img: 'assets/3d-icon-digital-marketing.png?v=2', title: 'Blender 3D & AI Apps', tag: 'GUMROAD TOOLS \u2197', href: '#icon-work' }
+    ];
+    var deckWindowStart = 0;
+
+    function renderDeckWindow() {
+      fanEls.forEach(function(card, domIdx) {
+        var slot = fanOrder.indexOf(domIdx); // 0=left, 1=center, 2=right
+        var pItem = deckProjects[(deckWindowStart + slot) % deckProjects.length];
+        card.querySelector('img').src = pItem.img;
+        card.querySelector('img').alt = pItem.title;
+        card.querySelector('.fan-card-cap strong').textContent = pItem.title;
+        card.querySelector('.fan-card-cap span').textContent = pItem.tag;
+        card.setAttribute('data-href', pItem.href);
+      });
+      var ctr = document.getElementById('c-deck-counter');
+      if (ctr) ctr.textContent = 'DECK ' + (((deckWindowStart + 1) % deckProjects.length) + 1) + ' / ' + deckProjects.length + ' · ALL BUILT WORK';
+    }
+    renderDeckWindow();
+
     function rotateFanDeck(dir) {
-      if (dir > 0) fanOrder.unshift(fanOrder.pop());
-      else fanOrder.push(fanOrder.shift());
+      if (dir > 0) {
+        fanOrder.unshift(fanOrder.pop());
+        deckWindowStart = (deckWindowStart + 1) % deckProjects.length;
+      } else {
+        fanOrder.push(fanOrder.shift());
+        deckWindowStart = (deckWindowStart - 1 + deckProjects.length) % deckProjects.length;
+      }
+      renderDeckWindow();
       applyCinemaState(smoothP);
     }
 
-    function focusFanCard(cardIndex, targetHref) {
+    function focusFanCard(cardIndex, fallbackHref) {
       var slot = fanOrder.indexOf(cardIndex);
       if (slot === 0) { rotateFanDeck(1); return; }
       if (slot === 2) { rotateFanDeck(-1); return; }
+      var targetHref = fanEls[cardIndex].getAttribute('data-href') || fallbackHref;
       var el = document.querySelector(targetHref);
       if (el) el.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
     }
 
-    // Interactive Phone Preview Switcher in Act 4
+    // Interactive Phone Preview Switcher in Act 4 (All 6 Live Email Editions)
     var phoneSlides = [
       { title: 'SOLA BOTANICALS', img: 'assets/dtc/sola-wellness-email-design.png' },
       { title: 'PAWKIN KLAVIYO', img: 'assets/dtc/shot-01-overview-1600x1200.png' },
       { title: 'STRATA® EMAIL QA', img: 'assets/strata/09-email-system-01.png' },
-      { title: 'DAILY LEDGER HTML', img: 'assets/project-01-editorial.png?v=2' }
+      { title: 'DAILY LEDGER HTML', img: 'assets/project-01-editorial.png?v=2' },
+      { title: 'TABLE & CULTURE', img: 'assets/project-05-wellness-dtc.png?v=3' },
+      { title: 'FORUM GALA RSVP', img: 'assets/project-02-ab-testing.png?v=2' }
     ];
     var phoneSlideIdx = 0;
     function cyclePhonePreview() {
@@ -2364,6 +2718,7 @@ GET https://brand.media/feed/?category=daily-digest
         sec.classList.toggle('hidden', !match);
         if (match) { sec.classList.add('is-visible'); shown++; }
       });
+      syncArchiveCinema(true);
       document.getElementById('filter-status').textContent =
         cat === 'all' ? 'Showing all ' + shown + ' portfolio sections' : 'Filtered (' + shown + '): ' + btn.textContent;
     }
